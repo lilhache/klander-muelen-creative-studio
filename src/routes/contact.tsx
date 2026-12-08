@@ -26,7 +26,7 @@ function Index() {
       <style>{repairCSS}</style>
     <style>{"@layer imported-inline{@media(max-width:767px){[data-import-mobile-style=\"0\"]{width:324px!important;}}}"}</style>
       <div id="page" className={"page"}>
-        <div className={"site-header header--inversed js-header headroom--not-top"}>
+        <div className={"site-header header--inversed js-header"}>
           <div className={"\x63ontainer"}>
             <div className={"flexbox"}>
               <div className={"flexbox__item"}>
@@ -49,10 +49,10 @@ function Index() {
                       <a href="/">Home</a>
                     </li>
                     <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
-                      <a href="/?page_id=69">Menu</a>
+                      <a href="/menu">Menu</a>
                     </li>
                     <li id="menu-item-730" className={"menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-116 current_page_item menu-item-730"}>
-                      <a aria-current="page" href="#">Contact</a>
+                      <a aria-current="page" href="/contact">Contact</a>
                     </li>
                   </ul>
                   <ul id="menu-social-links" className={"nav--main  nav--items-social  nav"}>
@@ -138,7 +138,7 @@ function ImportedArticle() {
               </div>
               <div className={"grid__item six-twelfths palm-one-whole"}>
                 <h3 className={"flush--top"}>Contact FORMULIER</h3>
-                <p>Heeft u een vraag? Wilt u een afspraak maken? Meer informatie over de menukaart? Of wilt u iets totaal anders weten? Laat het ons weten, we helpen u graag! Uw bericht komt direct bij ons terecht. Reserveren kan via ons <a href="/reserveren">online reserveringssysteem</a>. Velden met een * zijn verplicht.</p>
+                <p>Heeft u een vraag? Wilt u een afspraak maken? Meer informatie over de menukaart? Of wilt u iets totaal anders weten? Laat het ons weten, we helpen u graag! Uw bericht komt direct bij ons terecht. Reserveren kan via ons <a href="/reserveren" onClick={(event) => { const booking = (window as Window & { _gstpln?: { openBookingWidget?: () => void } })._gstpln; if (booking?.openBookingWidget) { event.preventDefault(); booking.openBookingWidget(); } }}>online reserveringssysteem</a>. Velden met een * zijn verplicht.</p>
                 <div className={"wpforms-container wpforms-container-full"} id="wpforms-819">
                   <form id="wpforms-form-819" className={"wpforms-validate wpforms-form"} method="post" encType="multipart/form-data" onSubmit={(event) => { event.preventDefault(); window.alert("Het contactformulier is nog niet verbonden. Neem contact op via info@klandermuelen.nl of 078 635 6338."); }}>
                     <div className={"wpforms-field-container"}>
@@ -768,7 +768,7 @@ function ImportedFooter() {
           <path fill="#FFFFFF" d="M80.3,61.5c0,0,22.1-2.7,43.1-5.4s41-5.4,36.6-5.4c-21.7,0-34.1-12.7-44.9-25.4S95.3,0,80.3,0c-15,0-24.1,12.7-34.9,25.4S22.3,50.8,0.6,50.8c-4.3,0-6.5,0,3.5,1.3S36.2,56.1,80.3,61.5z" />
         </svg>
         <div className={"btn--top"}>
-          <a className={"btn--top_text"} href="#">{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--top"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--bottom"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t"}</a>
+          <a className={"btn--top_text"} href="#" aria-label="Naar boven" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--top"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--bottom"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t"}</a>
         </div>
         <div className={"\x63ontainer"}>
           <div className={"footer-container"}>
@@ -783,8 +783,10 @@ function ImportedFooter() {
 
 function useImportedLayout() {
   useEffect(() => {
-    const sync = () => document.querySelector(".site-header")?.classList.toggle("headroom--not-top", window.scrollY > 20);
-    sync(); window.addEventListener("scroll", sync, { passive: true });
-    return () => window.removeEventListener("scroll", sync);
+    // Mirrors the source theme: wide screens keep the solid header, narrow screens keep the header as rendered.
+    const sync = () => document.querySelector(".site-header")?.classList.toggle("headroom--not-top", window.innerWidth >= 900);
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
   }, []);
 }

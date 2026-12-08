@@ -10,10 +10,29 @@
 #page .pixcode--grid::after { content: ""; display: table; clear: both; }
 #page .c-hero__map { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; }
 #page .c-hero__wrapper .headline__primary, #page .c-hero__wrapper .headline__secondary, #page .c-hero__wrapper .headline__description { opacity: 1 !important; }
-#page .rsOverflow { max-width: 100%; }
-@media (max-width: 767px) {
-  #page .headline__primary { overflow-wrap: anywhere; }
-  #page .c-hero__wrapper .headline__primary { font-size: 30px; }
-  #page .separator--line-flower { max-width: 100%; }
-}
+/* The source sizes these with script; follow the surrounding column instead of the captured pixel sizes. */
+#page .pixslider .rsOverflow { width: 100% !important; height: auto !important; aspect-ratio: 504.5 / 336.25; }
+#page .c-hero__wrapper .article__headline { max-width: 100%; }
+#page .c-hero__wrapper .separator--line-flower { width: 100% !important; }
+/* Menu page has no banner, so its content starts below the header. */
+#page .imported-menu { padding-top: 72px; }
+#page .imported-menu .article__headline { text-align: center; }
+@media (min-width: 900px) { #page .imported-menu { padding-top: 92px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Larger touch area for short text links without changing how they look. */
+#page .btn--text, #page .site-footer .sidebar a, #page .pixcode-icon-link { position: relative; }
+#page .btn--text::after, #page .site-footer .sidebar a::after, #page .pixcode-icon-link::after { content: ""; position: absolute; inset: -12px -4px; }
+/* Source theme rules for the menu list, absent from the captured pages because the source menu page is unpublished. */
+#page .menu-list__title { text-align: left; }
+#page .menu-list__item { position: relative; margin-bottom: 30px; }
+#page .menu-list__item:last-child { margin-bottom: 0; }
+#page .menu-list__item-title { position: relative; margin-top: 0; margin-bottom: 0; padding-right: 96px; text-align: left; }
+#page .menu-list__item-price { position: absolute; top: 0; right: 0; z-index: 1; max-width: 96px; background-color: white; font-size: 1.1875rem; line-height: 1.27316; font-weight: bold; }
+#page .imported-menu .menu-list { margin-bottom: 48px; }
+/* Wide screens always show the solid header on the source; apply it before the page script runs so it never flashes see-through. */
+@media (min-width: 900px) {
+  #page .site-header { background-color: rgb(255, 255, 255); transition: none; }
+  #page .site-header .site-logo-img--dark { display: block; }
+  #page .site-header .site-logo-img--light { display: none; }
+  #page .site-header .nav--main a:not(:hover) { color: rgb(37, 37, 37); }
+}
