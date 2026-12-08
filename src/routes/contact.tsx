@@ -783,23 +783,10 @@ function ImportedFooter() {
 
 function useImportedLayout() {
   useEffect(() => {
-    // Mirrors the source theme: on wide screens the header is see-through only while the first page banner is behind it.
-    const sync = () => {
-      const header = document.querySelector<HTMLElement>(".site-header");
-      if (!header) return;
-      if (window.innerWidth < 900) { header.classList.remove("headroom--not-top", "headroom--top"); return; }
-      const banner = document.querySelector<HTMLElement>(".article__header");
-      let overBanner = false;
-      if (banner) {
-        const start = banner.getBoundingClientRect().top + window.scrollY;
-        overBanner = window.scrollY >= start && window.scrollY <= start + banner.offsetHeight - header.offsetHeight;
-      }
-      header.classList.toggle("headroom--not-top", !overBanner);
-      header.classList.toggle("headroom--top", overBanner);
-    };
+    // Mirrors the source theme: wide screens keep the solid header, narrow screens keep the header as rendered.
+    const sync = () => document.querySelector(".site-header")?.classList.toggle("headroom--not-top", window.innerWidth >= 900);
     sync();
-    window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
-    return () => { window.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); };
+    return () => window.removeEventListener("resize", sync);
   }, []);
 }
