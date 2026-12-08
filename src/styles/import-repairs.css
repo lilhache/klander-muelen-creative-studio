@@ -29,6 +29,10 @@
 #page .menu-list__item-title { position: relative; margin-top: 0; margin-bottom: 0; padding-right: 96px; text-align: left; }
 #page .menu-list__item-price { position: absolute; top: 0; right: 0; z-index: 1; max-width: 96px; background-color: white; font-size: 1.1875rem; line-height: 1.27316; font-weight: bold; }
 #page .imported-menu .menu-list { margin-bottom: 48px; }
+#page .imported-menu .menu-list__item-title { padding-right: 110px; }
+#page .imported-menu .menu-list__item-price { max-width: 110px; }
+#page .imported-menu .menu-list__note { margin: -12px 0 30px; font-size: 0.875rem; line-height: 1.6; }
+#page .imported-menu__service-note, #page .imported-menu__allergy { max-width: 720px; margin: 0 auto 36px; text-align: center; line-height: 1.8; }
 /* Wide screens always show the solid header on the source; apply it before the page script runs so it never flashes see-through. */
 @media (min-width: 900px) {
   #page .site-header { background-color: rgb(255, 255, 255); transition: none; }
