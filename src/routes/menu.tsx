@@ -2,9 +2,10 @@ import { useEffect, useState, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
+import { regularMenuColumns, sharingMenuColumns, type MenuColumnsData, type MenuSectionData } from "@/lib/menu-data";
 
 export const Route = createFileRoute("/menu")({
-  head: () => ({ meta: [{ title: "Menu | Restaurant de Klandermuelen" }, { name: "description", content: "De menukaart van Restaurant de Klandermuelen in Dordrecht: sharing is caring en lunch." }, { property: "og:title", content: "Menu | Restaurant de Klandermuelen" }, { property: "og:description", content: "De menukaart van Restaurant de Klandermuelen in Dordrecht: sharing is caring en lunch." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Menu | Restaurant de Klandermuelen" }, { name: "description", content: "De menukaart van Restaurant de Klandermuelen in Dordrecht: lunch, voorgerechten, hoofdgerechten en sharing is caring." }, { property: "og:title", content: "Menu | Restaurant de Klandermuelen" }, { property: "og:description", content: "De menukaart van Restaurant de Klandermuelen in Dordrecht: lunch, voorgerechten, hoofdgerechten en sharing is caring." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   staticData: { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "page header--sticky", "data-color": "#C59D5F", "data-smoothscrolling": "" } } },
   component: Index,
 });
@@ -75,268 +76,82 @@ function Index() {
           <section className={"article__content"}>
             <div className={"\x63ontainer"}>
               <section className={"page__content  cf"}>
-<hgroup className={"pixcode  pixcode--heading article__headline"}>
-<h1 className={"headline__primary"}>Sharing is caring</h1>
-</hgroup>
-<div className={"pixcode  pixcode--separator  separator separator--flower separator_color--color"}>✻</div>
-	<div className={"pixcode  pixcode--grid  \x67rid"}>
-			<div className={"grid__item six-twelfths palm-one-whole"}>
-		
-<div className={"menu-list menu-list__dotted"}>
-<h2 className={"menu-list__title"}>Sharing is caring</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Olijven</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€6.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Broodplankje met Smeersels</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>breekbrood met 3 wisselende smeersels</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€10.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Bruschetta</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€11.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Taco Pulled Chicken (2 stuks)</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€12.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Taco Tonijn (2 stuks)</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€14.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Carpaccio Rolls</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Truffelmayo, spekjes, puttenmix &amp; parmezaanse kaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€14.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Flamed beef</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Truffelmayo, srirachamayo, zoetzure groenten &amp; sla</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€16.50</span></li>
-</ul>
-<h2 className={"menu-list__title"}>Chicken</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Crispy chicken pops</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€13.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Gyoza</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€13.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Kip Spiesjes</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€14.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Empanada</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€14.50</span></li>
-</ul>
-<h2 className={"menu-list__title"}>Sushi Rol (8 stuks)</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Beef Truffle</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€20.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Flamed Salmon</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€20.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Spicy Tuna</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€20.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Dragon Rol</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€20.50</span></li>
-</ul>
-<h2 className={"menu-list__title"}>Nacho's</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Nacho's vegetarisch</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Tomatensalsa, crème fraîche, guacamole &amp; kaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€14.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Nacho's Pulled Chicken</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Pulled chicken, tomatensalsa, crème fraîche, guacamole &amp; kaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€19.50</span></li>
-</ul>
-</div>
-
-	</div>
-	<div className={"grid__item six-twelfths palm-one-whole"}>
-		
-<div className={"menu-list menu-list__dotted"}>
-<h2 className={"menu-list__title"}>Flammkuchen</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Flammkuchen Spek</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Crème fraîche, kaas, ui, spek &amp; peterselie</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€16.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Flammkuchen Geitenkaas</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Crème fraîche, honing, kaas, geitenkaas, walnoten &amp; rucola</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€17.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Flammkuchen Tuna Melt</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Tonijnsalade, crème fraîche, kaas &amp; ui</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€18.50</span></li>
-</ul>
-<h2 className={"menu-list__title"}>American style</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Kickin' Shrimps (7 stuks)</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€17.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Duo Klander Chicken Burgers</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€12.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Philly Cheese Buns (2 stuks)</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€12.95</span></li>
-</ul>
-<h2 className={"menu-list__title"}>Platters</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Tapasplank</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Voor 2 personen</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€40.00</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Tapasplank Vegetarisch</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Voor 2 personen</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€30.00</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Tapasplank Deluxe</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Warme en koude gerechten, prijs per persoon, vanaf 2 personen</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€35.00</span></li>
-</ul>
-<h2 className={"menu-list__title"}>Loaded fries</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Klanderfriet</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Zoete aardappelfriet, sriracha mayonaise, spekjes en parmezaanse kaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€11.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Truffelfriet</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€9.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Pulled chicken</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€14.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Philly Cheese Fries</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Friet, paprika, ui, kaassaus &amp; diamanthaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€17.50</span></li>
-</ul>
-</div>
-
-	</div>
-	</div>
-
-<div className={"pixcode  pixcode--separator  separator separator--flower"}>✻</div>
-
-
-<hgroup className={"pixcode  pixcode--heading article__headline"}>
-<h1 className={"headline__primary"}>Lunch</h1>
-</hgroup>
-<div className={"pixcode  pixcode--separator  separator separator--flower separator_color--color"}>✻</div>
-	<div className={"pixcode  pixcode--grid  \x67rid"}>
-			<div className={"grid__item six-twelfths palm-one-whole"}>
-		
-<div className={"menu-list menu-list__dotted"}>
-<h2 className={"menu-list__title"}>Diversen (keuze uit rustique wit of rustique bruin brood)</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Pannenkoek naturel</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Extra toevoeging €1.00 per stuk: spek, ham &amp; kaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€9.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Foccacia met Ham &amp; Kaas</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€9.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}>Omelet naturel</h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Extra toevoeging €1.00 per stuk: spek, ham &amp; kaas</span></p>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Extra toevoeging €2.00 per stuk: zalm</span><span className={"dots"} /><span className={"menu-list__item-price"}>€12.95</span></p>
-</li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Uitsmijter naturel</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€12.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>2 kroketten met brood</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€13.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Boerenomelet</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Ui, paprika, champignon, ham &amp; kaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€15.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Twaalfuurtje</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€15.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Uitsmijter Carpaccio</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Met truffelmayonaise, spekjes, pittenmix &amp; parmezaanse kaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€17.95</span></li>
-</ul>
-<h2 className={"menu-list__title"}>Broodjes (witte of bruine bol)</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Jonge Kaas</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€8.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Naanbrood Brie</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€13.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Naanbrood Pikante Kip</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€14.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Broodje Carpaccio</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€15.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Naanbrood Tonijn Duo</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€15.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Naanbrood Vitello Tonato</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€17.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Philly Cheese Steak</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€19.50</span></li>
-</ul>
-</div>
-
-	</div>
-	<div className={"grid__item six-twelfths palm-one-whole"}>
-		
-<div className={"menu-list menu-list__dotted"}>
-<h2 className={"menu-list__title"}>Open Sandwiches</h2>
-<hr className={"separator"} />
-<ul className={"menu-list__items"}>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Caprese Melt</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Kaas, mozzarella, pesto, tomaat, rucola &amp; pittenmix</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€14.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Kip Clubsandwich</span><span className={"dots"} /></h4>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€16.95</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Drieluik Vis</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Gamba's, tonijn &amp; zalm</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€19.50</span></li>
-<li className={"menu-list__item"}>
-<h4 className={"menu-list__item-title"}><span className={"item_title"}>Steak Sandwich</span><span className={"dots"} /></h4>
-<p className={"menu-list__item-desc"}><span className={"desc__content"}>Getrancheerde bavette, truffelmayonaise, parmezaanse kaas</span></p>
-<span className={"dots"} /><span className={"menu-list__item-price"}>€19.50</span></li>
-</ul>
-</div>
-
-	</div>
-	</div>
-
-<div className={"pixcode  pixcode--separator  separator separator--flower"}>✻</div>
-
-
+                <MenuDocument title="Menukaart" columns={regularMenuColumns} />
+                <MenuDocument
+                  title="Sharing is caring"
+                  columns={sharingMenuColumns}
+                  serviceNote="Alle sharing is caring gerechten zijn tot 21.30 uur te bestellen"
+                />
               </section>
             </div>
           </section>
         </article>
         <ImportedFooter />
       </div>
+    </>
+  );
+}
+
+function MenuDocument({
+  title,
+  columns,
+  serviceNote,
+}: {
+  title: string;
+  columns: MenuColumnsData;
+  serviceNote?: string;
+}) {
+  return (
+    <>
+      <hgroup className={"pixcode  pixcode--heading article__headline"}>
+        <h1 className={"headline__primary"}>{title}</h1>
+      </hgroup>
+      <div className={"pixcode  pixcode--separator  separator separator--flower separator_color--color"}>✻</div>
+      <div className={"pixcode  pixcode--grid  \x67rid"}>
+        {columns.map((sections, columnIndex) => (
+          <div className={"grid__item six-twelfths palm-one-whole"} key={columnIndex}>
+            <div className={"menu-list menu-list__dotted"}>
+              {sections.map((section) => (
+                <MenuSection key={section.title} section={section} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      {serviceNote ? <p className={"imported-menu__service-note"}>{serviceNote}</p> : null}
+      <p className={"imported-menu__allergy"}>
+        <strong>Heeft u een voedselallergie?</strong><br />
+        Niet alle ingrediënten staan op onze menukaart.<br />
+        Heeft u een allergie? Laat het ons weten!
+      </p>
+      <div className={"pixcode  pixcode--separator  separator separator--flower"}>✻</div>
+    </>
+  );
+}
+
+function MenuSection({ section }: { section: MenuSectionData }) {
+  return (
+    <>
+      <h2 className={"menu-list__title"}>{section.title}</h2>
+      <hr className={"separator"} />
+      {section.note ? <p className={"menu-list__note"}>{section.note}</p> : null}
+      <ul className={"menu-list__items"}>
+        {section.items.map((item) => (
+          <li className={"menu-list__item"} key={item.name}>
+            <h4 className={"menu-list__item-title"}>
+              <span className={"item_title"}>{item.name}</span>
+              <span className={"dots"} />
+            </h4>
+            {item.description?.map((line) => (
+              <p className={"menu-list__item-desc"} key={line}>
+                <span className={"desc__content"}>{line}</span>
+              </p>
+            ))}
+            <span className={"dots"} />
+            <span className={"menu-list__item-price"}>{item.price}</span>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
