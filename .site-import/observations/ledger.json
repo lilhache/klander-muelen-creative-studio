@@ -1,0 +1,140 @@
+[
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll_container": "window",
+    "status": "passed",
+    "expected": "Main sections remain visible in source order; local navigation preserves paths",
+    "screenshot": "final-desktop-home",
+    "height": 4671
+  },
+  {
+    "route": "/contact",
+    "viewport": "desktop",
+    "scroll_container": "window",
+    "status": "passed",
+    "expected": "Main sections remain visible in source order; local navigation preserves paths",
+    "screenshot": "final-desktop-contact",
+    "height": 2797
+  },
+  {
+    "route": "/menu",
+    "viewport": "desktop",
+    "scroll_container": "window",
+    "status": "blocked",
+    "expected": "Main sections remain visible in source order; local navigation preserves paths",
+    "screenshot": "final-desktop-menu",
+    "height": 1000,
+    "reason": "Both /menu and /?page_id=69 return the source 404; retained source error page."
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "scroll_container": "window",
+    "status": "passed",
+    "expected": "Main sections remain visible in source order; local navigation preserves paths",
+    "screenshot": "final-phone-home",
+    "height": 5118
+  },
+  {
+    "route": "/contact",
+    "viewport": "phone",
+    "scroll_container": "window",
+    "status": "passed",
+    "expected": "Main sections remain visible in source order; local navigation preserves paths",
+    "screenshot": "final-phone-contact",
+    "height": 3538
+  },
+  {
+    "route": "/menu",
+    "viewport": "phone",
+    "scroll_container": "window",
+    "status": "blocked",
+    "expected": "Main sections remain visible in source order; local navigation preserves paths",
+    "screenshot": "final-phone-menu",
+    "height": 844,
+    "reason": "Both /menu and /?page_id=69 return the source 404; retained source error page."
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "trigger": "Guestplan reservation popup",
+    "expected": "Live provider options and guest selection",
+    "observed": "Original provider widget loads; popup opens; selection click exercised but settled options not verified",
+    "status": "blocked",
+    "next_action": "Verify provider guest/date/time choices and next reservation step without submitting"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "trigger": "Guestplan reservation popup",
+    "expected": "Live provider options and guest selection",
+    "observed": "Original provider widget loads; popup opens; selection click exercised but settled options not verified",
+    "status": "blocked",
+    "next_action": "Verify provider guest/date/time choices and next reservation step without submitting"
+  },
+  {
+    "route": "/contact",
+    "viewport": "desktop",
+    "trigger": "Guestplan reservation popup",
+    "expected": "Live provider options and guest selection",
+    "observed": "Original provider widget loads; popup opens; selection click exercised but settled options not verified",
+    "status": "blocked",
+    "next_action": "Verify provider guest/date/time choices and next reservation step without submitting"
+  },
+  {
+    "route": "/contact",
+    "viewport": "phone",
+    "trigger": "Guestplan reservation popup",
+    "expected": "Live provider options and guest selection",
+    "observed": "Original provider widget loads; popup opens; selection click exercised but settled options not verified",
+    "status": "blocked",
+    "next_action": "Verify provider guest/date/time choices and next reservation step without submitting"
+  },
+  {
+    "route": "/menu",
+    "viewport": "desktop",
+    "trigger": "Guestplan reservation popup",
+    "expected": "Live provider options and guest selection",
+    "observed": "Original provider widget loads; popup opens; selection click exercised but settled options not verified",
+    "status": "blocked",
+    "next_action": "Verify provider guest/date/time choices and next reservation step without submitting"
+  },
+  {
+    "route": "/menu",
+    "viewport": "phone",
+    "trigger": "Guestplan reservation popup",
+    "expected": "Live provider options and guest selection",
+    "observed": "Original provider widget loads; popup opens; selection click exercised but settled options not verified",
+    "status": "blocked",
+    "next_action": "Verify provider guest/date/time choices and next reservation step without submitting"
+  },
+  {
+    "route": "/contact",
+    "viewport": "desktop/phone",
+    "trigger": "Verzend",
+    "status": "blocked",
+    "reason": "WordPress form handler is not available in the imported frontend; submit is guarded with contact information."
+  },
+  {
+    "route": "/contact",
+    "viewport": "desktop/phone",
+    "trigger": "Map controls",
+    "status": "blocked",
+    "reason": "Captured map tiles remain static; zoom, fullscreen and pan are not wired."
+  },
+  {
+    "route": "/",
+    "viewport": "desktop/phone",
+    "trigger": "Gallery slideshow arrows",
+    "status": "blocked",
+    "reason": "Captured gallery is a static fallback; slide changes unverified."
+  },
+  {
+    "route": "/",
+    "viewport": "desktop/phone",
+    "trigger": "Hero and scroll animation",
+    "status": "blocked",
+    "reason": "Main photo panels use normal flow instead of source parallax; photos are visible but motion differs."
+  }
+]
