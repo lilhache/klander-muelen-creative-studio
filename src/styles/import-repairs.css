@@ -29,3 +29,10 @@
 #page .menu-list__item-title { position: relative; margin-top: 0; margin-bottom: 0; padding-right: 96px; text-align: left; }
 #page .menu-list__item-price { position: absolute; top: 0; right: 0; z-index: 1; max-width: 96px; background-color: white; font-size: 1.1875rem; line-height: 1.27316; font-weight: bold; }
 #page .imported-menu .menu-list { margin-bottom: 48px; }
+/* Wide screens always show the solid header on the source; apply it before the page script runs so it never flashes see-through. */
+@media (min-width: 900px) {
+  #page .site-header { background-color: rgb(255, 255, 255); transition: none; }
+  #page .site-header .site-logo-img--dark { display: block; }
+  #page .site-header .site-logo-img--light { display: none; }
+  #page .site-header .nav--main a:not(:hover) { color: rgb(37, 37, 37); }
+}
