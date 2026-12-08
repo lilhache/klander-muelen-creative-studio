@@ -4,6 +4,6 @@
 - [x] Restore phone navigation and load original Guestplan booking service.
 - [ ] Contact form delivery: source WordPress handler is unavailable; requires a replacement.
 - [x] Menu page restored from the copy still stored on the source server (Sharing is caring, Lunch; last edited Oct 2025).
-- [ ] Menu content: waiting on the owner's answer whether to keep the stored copy, mirror the broken source link, or use a current menu.
+- [ ] Menu content: replace the provisional stored copy with the current menu when the owner sends its text or PDF.
 - [ ] Map interactions and gallery motion: captured static fallbacks need restoration.
 - [ ] Reservation next steps: original Guestplan service loads, but settled selections and next step remain unverified.
