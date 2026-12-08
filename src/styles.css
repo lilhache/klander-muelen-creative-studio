@@ -154,3 +154,38 @@
     color: var(--color-foreground);
   }
 }
+
+/* site-import tokens: begin (generated; re-import replaces this block) */
+/* Imported clone roles use prefixed Tailwind utilities
+   (bg-site-import-primary, text-site-import-foreground, …); edit the
+   --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
+:root {
+  --background: oklch(1 0 0);
+  --site-import-background: oklch(1 0 0);
+  --foreground: oklch(0.43495 0 0);
+  --site-import-foreground: oklch(0.43495 0 0);
+  --primary: oklch(0.71939 0.09301 77.39);
+  --site-import-primary: oklch(0.71939 0.09301 77.39);
+  --primary-foreground: oklch(0.145 0 0);
+  --site-import-primary-foreground: oklch(0.145 0 0);
+}
+/* Design tokens captured from the imported site, registered as Tailwind
+   utilities (bg-<name>, text-<name>, font-<name>). var() values live in
+   the imported stylesheet's :root. */
+@theme inline {
+  --font-sans: Cabin, "SF Pro Text", Frutiger, "Frutiger Linotype", Univers, Calibri, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "DejaVu Sans Condensed", "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-site-import-background: var(--site-import-background);
+  --color-site-import-foreground: var(--site-import-foreground);
+  --color-site-import-primary: var(--site-import-primary);
+  --color-site-import-primary-foreground: var(--site-import-primary-foreground);
+  --color-sm-color-secondary: var(--sm-color-secondary);
+  --color-sm-color-tertiary: var(--sm-color-tertiary);
+  --color-sm-dark-secondary: var(--sm-dark-secondary);
+  --color-sm-dark-tertiary: var(--sm-dark-tertiary);
+  --color-sm-light-secondary: var(--sm-light-secondary);
+  --color-sm-light-tertiary: var(--sm-light-tertiary);
+  --color-wp-admin-theme-color: var(--wp-admin-theme-color);
+  --color-wp-admin-theme-color-darker-10: var(--wp-admin-theme-color-darker-10);
+  --color-wp-admin-theme-color-darker-20: var(--wp-admin-theme-color-darker-20);
+}
+/* site-import tokens: end */

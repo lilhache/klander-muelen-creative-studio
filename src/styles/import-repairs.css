@@ -1,0 +1,19 @@
+/* Restore captured parallax sections in source order, without overlapping fixed layers. */
+#page .c-hero { position: relative; overflow: hidden; }
+#page .c-hero.full-height { min-height: 100svh !important; }
+#page .c-hero.two-thirds-height { min-height: 66.666svh !important; }
+#page .c-hero.half-height { min-height: 50svh !important; }
+#page .c-hero .c-hero__background { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; visibility: visible !important; opacity: 1 !important; }
+#page .c-hero .c-hero__image { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; transform: none !important; visibility: visible !important; }
+#page .c-hero__wrapper { position: absolute; inset: 0; z-index: 2; }
+#page .pixcode--grid { display: block; }
+#page .pixcode--grid::after { content: ""; display: table; clear: both; }
+#page .c-hero__map { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; }
+#page .c-hero__wrapper .headline__primary, #page .c-hero__wrapper .headline__secondary, #page .c-hero__wrapper .headline__description { opacity: 1 !important; }
+#page .rsOverflow { max-width: 100%; }
+@media (max-width: 767px) {
+  #page .headline__primary { overflow-wrap: anywhere; }
+  #page .c-hero__wrapper .headline__primary { font-size: 30px; }
+  #page .separator--line-flower { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
