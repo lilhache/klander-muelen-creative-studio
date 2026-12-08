@@ -22,3 +22,10 @@
 /* Larger touch area for short text links without changing how they look. */
 #page .btn--text, #page .site-footer .sidebar a, #page .pixcode-icon-link { position: relative; }
 #page .btn--text::after, #page .site-footer .sidebar a::after, #page .pixcode-icon-link::after { content: ""; position: absolute; inset: -12px -4px; }
+/* Source theme rules for the menu list, absent from the captured pages because the source menu page is unpublished. */
+#page .menu-list__title { text-align: left; }
+#page .menu-list__item { position: relative; margin-bottom: 30px; }
+#page .menu-list__item:last-child { margin-bottom: 0; }
+#page .menu-list__item-title { position: relative; margin-top: 0; margin-bottom: 0; padding-right: 96px; text-align: left; }
+#page .menu-list__item-price { position: absolute; top: 0; right: 0; z-index: 1; max-width: 96px; background-color: white; font-size: 1.1875rem; line-height: 1.27316; font-weight: bold; }
+#page .imported-menu .menu-list { margin-bottom: 48px; }
