@@ -19,3 +19,6 @@
 #page .imported-menu .article__headline { text-align: center; }
 @media (min-width: 900px) { #page .imported-menu { padding-top: 92px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Larger touch area for short text links without changing how they look. */
+#page .btn--text, #page .site-footer .sidebar a, #page .pixcode-icon-link { position: relative; }
+#page .btn--text::after, #page .site-footer .sidebar a::after, #page .pixcode-icon-link::after { content: ""; position: absolute; inset: -12px -4px; }
