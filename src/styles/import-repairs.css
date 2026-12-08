@@ -10,10 +10,12 @@
 #page .pixcode--grid::after { content: ""; display: table; clear: both; }
 #page .c-hero__map { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; }
 #page .c-hero__wrapper .headline__primary, #page .c-hero__wrapper .headline__secondary, #page .c-hero__wrapper .headline__description { opacity: 1 !important; }
-#page .rsOverflow { max-width: 100%; }
-@media (max-width: 767px) {
-  #page .headline__primary { overflow-wrap: anywhere; }
-  #page .c-hero__wrapper .headline__primary { font-size: 30px; }
-  #page .separator--line-flower { max-width: 100%; }
-}
+/* The source sizes these with script; follow the surrounding column instead of the captured pixel sizes. */
+#page .pixslider .rsOverflow { width: 100% !important; height: auto !important; aspect-ratio: 504.5 / 336.25; }
+#page .c-hero__wrapper .article__headline { max-width: 100%; }
+#page .c-hero__wrapper .separator--line-flower { width: 100% !important; }
+/* Menu page has no banner, so its content starts below the header. */
+#page .imported-menu { padding-top: 72px; }
+#page .imported-menu .article__headline { text-align: center; }
+@media (min-width: 900px) { #page .imported-menu { padding-top: 92px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

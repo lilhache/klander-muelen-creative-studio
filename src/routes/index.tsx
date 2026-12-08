@@ -25,7 +25,7 @@ function Index() {
       <style>{capturedCSS}</style>
       <style>{repairCSS}</style>
       <div id="page" className={"page"}>
-        <div className={"site-header header--inversed js-header headroom--not-top"}>
+        <div className={"site-header header--inversed js-header"}>
           <div className={"\x63ontainer"}>
             <div className={"flexbox"}>
               <div className={"flexbox__item"}>
@@ -48,7 +48,7 @@ function Index() {
                       <a aria-current="page" href="/">Home</a>
                     </li>
                     <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
-                      <a href="/?page_id=69">Menu</a>
+                      <a href="/menu">Menu</a>
                     </li>
                     <li id="menu-item-730" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-730"}>
                       <a href="/contact">Contact</a>
@@ -337,7 +337,7 @@ function ImportedFooter() {
           <path fill="#FFFFFF" d="M80.3,61.5c0,0,22.1-2.7,43.1-5.4s41-5.4,36.6-5.4c-21.7,0-34.1-12.7-44.9-25.4S95.3,0,80.3,0c-15,0-24.1,12.7-34.9,25.4S22.3,50.8,0.6,50.8c-4.3,0-6.5,0,3.5,1.3S36.2,56.1,80.3,61.5z" />
         </svg>
         <div className={"btn--top"}>
-          <a className={"btn--top_text"} href="#">{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--top"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--bottom"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t"}</a>
+          <a className={"btn--top_text"} href="#" aria-label="Naar boven" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--top"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--bottom"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t"}</a>
         </div>
         <div className={"\x63ontainer"}>
           <div className={"footer-container"}>
@@ -352,8 +352,23 @@ function ImportedFooter() {
 
 function useImportedLayout() {
   useEffect(() => {
-    const sync = () => document.querySelector(".site-header")?.classList.toggle("headroom--not-top", window.scrollY > 20);
-    sync(); window.addEventListener("scroll", sync, { passive: true });
-    return () => window.removeEventListener("scroll", sync);
+    // Mirrors the source theme: on wide screens the header is see-through only while the first page banner is behind it.
+    const sync = () => {
+      const header = document.querySelector<HTMLElement>(".site-header");
+      if (!header) return;
+      if (window.innerWidth < 900) { header.classList.remove("headroom--not-top", "headroom--top"); return; }
+      const banner = document.querySelector<HTMLElement>(".article__header");
+      let overBanner = false;
+      if (banner) {
+        const start = banner.getBoundingClientRect().top + window.scrollY;
+        overBanner = window.scrollY >= start && window.scrollY <= start + banner.offsetHeight - header.offsetHeight;
+      }
+      header.classList.toggle("headroom--not-top", !overBanner);
+      header.classList.toggle("headroom--top", overBanner);
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => { window.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); };
   }, []);
 }
