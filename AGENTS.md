@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website import
+- Keep imported markup and interactive state in each route and retain the captured CSS; this preserves source structure and selector compatibility.
+- Load the original Guestplan booking service once in the shared root; captured reservation markup cannot perform live reservations.
+- Keep repaired parallax panels in normal source order; captured fixed coordinates otherwise cover unrelated page sections.
