@@ -79,7 +79,7 @@ function Index() {
 <h1 className={"headline__primary"}>Sharing is caring</h1>
 </hgroup>
 <div className={"pixcode  pixcode--separator  separator separator--flower separator_color--color"}>✻</div>
-	<div className={"pixcode  pixcode--\x67rid  \x67rid"}>
+	<div className={"pixcode  pixcode--grid  \x67rid"}>
 			<div className={"grid__item six-twelfths palm-one-whole"}>
 		
 <div className={"menu-list menu-list__dotted"}>
@@ -236,7 +236,7 @@ function Index() {
 <h1 className={"headline__primary"}>Lunch</h1>
 </hgroup>
 <div className={"pixcode  pixcode--separator  separator separator--flower separator_color--color"}>✻</div>
-	<div className={"pixcode  pixcode--\x67rid  \x67rid"}>
+	<div className={"pixcode  pixcode--grid  \x67rid"}>
 			<div className={"grid__item six-twelfths palm-one-whole"}>
 		
 <div className={"menu-list menu-list__dotted"}>
