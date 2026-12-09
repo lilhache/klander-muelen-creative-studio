@@ -5,4 +5,5 @@
 - [ ] Contact form delivery: source WordPress handler is unavailable; requires a replacement.
 - [x] Menu page updated with the current 2026 menu and Sharing is caring PDFs supplied by the owner.
 - [ ] Map interactions and gallery motion: captured static fallbacks need restoration.
-- [ ] Reservation next steps: original Guestplan service loads, but settled selections and next step remain unverified.
+- [x] Reservations: popup no longer opens on page load; new /reserveren page with booking steps, Google map, call and WhatsApp buttons.
+- [ ] Reservation flow inside Guestplan beyond opening the popup remains unverified.

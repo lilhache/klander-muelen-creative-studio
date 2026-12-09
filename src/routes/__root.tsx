@@ -134,7 +134,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
     const bookingWindow = window as Window & { _gstpln?: { accessKey: string; open: boolean; locale: string } };
-    bookingWindow._gstpln = { accessKey: "4e13f7d856113328273841af7e53e78fd531848d", open: true, locale: "nl" };
+    bookingWindow._gstpln = { accessKey: "4e13f7d856113328273841af7e53e78fd531848d", open: false, locale: "nl" };
     const script = document.createElement("script");
     script.src = "https://cdn.guestplan.com/widget.js";
     script.async = true;

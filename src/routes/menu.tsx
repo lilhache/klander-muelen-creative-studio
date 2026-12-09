@@ -50,6 +50,9 @@ function Index() {
                     <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
                       <a aria-current="page" href="/menu">Menu</a>
                     </li>
+                    <li id="menu-item-reserveren" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-reserveren"}>
+                      <a href="/reserveren">Reserveren</a>
+                    </li>
                     <li id="menu-item-730" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-730"}>
                       <a href="/contact">Contact</a>
                     </li>
