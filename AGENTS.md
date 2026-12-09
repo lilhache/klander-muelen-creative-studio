@@ -33,3 +33,5 @@ use the editor.
 - Keep imported markup and interactive state in each route and retain the captured CSS; this preserves source structure and selector compatibility.
 - Load the original Guestplan booking service once in the shared root; captured reservation markup cannot perform live reservations.
 - Keep repaired parallax panels in normal source order; captured fixed coordinates otherwise cover unrelated page sections.
+- Phone, WhatsApp and map links come from `src/lib/contact-links.ts`; one source keeps every contact action on the same number.
+- Open the booking popup only through `openBooking()` in `src/lib/booking.ts`; Guestplan loads with `open: false` so it never appears uninvited.

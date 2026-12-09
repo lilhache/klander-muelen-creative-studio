@@ -51,6 +51,9 @@ function Index() {
                     <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
                       <a href="/menu">Menu</a>
                     </li>
+                    <li id="menu-item-reserveren" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-reserveren"}>
+                      <a href="/reserveren">Reserveren</a>
+                    </li>
                     <li id="menu-item-730" className={"menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-116 current_page_item menu-item-730"}>
                       <a aria-current="page" href="/contact">Contact</a>
                     </li>
@@ -138,7 +141,7 @@ function ImportedArticle() {
               </div>
               <div className={"grid__item six-twelfths palm-one-whole"}>
                 <h3 className={"flush--top"}>Contact FORMULIER</h3>
-                <p>Heeft u een vraag? Wilt u een afspraak maken? Meer informatie over de menukaart? Of wilt u iets totaal anders weten? Laat het ons weten, we helpen u graag! Uw bericht komt direct bij ons terecht. Reserveren kan via ons <a href="/reserveren" onClick={(event) => { const booking = (window as Window & { _gstpln?: { openBookingWidget?: () => void } })._gstpln; if (booking?.openBookingWidget) { event.preventDefault(); booking.openBookingWidget(); } }}>online reserveringssysteem</a>. Velden met een * zijn verplicht.</p>
+                <p>Heeft u een vraag? Wilt u een afspraak maken? Meer informatie over de menukaart? Of wilt u iets totaal anders weten? Laat het ons weten, we helpen u graag! Uw bericht komt direct bij ons terecht. Reserveren kan via ons <a href="/reserveren">online reserveringssysteem</a>. Velden met een * zijn verplicht.</p>
                 <div className={"wpforms-container wpforms-container-full"} id="wpforms-819">
                   <form id="wpforms-form-819" className={"wpforms-validate wpforms-form"} method="post" encType="multipart/form-data" onSubmit={(event) => { event.preventDefault(); window.alert("Het contactformulier is nog niet verbonden. Neem contact op via info@klandermuelen.nl of 078 635 6338."); }}>
                     <div className={"wpforms-field-container"}>
