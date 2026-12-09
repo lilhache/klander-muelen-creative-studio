@@ -88,7 +88,7 @@ function Index() {
                 <div className={"reserve"}>
                   <div className={"reserve__panel reserve__panel--main"}>
                     <h3 className={"flush--top"}>Online reserveren</h3>
-                    <p>Reserveer direct een tafel via ons online reserveringssysteem. U ontvangt meteen een bevestiging.</p>
+                    <p>Reserveer direct een tafel via ons online reserveringssysteem.</p>
                     <ol className={"reserve__steps"}>
                       <li><strong>Aantal personen</strong><span>Kies met hoeveel gasten u komt.</span></li>
                       <li><strong>Datum</strong><span>Selecteer de gewenste dag.</span></li>
