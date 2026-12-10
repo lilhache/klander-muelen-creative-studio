@@ -13,3 +13,5 @@
 - [x] Translation readiness: all page, header, footer, metadata and status texts moved to src/data; guard test added.
 - [ ] English version: add mirrored *.en.ts data files and a language switch after the Dutch proofreading.
 - [ ] Contact page map is a frozen Google snapshot with English control labels; replace with the live map component.
+- [x] Block A1: /over-ons rebuilt from heritage components (shared header/footer, ParallaxImage, hero, story, owners, menu teaser, gallery) without captured CSS.
+- [ ] Move the remaining pages (/, /menu, /reserveren, /contact) to SiteHeader/SiteFooter so the header no longer differs slightly between pages.
