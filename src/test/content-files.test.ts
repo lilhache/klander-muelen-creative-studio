@@ -17,7 +17,8 @@ const files = [
 
 const word = "[A-Za-zÀ-ÿ]{2,}";
 const patterns = [
-  new RegExp(`>[^<>{}=()]*${word}[^<>{}=()]*</`), // text between tags
+  new RegExp(`(?<!=)>[^<>{}=();]*${word}[^<>{}=();]*[<{]`), // text after a tag
+  new RegExp(`\\}[^<>{}=();,]*${word}[^<>{}=();,]*<`), // text after an inserted value
   new RegExp(`^[^<>{}=();]*${word}[^<>{}=();]*<br />`), // text line ending in a line break
   new RegExp(`\\b(alt|title|aria-label|placeholder)="[^"]*${word}[^"]*"`), // readable attributes
 ];
