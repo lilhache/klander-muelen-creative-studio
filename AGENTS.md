@@ -35,3 +35,4 @@ use the editor.
 - Keep repaired parallax panels in normal source order; captured fixed coordinates otherwise cover unrelated page sections.
 - Phone, WhatsApp and map links come from `src/lib/contact-links.ts`; one source keeps every contact action on the same number.
 - Open the booking popup only through `openBooking()` in `src/lib/booking.ts`; Guestplan loads with `open: false` so it never appears uninvited.
+- Scope historical design adoption to header/footer selectors in the global stylesheet; keep captured content styles and import tokens intact so untouched pages retain their appearance.

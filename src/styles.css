@@ -189,3 +189,150 @@
   --color-wp-admin-theme-color-darker-20: var(--wp-admin-theme-color-darker-20);
 }
 /* site-import tokens: end */
+
+/* Historical direction. Keep captured page roles unchanged until each page is redesigned. */
+:root {
+  --heritage-paper: oklch(0.975 0.012 85);
+  --heritage-ink: oklch(0.255 0.008 60);
+  --heritage-contrast: oklch(0.205 0.006 60);
+  --heritage-gold: oklch(0.71939 0.09301 77.39);
+  --heritage-gold-hover: oklch(0.78 0.085 77.39);
+  --heritage-gold-ink: oklch(0.46 0.075 77.39);
+  --heritage-muted-on-dark: oklch(0.84 0.015 85);
+  --heritage-button-radius: 2px;
+  --heritage-button-primary: var(--heritage-gold);
+  --heritage-button-primary-foreground: var(--heritage-ink);
+  --heritage-button-secondary: var(--heritage-paper);
+  --heritage-button-secondary-foreground: var(--heritage-ink);
+  --heritage-rule: var(--heritage-gold);
+  --heritage-focus-on-light: var(--heritage-gold-ink);
+  --heritage-focus-on-dark: var(--heritage-gold);
+}
+
+@theme inline {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: Cabin, Arial, sans-serif;
+  --color-heritage-paper: var(--heritage-paper);
+  --color-heritage-ink: var(--heritage-ink);
+  --color-heritage-contrast: var(--heritage-contrast);
+  --color-heritage-gold: var(--heritage-gold);
+  --color-heritage-gold-ink: var(--heritage-gold-ink);
+  --color-heritage-muted-on-dark: var(--heritage-muted-on-dark);
+}
+
+/* Limit adoption to shared chrome: no article, hero, menu or reservation selectors. */
+#page .site-header {
+  background: var(--heritage-paper) !important;
+  color: var(--heritage-ink);
+  border-bottom: 1px solid var(--heritage-rule) !important;
+  font-family: var(--font-body);
+}
+#page .site-header .site-logo-img--dark { display: block; }
+#page .site-header .site-logo-img--light { display: none; }
+#page .site-header .site-title { font-family: var(--font-display); letter-spacing: 0; }
+#page .site-header .navigation--main {
+  background-color: var(--heritage-paper) !important;
+  color: var(--heritage-ink);
+}
+#page .site-header .nav--main a {
+  color: var(--heritage-ink) !important;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  border-radius: var(--heritage-button-radius);
+  transition: color 160ms ease, background-color 160ms ease;
+}
+#page .site-header .nav--main a:hover,
+#page .site-header .nav--main a[aria-current="page"] {
+  color: var(--heritage-gold-ink) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--heritage-rule);
+  text-underline-offset: 6px;
+}
+#page .site-header .nav-icon,
+#page .site-header .nav-icon::before,
+#page .site-header .nav-icon::after { background-color: var(--heritage-ink) !important; }
+.navigation--is-visible #page .site-header .nav-icon { background-color: transparent !important; }
+#page .site-header a:focus-visible,
+#page .site-header button:focus-visible {
+  outline: 2px solid var(--heritage-focus-on-light);
+  outline-offset: 4px;
+}
+#page .site-header .nav--main a[href="/reserveren"],
+#page .site-header .btn--primary {
+  color: var(--heritage-button-primary-foreground) !important;
+  background: var(--heritage-button-primary);
+  border: 1px solid var(--heritage-button-primary);
+  text-decoration: none;
+}
+#page .site-header .nav--main a[href="/reserveren"]:hover,
+#page .site-header .btn--primary:hover { background: var(--heritage-gold-hover); }
+#page .site-header .nav--main a[href="/contact"],
+#page .site-header .btn--secondary {
+  color: var(--heritage-button-secondary-foreground) !important;
+  background: var(--heritage-button-secondary);
+  border: 1px solid var(--heritage-rule);
+  text-decoration: none;
+}
+#page .site-header .nav--main a[href="/contact"]:hover,
+#page .site-header .btn--secondary:hover {
+  background: var(--heritage-ink);
+  color: var(--heritage-paper) !important;
+}
+#page .site-footer,
+#page .site-footer .sidebar--footer {
+  background: var(--heritage-ink);
+  color: var(--heritage-paper);
+  font-family: var(--font-body);
+}
+#page .site-footer { border-top: 1px solid var(--heritage-rule) !important; }
+#page .site-footer .widget__title {
+  color: var(--heritage-gold);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--heritage-rule);
+}
+#page .site-footer a { color: var(--heritage-paper); }
+#page .site-footer a:hover { color: var(--heritage-gold); }
+#page .site-footer .menu-social-links-container .menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+#page .site-footer .menu-social-links-container li { display: block; margin: 0; }
+#page .site-footer .menu-social-links-container a {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--heritage-paper);
+}
+#page .site-footer .menu-social-links-container a:hover { color: var(--heritage-gold); }
+#page .site-footer .menu-social-links-container a::before { display: none; }
+#page .site-footer a:focus-visible,
+#page .site-footer button:focus-visible {
+  outline: 2px solid var(--heritage-focus-on-dark);
+  outline-offset: 4px;
+}
+#page .site-footer .copyright-area {
+  background: var(--heritage-contrast);
+  color: var(--heritage-muted-on-dark);
+  border-top: 1px solid var(--heritage-rule);
+}
+#page .site-footer .copyright-area svg path { fill: var(--heritage-contrast); }
+@media (min-width: 900px) {
+  #page .site-header .nav--main a[href="/reserveren"],
+  #page .site-header .nav--main a[href="/contact"] { margin-left: 8px; padding: 12px 16px; }
+}
+@media (max-width: 899px) {
+  #page .site-header .nav--main a[href="/reserveren"],
+  #page .site-header .nav--main a[href="/contact"] { margin: 8px 0; padding: 12px 16px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page .site-header .nav--main a { transition: none; }
+}
