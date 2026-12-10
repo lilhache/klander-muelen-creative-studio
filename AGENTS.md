@@ -42,11 +42,12 @@ use the editor.
 - Buttons and small uppercase subtitles use the `heritage-btn-primary`, `heritage-btn-secondary` and `heritage-eyebrow` utilities from `src/styles.css`; one definition keeps hover and focus states identical.
 - Scroll-driven photos use `ParallaxImage` with the limits in `src/lib/parallax.ts`; it stays still on phones and with reduced motion.
 - Scroll-in fades use `useReveal` from `src/hooks/useReveal.ts` with the `[data-reveal]` styles in `src/styles.css`; content stays visible without script, on first screen and with reduced motion.
+- Menu anchors (`/menu#<category id>`, group aliases such as `#hoofdgerechten`) resolve through `src/lib/menu-anchors.ts`; the accordion, the category row and deep links share one rule.
 - Photo file paths of a page live beside its texts in `src/data/<section>.ts` as a separate language-independent export; shared link targets and the logo live in `src/lib/site-links.ts`.
 - Put `leading-*` after an arbitrary `text-[...]` size inside `cn()`; tailwind-merge drops a line height that precedes a font size.
 
 ## Content and translation
 - Every visitor-facing string (copy, button labels, alt, aria-label, head metadata, error and status messages) lives in `src/data/<section>.ts`; an English version is added later as a mirrored `<section>.en.ts`, so no markup changes are needed.
 - Shared texts come from `src/data/site.ts`, navigation labels from `src/data/navigation.ts`, opening hours from `src/data/opening-hours.ts`; one source avoids translating the same text per page.
-- Language-independent values (phone, e-mail, address, coordinates) stay in `src/lib/contact-links.ts`; dishes, prices, category notes and the official PDF references live in `src/data/menu.ts` (`menuCards`, `menuDocuments`); `src/lib/menu-data.ts` only reshapes them into columns for the current menu page.
+- Language-independent values (phone, e-mail, address, coordinates) stay in `src/lib/contact-links.ts`; dishes, prices, category notes and the official PDF references live in `src/data/menu.ts` (`menuCards`, `menuDocuments`); `src/lib/menu-data.ts` is only a two-column compatibility export kept for its test.
 - Route head tags are built with `pageMeta()` from the page's data file; `src/test/content-files.test.ts` fails when text is written directly in markup.

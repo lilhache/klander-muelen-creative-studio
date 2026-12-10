@@ -49,6 +49,10 @@ export const menuContent = {
     description:
       "De menukaart van Restaurant de Klandermuelen in Dordrecht: lunch, voorgerechten, hoofdgerechten en sharing is caring.",
   },
+  hero: { secondary: "Ontdek", primary: "Menu" },
+  categoryNavLabel: "Categorieën",
+  openAllLabel: "Alles openen",
+  closeAllLabel: "Alles sluiten",
   regularTitle,
   sharingTitle,
   sharingServiceNote,
