@@ -17,3 +17,5 @@
 - [ ] Move the remaining pages (/, /menu, /reserveren, /contact) to SiteHeader/SiteFooter so the header no longer differs slightly between pages.
 - [x] Block A2: /over-ons reveal hook, hero gold rule animation, timeline, parallax quote, gallery hover zoom, Dutch proofreading.
 - [ ] Owner must confirm the two timeline items flagged `confirmed: false` (late 17th century, 2024) and whether Bianca is still an owner; then remove the pending label and update the owners section.
+- [x] Block B1: menu dishes, prices and notes moved to src/data/menu.ts by category; src/lib/menu-data.ts re-exports the page columns.
+- [ ] Official menu PDFs: upload both files and set `href` in `menuDocuments`; no category photos assigned yet.

@@ -48,5 +48,5 @@ use the editor.
 ## Content and translation
 - Every visitor-facing string (copy, button labels, alt, aria-label, head metadata, error and status messages) lives in `src/data/<section>.ts`; an English version is added later as a mirrored `<section>.en.ts`, so no markup changes are needed.
 - Shared texts come from `src/data/site.ts`, navigation labels from `src/data/navigation.ts`, opening hours from `src/data/opening-hours.ts`; one source avoids translating the same text per page.
-- Language-independent values (phone, e-mail, address, coordinates) stay in `src/lib/contact-links.ts`; dishes and prices stay in `src/lib/menu-data.ts`.
+- Language-independent values (phone, e-mail, address, coordinates) stay in `src/lib/contact-links.ts`; dishes, prices, category notes and the official PDF references live in `src/data/menu.ts` (`menuCards`, `menuDocuments`); `src/lib/menu-data.ts` only reshapes them into columns for the current menu page.
 - Route head tags are built with `pageMeta()` from the page's data file; `src/test/content-files.test.ts` fails when text is written directly in markup.
