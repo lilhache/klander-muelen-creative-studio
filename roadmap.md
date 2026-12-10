@@ -6,4 +6,5 @@
 - [x] Menu page updated with the current 2026 menu and Sharing is caring PDFs supplied by the owner.
 - [ ] Map interactions and gallery motion: captured static fallbacks need restoration.
 - [x] Reservations: popup no longer opens on page load; new /reserveren page with booking steps, Google map, call and WhatsApp buttons.
+- [x] Move the complete former home page to /over-ons, add Over ons to every header and footer, and leave minimal temporary content at /.
 - [ ] Reservation flow inside Guestplan beyond opening the popup remains unverified.

@@ -5,7 +5,7 @@ import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/over-ons")({
-  head: () => ({ meta: [{ title: "Restaurant de Klandermuelen | Welkom in Dordrecht" }, { name: "description", content: "Genieten in Dordrecht bij De Klander Muelen: ons verhaal, heerlijke gerechten en een unieke locatie." }, { property: "og:title", content: "Restaurant de Klandermuelen | Welkom in Dordrecht" }, { property: "og:description", content: "Genieten in Dordrecht bij De Klander Muelen: ons verhaal, heerlijke gerechten en een unieke locatie." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "Over ons" }, { name: "description", content: "Genieten in Dordrecht bij De Klander Muelen: ons verhaal, heerlijke gerechten en een unieke locatie." }, { property: "og:title", content: "Over ons" }, { property: "og:description", content: "Genieten in Dordrecht bij De Klander Muelen: ons verhaal, heerlijke gerechten en een unieke locatie." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "home page header--sticky header--transparent", "data-color": "#C59D5F", "data-smoothscrolling": "" } } },
   component: Index,
 });
