@@ -2,6 +2,10 @@ html {
   scroll-behavior: smooth;
 }
 
+body:has(#welkom) {
+  margin: 0;
+}
+
 #page .home-hero {
   position: relative;
   isolation: isolate;
