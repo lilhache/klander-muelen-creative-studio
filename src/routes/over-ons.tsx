@@ -4,6 +4,8 @@ import { EigenarenSection } from "@/components/over-ons/EigenarenSection";
 import { GallerySection } from "@/components/over-ons/GallerySection";
 import { MenuTeaserSection } from "@/components/over-ons/MenuTeaserSection";
 import { OverHero } from "@/components/over-ons/OverHero";
+import { QuoteSection } from "@/components/over-ons/QuoteSection";
+import { TimelineSection } from "@/components/over-ons/TimelineSection";
 import { ParallaxBanner } from "@/components/over-ons/ParallaxBanner";
 import { VerhaalSection } from "@/components/over-ons/VerhaalSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -25,10 +27,12 @@ function OverOns() {
         <OverHero />
         <VerhaalSection />
         <EigenarenSection />
+        <TimelineSection />
         <ParallaxBanner id="gerechten" image={overOnsImages.dishesBanner} alt={dishesBanner.imageAlt} eyebrow={dishesBanner.secondary} title={dishesBanner.primary} />
         <MenuTeaserSection />
         <ParallaxBanner id="sfeer" image={overOnsImages.locationBanner} alt={locationBanner.imageAlt} eyebrow={locationBanner.secondary} title={locationBanner.primary} />
         <GallerySection />
+        <QuoteSection />
       </main>
       <SiteFooter />
     </div>

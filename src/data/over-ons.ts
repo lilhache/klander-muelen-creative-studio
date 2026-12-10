@@ -25,7 +25,7 @@ export const overOnsContent = {
   menu: {
     secondary: "Ontdek",
     primary: "Menu",
-    text: "Voor iedereen die net als wij enorm kunnen genieten van heerlijk eten en gezellig borrelen is De Klander Muelen als karakteristiek restaurant de place to be. Ervaar onze optimale smaakbeleving en ontdek onze gevarieerde en toegankelijke menukaart.",
+    text: "Voor iedereen die net als wij enorm kan genieten van heerlijk eten en gezellig borrelen, is De Klander Muelen als karakteristiek restaurant de place to be. Ervaar onze optimale smaakbeleving en ontdek onze gevarieerde en toegankelijke menukaart.",
     linkLabel: "Bekijk de volledige menukaart",
     imageAlt: "Glazen pot met borrelnoten op de bar, met de tapkranen op de achtergrond.",
   },
@@ -35,6 +35,55 @@ export const overOnsContent = {
     text: "Na 43 jaar droeg Han Elzerman De Klander Muelen over aan Bianca, Linsey en Kenneth. Samen met hun team zetten zij de gastvrije traditie van het restaurant voort.",
     imageAlt: "De eigenaren van De Klander Muelen voor het terras van het restaurant.",
   },
+  timeline: {
+    secondary: "Door de eeuwen heen",
+    primary: "Onze geschiedenis",
+    // Shown beside milestones the owner still has to confirm; remove once every item is confirmed.
+    pendingLabel: "[POR CONFIRMAR]",
+    items: [
+      {
+        year: "1646",
+        title: "De gevelsteen",
+        text: "In de gevel zit een steen met het opschrift ‘In de Klander Muelen 1646’. Hij toont een klandermolen: een met steen beladen bak op rollen, waarmee Dordts laken werd geglansd. Klanderen betekent ‘glanzend maken’.",
+        confirmed: true,
+      },
+      {
+        year: "Eind 17e eeuw",
+        title: "Van werkplaats tot woonhuis",
+        text: "De klandermolen wordt gesloten en het pand wordt als woonhuis ingericht. In de negentiende eeuw wonen er tientallen mensen onder één dak.",
+        confirmed: false,
+      },
+      {
+        year: "1966",
+        title: "Rijksmonument",
+        text: "Het hoekpand aan het Statenplein, met zijn gevel van het Dordtse type, wordt ingeschreven in het rijksmonumentenregister.",
+        confirmed: true,
+      },
+      {
+        year: "1976",
+        title: "De taveerne opent",
+        text: "Han Elzerman opent taveerne In de Klander Muelen. Ruim veertig jaar lang is hij het gezicht van de zaak.",
+        confirmed: true,
+      },
+      {
+        year: "2019",
+        title: "Een nieuwe generatie",
+        text: "Na 43 jaar draagt Han Elzerman het stokje over aan Bianca, Linsey en Kenneth, die ook restaurant ’t Bevertje runnen.",
+        confirmed: true,
+      },
+      {
+        year: "2024",
+        title: "Linsey en Kenneth",
+        text: "Bianca neemt afscheid; Linsey en Kenneth zetten De Klander Muelen samen voort.",
+        confirmed: false,
+      },
+    ],
+  },
+  quote: {
+    text: "Een pand met een rijk verleden, een tafel voor vandaag.",
+    caption: "De Klander Muelen · Statenplein, Dordrecht",
+    imageAlt: "Het monumentale pand van De Klander Muelen aan het Statenplein.",
+  },
   locationBanner: {
     secondary: "Sfeervol",
     primary: "Genieten",
@@ -43,7 +92,7 @@ export const overOnsContent = {
   location: {
     secondary: "Unieke",
     primary: "Locatie",
-    text: "Ons restaurant ligt centraal gelegen aan het Statenplein in een monumentaal pand. De ouderwetse en karakteristieke sferen van het pand zijn doorgevoerd in het restaurant. Naast de uitstraling en het eten zorgt de gastvrijheid van het personeel voor een bijzondere ervaring.",
+    text: "Ons restaurant ligt centraal aan het Statenplein, in een monumentaal pand. De ouderwetse, karakteristieke sfeer van het pand is doorgevoerd in het restaurant. Naast de uitstraling en het eten zorgt de gastvrijheid van het personeel voor een bijzondere ervaring.",
     galleryLabel: "Foto’s van De Klander Muelen",
     galleryAlts: [
       "Het uithangbord van De Klander Muelen aan de gevel.",
@@ -73,6 +122,7 @@ interface OverOnsImages {
   menu: SiteImage;
   owners: SiteImage;
   locationBanner: SiteImage;
+  quote: SiteImage;
   gallery: SiteImage[];
 }
 
@@ -93,6 +143,7 @@ export const overOnsImages: OverOnsImages = {
     srcSet: sizes([["f13b994f3add7495", 400], ["c5f2a09e0ea4947b", 768], ["6517c64ad5fef95d", 1024], ["09260d64e5320ca6", 1200], ["b6e46b0900e95e9b", 2048]]),
   },
   locationBanner: { src: a("e554652039a72f3f"), width: 2048, height: 1365 },
+  quote: { src: a("94d82c2fdc6d6dce"), width: 2048, height: 1365 },
   gallery: [
     {
       src: a("62120a94dced86da"),
