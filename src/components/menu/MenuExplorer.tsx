@@ -75,7 +75,7 @@ export function MenuExplorer() {
           <p className="mt-3 text-lg leading-8 text-heritage-ink">{menuContent.reader.text}</p>
           <a href={menuReader.href} target="_blank" rel="noopener" className="heritage-btn-primary mt-6">
             {menuContent.reader.label}
-            <span className="sr-only">{menuContent.reader.newTabHint}</span>
+            <span className="sr-only">{" "}{menuContent.reader.newTabHint}</span>
           </a>
         </div>
       </aside>
