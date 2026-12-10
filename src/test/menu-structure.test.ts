@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
-import { menuCards, menuContent, menuDocuments } from "@/data/menu";
+import { menuCards, menuContent, menuDocuments, menuReader } from "@/data/menu";
 import { regularMenuColumns, sharingMenuColumns } from "@/lib/menu-data";
 
 // Rule: the 2026 cards are complete in src/data/menu.ts: 64 dishes on the menu card, 37 on Sharing is caring.
@@ -34,8 +36,12 @@ describe("menu data structure", () => {
     expect(regularMenuColumns.flat().map((section) => section.title)).toEqual(menuCards[0]?.categories.map((category) => category.title));
   });
 
-  it("names the two official PDFs, not yet linked", () => {
+  it("links both official PDFs and the combined reader file, all present in public", () => {
     expect(menuDocuments.menukaart.fileName).toBe("Menukaart_Restaurant_Klander_Muelen_2026.pdf");
     expect(menuDocuments.sharing.fileName).toBe("13_A3_Kaart_2026_Sharing_Is_Caring.pdf");
+    for (const document of [menuDocuments.menukaart, menuDocuments.sharing, menuReader]) {
+      expect(document.href).toBe(`/menukaarten/${document.fileName}`);
+      expect(existsSync(`public${document.href}`)).toBe(true);
+    }
   });
 });

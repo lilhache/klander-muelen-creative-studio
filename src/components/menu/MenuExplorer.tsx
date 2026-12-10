@@ -2,7 +2,7 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { menuCards, menuContent } from "@/data/menu";
+import { menuCards, menuContent, menuReader } from "@/data/menu";
 import { openCategories, resolveMenuAnchor, toggleAllCategories } from "@/lib/menu-anchors";
 
 import { MenuCardSection } from "./MenuCardSection";
@@ -69,6 +69,14 @@ export function MenuExplorer() {
           {menuContent.allergy.lines.map((line) => (
             <p key={line} className="mt-3 text-lg leading-8 text-heritage-ink">{line}</p>
           ))}
+        </div>
+        <div id="pdf" className="mt-16 scroll-mt-[150px]">
+          <h2 className="font-display text-[2rem] font-semibold leading-tight text-heritage-ink">{menuContent.reader.title}</h2>
+          <p className="mt-3 text-lg leading-8 text-heritage-ink">{menuContent.reader.text}</p>
+          <a href={menuReader.href} target="_blank" rel="noopener" className="heritage-btn-primary mt-6">
+            {menuContent.reader.label}
+            <span className="sr-only">{menuContent.reader.newTabHint}</span>
+          </a>
         </div>
       </aside>
     </main>

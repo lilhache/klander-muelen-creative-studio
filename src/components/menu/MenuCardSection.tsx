@@ -16,7 +16,7 @@ export function MenuCardSection({ card }: { card: MenuCard }) {
         <span aria-hidden="true" className="mx-auto mt-6 block h-px w-20 bg-heritage-gold" />
         {card.serviceNote ? <p className="mt-6 text-base italic text-heritage-ink">{card.serviceNote}</p> : null}
         {card.document.href ? (
-          <a href={card.document.href} className="heritage-btn-secondary mt-6">{card.document.label}</a>
+          <a href={card.document.href} target="_blank" rel="noopener" className="heritage-btn-secondary mt-6">{card.document.label}</a>
         ) : null}
       </div>
       <div className="mt-10 border-t border-heritage-gold/60">

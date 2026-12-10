@@ -18,5 +18,6 @@
 - [x] Block A2: /over-ons reveal hook, hero gold rule animation, timeline, parallax quote, gallery hover zoom, Dutch proofreading.
 - [ ] Owner must confirm the two timeline items flagged `confirmed: false` (late 17th century, 2024) and whether Bianca is still an owner; then remove the pending label and update the owners section.
 - [x] Block B1: menu dishes, prices and notes moved to src/data/menu.ts by category; src/lib/menu-data.ts re-exports the page columns.
-- [ ] Official menu PDFs: upload both files and set `href` in `menuDocuments`; no category photos assigned yet.
+- [x] Official menu PDFs stored in public/menukaarten and linked from /menu, plus a combined reader PDF.
+- [ ] No category photos assigned to the menu yet.
 - [x] Block B2: /menu rebuilt as a heritage accordion (multiple open, category row, open/close all, anchor links) without captured CSS.
