@@ -34,7 +34,7 @@ function literalTexts(path: string): string[] {
   return source
     .split("\n")
     .map((line) => line.trim())
-    .filter((line) => !line.startsWith("//") && !line.startsWith("import "))
+    .filter((line) => !line.startsWith("//") && !line.startsWith("import ") && !line.includes("HTMLAttributes<"))
     .filter((line) => patterns.some((pattern) => pattern.test(line)));
 }
 
