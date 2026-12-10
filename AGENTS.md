@@ -30,12 +30,19 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Website import
-- Keep imported markup and interactive state in each route and retain the captured CSS; this preserves source structure and selector compatibility.
+- Pages not yet redesigned keep imported markup and interactive state in their route and retain the captured CSS; this preserves source structure and selector compatibility.
 - Load the original Guestplan booking service once in the shared root; captured reservation markup cannot perform live reservations.
 - Keep repaired parallax panels in normal source order; captured fixed coordinates otherwise cover unrelated page sections.
 - Phone, WhatsApp and map links come from `src/lib/contact-links.ts`; one source keeps every contact action on the same number.
 - Open the booking popup only through `openBooking()` in `src/lib/booking.ts`; Guestplan loads with `open: false` so it never appears uninvited.
 - Scope historical design adoption to header/footer selectors in the global stylesheet; keep captured content styles and import tokens intact so untouched pages retain their appearance.
+
+## Redesigned pages
+- A redesigned page loads no captured CSS: its route only assembles `SiteHeader`/`SiteFooter` from `src/components/site` and section components from `src/components/<page>/`, styled with Tailwind and `--heritage-*` tokens; captured selectors would fight the new design.
+- Buttons and small uppercase subtitles use the `heritage-btn-primary`, `heritage-btn-secondary` and `heritage-eyebrow` utilities from `src/styles.css`; one definition keeps hover and focus states identical.
+- Scroll-driven photos use `ParallaxImage` with the limits in `src/lib/parallax.ts`; it stays still on phones and with reduced motion.
+- Photo file paths of a page live beside its texts in `src/data/<section>.ts` as a separate language-independent export; shared link targets and the logo live in `src/lib/site-links.ts`.
+- Put `leading-*` after an arbitrary `text-[...]` size inside `cn()`; tailwind-merge drops a line height that precedes a font size.
 
 ## Content and translation
 - Every visitor-facing string (copy, button labels, alt, aria-label, head metadata, error and status messages) lives in `src/data/<section>.ts`; an English version is added later as a mirrored `<section>.en.ts`, so no markup changes are needed.
