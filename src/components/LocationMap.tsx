@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { siteContent } from "@/data/site";
 import { MAPS_HREF, RESTAURANT_POSITION } from "@/lib/contact-links";
 
 type MapsApi = {
@@ -41,7 +42,7 @@ export function LocationMap() {
           mapTypeControl: false,
           streetViewControl: false,
         });
-        new maps.Marker({ map, position: RESTAURANT_POSITION, title: "De Klander Muelen" });
+        new maps.Marker({ map, position: RESTAURANT_POSITION, title: siteContent.map.markerTitle });
       })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
@@ -49,10 +50,10 @@ export function LocationMap() {
 
   return (
     <div className={"reserve__map"}>
-      <div ref={container} className={"reserve__map-canvas"} role="region" aria-label="Kaart met de locatie van De Klander Muelen" />
+      <div ref={container} className={"reserve__map-canvas"} role="region" aria-label={siteContent.map.regionLabel} />
       {failed ? (
         <p className={"reserve__map-fallback"}>
-          De kaart kan nu niet worden geladen. <a href={MAPS_HREF} target="_blank" rel="noopener">Open in Google Maps</a>
+          {siteContent.map.loadError} <a href={MAPS_HREF} target="_blank" rel="noopener">{siteContent.map.openInMaps}</a>
         </p>
       ) : null}
     </div>

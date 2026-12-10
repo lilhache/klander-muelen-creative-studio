@@ -1,11 +1,16 @@
-import { useEffect, useState, useRef } from "react";
+import { Fragment, useEffect, useState, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { siteContent } from "@/data/site";
+import { navigation } from "@/data/navigation";
+import { pageMeta } from "@/lib/page-meta";
+import { menuContent } from "@/data/menu";
+import { ADDRESS, PHONE_DISPLAY } from "@/lib/contact-links";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
 import { regularMenuColumns, sharingMenuColumns, type MenuColumnsData, type MenuSectionData } from "@/lib/menu-data";
 
 export const Route = createFileRoute("/menu")({
-  head: () => ({ meta: [{ title: "Menu | Restaurant de Klandermuelen" }, { name: "description", content: "De menukaart van Restaurant de Klandermuelen in Dordrecht: lunch, voorgerechten, hoofdgerechten en sharing is caring." }, { property: "og:title", content: "Menu | Restaurant de Klandermuelen" }, { property: "og:description", content: "De menukaart van Restaurant de Klandermuelen in Dordrecht: lunch, voorgerechten, hoofdgerechten en sharing is caring." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: pageMeta(menuContent.meta, "summary") }),
   staticData: { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "page header--sticky", "data-color": "#C59D5F", "data-smoothscrolling": "" } } },
   component: Index,
 });
@@ -29,46 +34,46 @@ function Index() {
           <div className={"\x63ontainer"}>
             <div className={"flexbox"}>
               <div className={"flexbox__item"}>
-                <button ref={menuTrigger} aria-label={menuOpen ? "Sluit navigatie" : "Open navigatie"} aria-expanded={menuOpen} aria-controls="js-navigation--main" onClick={() => setMenuOpen(!menuOpen)} className={"nav-trigger  js-nav-trigger"}>
+                <button ref={menuTrigger} aria-label={menuOpen ? siteContent.header.closeNavigation : siteContent.header.openNavigation} aria-expanded={menuOpen} aria-controls="js-navigation--main" onClick={() => setMenuOpen(!menuOpen)} className={"nav-trigger  js-nav-trigger"}>
                   <span className={"nav-icon"} />
                 </button>
               </div>
               <div className={"flexbox__item  branding-container"}>
                 <div className={"site-header__branding"}>
                   <h1 className={"site-title site-title--image"}>
-                    <a className={"site-logo  site-logo--image"} href="/" rel="home" title="Restaurant de Klandermuelen">{"\n\t\t\t\t"}<img className={"site-logo-img--light"} src="/site-assets/d648204973de2c5d.png" alt="Restaurant de Klandermuelen" {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t\t\t"}<img className={"site-logo-img--dark"} src="/site-assets/646dfdb65bb6c89b.png" alt="Restaurant de Klandermuelen" {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t"}</a>
+                    <a className={"site-logo  site-logo--image"} href="/" rel="home" title={siteContent.name}>{"\n\t\t\t\t"}<img className={"site-logo-img--light"} src="/site-assets/d648204973de2c5d.png" alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t\t\t"}<img className={"site-logo-img--dark"} src="/site-assets/646dfdb65bb6c89b.png" alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t"}</a>
                   </h1>
                 </div>
               </div>
               <div className={"flexbox__item"}>
                 <nav className={"navigation  navigation--main"} id="js-navigation--main">
-                  <h2 className={"accessibility"}>Primary Navigation</h2>
+                  <h2 className={"accessibility"}>{siteContent.header.navigationTitle}</h2>
                   <ul id="menu-main-menu-2" className={"nav  nav--main  nav--items-menu"}>
                     <li id="menu-item-727" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-727"}>
-                      <a href="/">Home</a>
+                      <a href="/">{navigation.home.label}</a>
                     </li>
                     <li id="menu-item-over-ons" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-over-ons"}>
-                      <a href="/over-ons">Over ons</a>
+                      <a href="/over-ons">{navigation.overOns.label}</a>
                     </li>
                     <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
-                      <a aria-current="page" href="/menu">Menu</a>
+                      <a aria-current="page" href="/menu">{navigation.menu.label}</a>
                     </li>
                     <li id="menu-item-reserveren" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-reserveren"}>
-                      <a href="/reserveren">Reserveren</a>
+                      <a href="/reserveren">{navigation.reserveren.label}</a>
                     </li>
                     <li id="menu-item-730" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-730"}>
-                      <a href="/contact">Contact</a>
+                      <a href="/contact">{navigation.contact.label}</a>
                     </li>
                   </ul>
                   <ul id="menu-social-links" className={"nav--main  nav--items-social  nav"}>
                     <li id="menu-item-685" className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-685"}>
                       <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">
-                        <span className={"screen-reader-text"}>facebook</span>
+                        <span className={"screen-reader-text"}>{siteContent.social.facebook}</span>
                       </a>
                     </li>
                     <li id="menu-item-686" className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-686"}>
                       <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">
-                        <span className={"screen-reader-text"}>tripadvisor</span>
+                        <span className={"screen-reader-text"}>{siteContent.social.tripadvisor}</span>
                       </a>
                     </li>
                   </ul>
@@ -82,11 +87,11 @@ function Index() {
           <section className={"article__content"}>
             <div className={"\x63ontainer"}>
               <section className={"page__content  cf"}>
-                <MenuDocument title="Menukaart" columns={regularMenuColumns} />
+                <MenuDocument title={menuContent.regularTitle} columns={regularMenuColumns} />
                 <MenuDocument
-                  title="Sharing is caring"
+                  title={menuContent.sharingTitle}
                   columns={sharingMenuColumns}
-                  serviceNote="Alle sharing is caring gerechten zijn tot 21.30 uur te bestellen"
+                  serviceNote={menuContent.sharingServiceNote}
                 />
               </section>
             </div>
@@ -126,9 +131,10 @@ function MenuDocument({
       </div>
       {serviceNote ? <p className={"imported-menu__service-note"}>{serviceNote}</p> : null}
       <p className={"imported-menu__allergy"}>
-        <strong>Heeft u een voedselallergie?</strong><br />
-        Niet alle ingrediënten staan op onze menukaart.<br />
-        Heeft u een allergie? Laat het ons weten!
+        <strong>{menuContent.allergy.title}</strong>
+        {menuContent.allergy.lines.map((line) => (
+          <Fragment key={line}><br />{line}</Fragment>
+        ))}
       </p>
       <div className={"pixcode  pixcode--separator  separator separator--flower"}>✻</div>
     </>
@@ -170,34 +176,32 @@ function ImportedFooter() {
           <div className={"footer-widget-area  \x63ol-3  "}>
             <aside className={"sidebar"}>
               <div id="nav_menu-3" className={"widget widget--menu widget_nav_menu"}>
-                <h4 className={"widget__title widget--menu__title"}>Volg ons</h4>
+                <h4 className={"widget__title widget--menu__title"}>{siteContent.footer.followTitle}</h4>
                 <div className={"menu-social-links-container"}>
                   <ul id="menu-social-links-1" className={"menu"}>
                     <li className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-685"}>
-                      <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">facebook</a>
+                      <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">{siteContent.social.facebook}</a>
                     </li>
                     <li className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-686"}>
-                      <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">tripadvisor</a>
+                      <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">{siteContent.social.tripadvisor}</a>
                     </li>
                   </ul>
                 </div>
               </div>
               <div id="text-7" className={"widget widget--menu widget_text"}>
-                <h4 className={"widget__title widget--menu__title"}>Contact</h4>
+                <h4 className={"widget__title widget--menu__title"}>{siteContent.footer.contactTitle}</h4>
                 <div className={"textwidget"}>
-                  <p>Statenplein 149-150<br />
-    3311 NH Dordrecht<br />
-    078 635 6338</p>
+                  <p>{ADDRESS.street}<br />{ADDRESS.postalCity}<br />{PHONE_DISPLAY}</p>
                 </div>
               </div>
               <div id="text-8" className={"widget widget--menu widget_text"}>
-                <h4 className={"widget__title widget--menu__title"}>Links</h4>
+                <h4 className={"widget__title widget--menu__title"}>{siteContent.footer.linksTitle}</h4>
                 <div className={"textwidget"}>
                   <p>
-                    <a href="/over-ons">Over ons</a>
+                    <a href="/over-ons">{navigation.overOns.label}</a>
                   </p>
                   <p>
-                    <a href="http://www.restauranthetbevertje.nl/">Restaurant ’t Bevertje</a>
+                    <a href="http://www.restauranthetbevertje.nl/">{siteContent.footer.partnerLabel}</a>
                   </p>
                 </div>
               </div>
@@ -210,11 +214,11 @@ function ImportedFooter() {
           <path fill="#FFFFFF" d="M80.3,61.5c0,0,22.1-2.7,43.1-5.4s41-5.4,36.6-5.4c-21.7,0-34.1-12.7-44.9-25.4S95.3,0,80.3,0c-15,0-24.1,12.7-34.9,25.4S22.3,50.8,0.6,50.8c-4.3,0-6.5,0,3.5,1.3S36.2,56.1,80.3,61.5z" />
         </svg>
         <div className={"btn--top"}>
-          <a className={"btn--top_text"} href="#" aria-label="Naar boven" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--top"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--bottom"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t"}</a>
+          <a className={"btn--top_text"} href="#" aria-label={siteContent.footer.backToTop} onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--top"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--bottom"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t"}</a>
         </div>
         <div className={"\x63ontainer"}>
           <div className={"footer-container"}>
-            <div className={"copyright-text"}>© Klandermuelen</div>
+            <div className={"copyright-text"}>{siteContent.footer.copyright}</div>
           </div>
         </div>
       </div>

@@ -1,21 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { siteContent } from "@/data/site";
+import { navigation } from "@/data/navigation";
+import { pageMeta } from "@/lib/page-meta";
+import { ADDRESS, PHONE_DISPLAY } from "@/lib/contact-links";
 import { homeContent } from "../data/home";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
 import homeCSS from "../styles/pages/home.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Home | Restaurant de Klandermuelen" },
-      { name: "description", content: "Welkom bij Restaurant de Klandermuelen, gevestigd in een monumentaal pand uit de zeventiende eeuw in Dordrecht." },
-      { property: "og:title", content: "Home | Restaurant de Klandermuelen" },
-      { property: "og:description", content: "Welkom bij Restaurant de Klandermuelen, gevestigd in een monumentaal pand uit de zeventiende eeuw in Dordrecht." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: pageMeta(homeContent.meta, "summary_large_image") }),
   staticData: {
     importedDocument: {
       html: { className: "video supports flexbox is--loaded", lang: "nl" },
@@ -61,7 +56,7 @@ function Index() {
               <div className="flexbox__item">
                 <button
                   ref={menuTrigger}
-                  aria-label={menuOpen ? "Sluit navigatie" : "Open navigatie"}
+                  aria-label={menuOpen ? siteContent.header.closeNavigation : siteContent.header.openNavigation}
                   aria-expanded={menuOpen}
                   aria-controls="js-navigation--main"
                   onClick={() => setMenuOpen(!menuOpen)}
@@ -73,42 +68,42 @@ function Index() {
               <div className="flexbox__item branding-container">
                 <div className="site-header__branding">
                   <h1 className="site-title site-title--image">
-                    <Link className="site-logo site-logo--image" to="/" rel="home" title="Restaurant de Klandermuelen">
-                      <img className="site-logo-img--light" src="/site-assets/d648204973de2c5d.png" alt="Restaurant de Klandermuelen" />
-                      <img className="site-logo-img--dark" src="/site-assets/646dfdb65bb6c89b.png" alt="Restaurant de Klandermuelen" />
+                    <Link className="site-logo site-logo--image" to="/" rel="home" title={siteContent.name}>
+                      <img className="site-logo-img--light" src="/site-assets/d648204973de2c5d.png" alt={siteContent.name} />
+                      <img className="site-logo-img--dark" src="/site-assets/646dfdb65bb6c89b.png" alt={siteContent.name} />
                     </Link>
                   </h1>
                 </div>
               </div>
               <div className="flexbox__item">
                 <nav className="navigation navigation--main" id="js-navigation--main">
-                  <h2 className="accessibility">Primary Navigation</h2>
+                  <h2 className="accessibility">{siteContent.header.navigationTitle}</h2>
                   <ul id="menu-main-menu-2" className="nav nav--main nav--items-menu">
                     <li id="menu-item-727" className="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-5 current_page_item menu-item-727">
-                      <Link aria-current="page" to="/">Home</Link>
+                      <Link aria-current="page" to="/">{navigation.home.label}</Link>
                     </li>
                     <li id="menu-item-over-ons" className="menu-item menu-item-type-post_type menu-item-object-page menu-item-over-ons">
-                      <Link to="/over-ons">Over ons</Link>
+                      <Link to="/over-ons">{navigation.overOns.label}</Link>
                     </li>
                     <li id="menu-item-963" className="menu-item menu-item-type-post_type menu-item-object-page menu-item-963">
-                      <Link to="/menu">Menu</Link>
+                      <Link to="/menu">{navigation.menu.label}</Link>
                     </li>
                     <li id="menu-item-reserveren" className="menu-item menu-item-type-post_type menu-item-object-page menu-item-reserveren">
-                      <Link to="/reserveren">Reserveren</Link>
+                      <Link to="/reserveren">{navigation.reserveren.label}</Link>
                     </li>
                     <li id="menu-item-730" className="menu-item menu-item-type-post_type menu-item-object-page menu-item-730">
-                      <Link to="/contact">Contact</Link>
+                      <Link to="/contact">{navigation.contact.label}</Link>
                     </li>
                   </ul>
                   <ul id="menu-social-links" className="nav--main nav--items-social nav">
                     <li className="menu-item menu-item-type-custom menu-item-object-custom menu-item-685">
                       <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">
-                        <span className="screen-reader-text">facebook</span>
+                        <span className="screen-reader-text">{siteContent.social.facebook}</span>
                       </a>
                     </li>
                     <li className="menu-item menu-item-type-custom menu-item-object-custom menu-item-686">
                       <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">
-                        <span className="screen-reader-text">tripadvisor</span>
+                        <span className="screen-reader-text">{siteContent.social.tripadvisor}</span>
                       </a>
                     </li>
                   </ul>
@@ -206,29 +201,29 @@ function ImportedFooter() {
           <div className="footer-widget-area col-3">
             <aside className="sidebar">
               <div id="nav_menu-3" className="widget widget--menu widget_nav_menu">
-                <h4 className="widget__title widget--menu__title">Volg ons</h4>
+                <h4 className="widget__title widget--menu__title">{siteContent.footer.followTitle}</h4>
                 <div className="menu-social-links-container">
                   <ul id="menu-social-links-1" className="menu">
                     <li className="menu-item menu-item-type-custom menu-item-object-custom menu-item-685">
-                      <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">facebook</a>
+                      <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">{siteContent.social.facebook}</a>
                     </li>
                     <li className="menu-item menu-item-type-custom menu-item-object-custom menu-item-686">
-                      <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">tripadvisor</a>
+                      <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">{siteContent.social.tripadvisor}</a>
                     </li>
                   </ul>
                 </div>
               </div>
               <div id="text-7" className="widget widget--menu widget_text">
-                <h4 className="widget__title widget--menu__title">Contact</h4>
+                <h4 className="widget__title widget--menu__title">{siteContent.footer.contactTitle}</h4>
                 <div className="textwidget">
-                  <p>Statenplein 149-150<br />3311 NH Dordrecht<br />078 635 6338</p>
+                  <p>{ADDRESS.street}<br />{ADDRESS.postalCity}<br />{PHONE_DISPLAY}</p>
                 </div>
               </div>
               <div id="text-8" className="widget widget--menu widget_text">
-                <h4 className="widget__title widget--menu__title">Links</h4>
+                <h4 className="widget__title widget--menu__title">{siteContent.footer.linksTitle}</h4>
                 <div className="textwidget">
-                  <p><Link to="/over-ons">Over ons</Link></p>
-                  <p><a href="http://www.restauranthetbevertje.nl/">Restaurant ’t Bevertje</a></p>
+                  <p><Link to="/over-ons">{navigation.overOns.label}</Link></p>
+                  <p><a href="http://www.restauranthetbevertje.nl/">{siteContent.footer.partnerLabel}</a></p>
                 </div>
               </div>
             </aside>
@@ -238,7 +233,7 @@ function ImportedFooter() {
       <div className="copyright-area copyright-area__dark">
         <div className="container">
           <div className="footer-container">
-            <div className="copyright-text">© Klandermuelen</div>
+            <div className="copyright-text">{siteContent.footer.copyright}</div>
           </div>
         </div>
       </div>

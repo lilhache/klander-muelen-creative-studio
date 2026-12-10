@@ -1,11 +1,17 @@
 import type { CSSProperties } from "react";
 import { useEffect, useState, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { siteContent } from "@/data/site";
+import { navigation } from "@/data/navigation";
+import { pageMeta } from "@/lib/page-meta";
+import { overOnsContent } from "@/data/over-ons";
+import { FirstLetterText } from "@/components/FirstLetterText";
+import { ADDRESS, PHONE_DISPLAY } from "@/lib/contact-links";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/over-ons")({
-  head: () => ({ meta: [{ title: "Over ons" }, { name: "description", content: "Genieten in Dordrecht bij De Klander Muelen: ons verhaal, heerlijke gerechten en een unieke locatie." }, { property: "og:title", content: "Over ons" }, { property: "og:description", content: "Genieten in Dordrecht bij De Klander Muelen: ons verhaal, heerlijke gerechten en een unieke locatie." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: pageMeta(overOnsContent.meta, "summary_large_image") }),
   staticData: { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "home page header--sticky header--transparent", "data-color": "#C59D5F", "data-smoothscrolling": "" } } },
   component: Index,
 });
@@ -29,46 +35,46 @@ function Index() {
           <div className={"\x63ontainer"}>
             <div className={"flexbox"}>
               <div className={"flexbox__item"}>
-                <button ref={menuTrigger} aria-label={menuOpen ? "Sluit navigatie" : "Open navigatie"} aria-expanded={menuOpen} aria-controls="js-navigation--main" onClick={() => setMenuOpen(!menuOpen)} className={"nav-trigger  js-nav-trigger"}>
+                <button ref={menuTrigger} aria-label={menuOpen ? siteContent.header.closeNavigation : siteContent.header.openNavigation} aria-expanded={menuOpen} aria-controls="js-navigation--main" onClick={() => setMenuOpen(!menuOpen)} className={"nav-trigger  js-nav-trigger"}>
                   <span className={"nav-icon"} />
                 </button>
               </div>
               <div className={"flexbox__item  branding-container"}>
                 <div className={"site-header__branding"}>
                   <h1 className={"site-title site-title--image"}>
-                    <a className={"site-logo  site-logo--image"} href="/" rel="home" title="Restaurant de Klandermuelen">{"\n\t\t\t\t"}<img className={"site-logo-img--light"} src="/site-assets/d648204973de2c5d.png" alt="Restaurant de Klandermuelen" {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t\t\t"}<img className={"site-logo-img--dark"} src="/site-assets/646dfdb65bb6c89b.png" alt="Restaurant de Klandermuelen" {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t"}</a>
+                    <a className={"site-logo  site-logo--image"} href="/" rel="home" title={siteContent.name}>{"\n\t\t\t\t"}<img className={"site-logo-img--light"} src="/site-assets/d648204973de2c5d.png" alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t\t\t"}<img className={"site-logo-img--dark"} src="/site-assets/646dfdb65bb6c89b.png" alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t"}</a>
                   </h1>
                 </div>
               </div>
               <div className={"flexbox__item"}>
                 <nav className={"navigation  navigation--main"} id="js-navigation--main">
-                  <h2 className={"accessibility"}>Primary Navigation</h2>
+                  <h2 className={"accessibility"}>{siteContent.header.navigationTitle}</h2>
                   <ul id="menu-main-menu-2" className={"nav  nav--main  nav--items-menu"}>
                     <li id="menu-item-727" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-727"}>
-                      <a href="/">Home</a>
+                      <a href="/">{navigation.home.label}</a>
                     </li>
                     <li id="menu-item-over-ons" className={"menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item current_page_item menu-item-over-ons"}>
-                      <a aria-current="page" href="/over-ons">Over ons</a>
+                      <a aria-current="page" href="/over-ons">{navigation.overOns.label}</a>
                     </li>
                     <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
-                      <a href="/menu">Menu</a>
+                      <a href="/menu">{navigation.menu.label}</a>
                     </li>
                     <li id="menu-item-reserveren" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-reserveren"}>
-                      <a href="/reserveren">Reserveren</a>
+                      <a href="/reserveren">{navigation.reserveren.label}</a>
                     </li>
                     <li id="menu-item-730" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-730"}>
-                      <a href="/contact">Contact</a>
+                      <a href="/contact">{navigation.contact.label}</a>
                     </li>
                   </ul>
                   <ul id="menu-social-links" className={"nav--main  nav--items-social  nav"}>
                     <li id="menu-item-685" className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-685"}>
                       <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">
-                        <span className={"screen-reader-text"}>facebook</span>
+                        <span className={"screen-reader-text"}>{siteContent.social.facebook}</span>
                       </a>
                     </li>
                     <li id="menu-item-686" className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-686"}>
                       <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">
-                        <span className={"screen-reader-text"}>tripadvisor</span>
+                        <span className={"screen-reader-text"}>{siteContent.social.tripadvisor}</span>
                       </a>
                     </li>
                   </ul>
@@ -83,12 +89,12 @@ function Index() {
         <a id="ontdek-menu" />
         <header id="post-574-title" className={"c-hero  article__header  article__header--page two-thirds-height"} style={{ minHeight: "576px" }} data-site-import-responsive="73">
           <div className={"c-hero__background c-hero__layer rellax-element"} data-rellax="" data-rellax-container="" style={{ position: "fixed", top: "1399.42px", left: "12px", width: "1497px", height: "696px", transform: "translate3d(0px, -1944px, 0px)" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":2592},\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":633}}"} data-site-import-responsive="305">
-            <img className={"c-hero__image"} data-rellax="" src="/site-assets/3ef4e246731c5598.jpg" alt="Ontdek menu" style={{ position: "absolute", top: "-42px", left: "-84.3531px", width: "1665.71px", height: "780px", transform: "translate3d(0px, 314.289px, 0px) scale(1)" }} data-site-import-responsive="306" data-site-import-scroll-header={"{\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":633}}"} />
+            <img className={"c-hero__image"} data-rellax="" src="/site-assets/3ef4e246731c5598.jpg" alt={overOnsContent.dishesBanner.imageAlt} style={{ position: "absolute", top: "-42px", left: "-84.3531px", width: "1665.71px", height: "780px", transform: "translate3d(0px, 314.289px, 0px) scale(1)" }} data-site-import-responsive="306" data-site-import-scroll-header={"{\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":633}}"} />
           </div>
           <div className={"c-hero__wrapper"}>
             <hgroup className={"article__headline"}>
-              <h2 className={"headline__secondary"} style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}><span className={"first-letter"}>H</span>eerlijke</h2>
-              <h1 className={"headline__primary"} style={{ marginRight: "-0.1em", letterSpacing: "0.2em", opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}>Gerechten</h1>
+              <h2 className={"headline__secondary"} style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}><FirstLetterText text={overOnsContent.dishesBanner.secondary} /></h2>
+              <h1 className={"headline__primary"} style={{ marginRight: "-0.1em", letterSpacing: "0.2em", opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}>{overOnsContent.dishesBanner.primary}</h1>
             </hgroup>
           </div>
         </header>
@@ -96,12 +102,12 @@ function Index() {
         <a id="unieke-locatie" />
         <header id="post-32-title" className={"c-hero  article__header  article__header--page two-thirds-height"} style={{ minHeight: "576px" }} data-site-import-responsive="108">
           <div className={"c-hero__background c-hero__layer rellax-element"} data-rellax="" data-rellax-container="" style={{ position: "fixed", top: "2602.86px", left: "12px", width: "1497px", height: "696px", transform: "translate3d(0px, -3240px, 0px)" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":633}}"} data-site-import-responsive="310">
-            <img className={"c-hero__image"} data-rellax="" src="/site-assets/e554652039a72f3f.jpg" alt="Unieke locatie" style={{ position: "absolute", top: "-150.878px", left: "0px", width: "1497px", height: "997.756px", transform: "translate3d(0px, 360.57px, 0px) scale(1)" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":633}}"} data-site-import-responsive="311" />
+            <img className={"c-hero__image"} data-rellax="" src="/site-assets/e554652039a72f3f.jpg" alt={overOnsContent.locationBanner.imageAlt} style={{ position: "absolute", top: "-150.878px", left: "0px", width: "1497px", height: "997.756px", transform: "translate3d(0px, 360.57px, 0px) scale(1)" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":633}}"} data-site-import-responsive="311" />
           </div>
           <div className={"c-hero__wrapper"}>
             <hgroup className={"article__headline"}>
-              <h2 className={"headline__secondary"} style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}><span className={"first-letter"}>S</span>feervol</h2>
-              <h1 className={"headline__primary"} style={{ marginRight: "-0.1em", letterSpacing: "0.2em", opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}>Genieten</h1>
+              <h2 className={"headline__secondary"} style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}><FirstLetterText text={overOnsContent.locationBanner.secondary} /></h2>
+              <h1 className={"headline__primary"} style={{ marginRight: "-0.1em", letterSpacing: "0.2em", opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}>{overOnsContent.locationBanner.primary}</h1>
             </hgroup>
           </div>
         </header>
@@ -128,12 +134,12 @@ function ImportedHeaderWeZijnOpen() {
   return (
     <header id="post-5-title" className={"c-hero  article__header  article__header--page full-height"} style={{ minHeight: "864px" }} data-site-import-responsive="29">
       <div className={"c-hero__background c-hero__layer rellax-element"} data-rellax="" data-rellax-container="" style={{ position: "fixed", top: "-60px", left: "12px", width: "1497px", height: "984px", transform: "translate3d(0px, 0px, 0px)" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":1296},\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":1266}}"} data-site-import-responsive="30">
-        <img className={"c-hero__image"} data-rellax="" src="/site-assets/79db2e2487524610.jpg" alt="Home Page" style={{ position: "absolute", top: "30px", left: "-132.361px", width: "1761.72px", height: "924px", transform: "translate3d(0px, 0px, 0px) scale(1)" }} data-site-import-responsive="31" />
+        <img className={"c-hero__image"} data-rellax="" src="/site-assets/79db2e2487524610.jpg" alt={overOnsContent.hero.imageAlt} style={{ position: "absolute", top: "30px", left: "-132.361px", width: "1761.72px", height: "924px", transform: "translate3d(0px, 0px, 0px) scale(1)" }} data-site-import-responsive="31" />
       </div>
       <div className={"c-hero__wrapper"}>
         <hgroup className={"article__headline"}>
-          <h2 className={"headline__secondary"} style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}><span className={"first-letter"}>W</span>e zijn open</h2>
-          <h1 className={"headline__primary"} style={{ marginRight: "-0.1em", letterSpacing: "0.2em", opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}>De Klander Muelen</h1>
+          <h2 className={"headline__secondary"} style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}><FirstLetterText text={overOnsContent.hero.secondary} /></h2>
+          <h1 className={"headline__primary"} style={{ marginRight: "-0.1em", letterSpacing: "0.2em", opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}>{overOnsContent.hero.primary}</h1>
           <div className={"headline__description"} style={{ opacity: "1" }}>
             <div className={"pixcode  pixcode--separator  separator separator--line-flower separator_color--light"} style={{ width: "571.812px" }} data-site-import-responsive="38">
               <div className={"line  \x6cine--left"} style={{ width: "42%", opacity: "1" }} />
@@ -144,7 +150,7 @@ function ImportedHeaderWeZijnOpen() {
                 <div className={"arrow arrow--right"} style={{ opacity: "1" }} />
               </div>
             </div>
-            <h5 style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}>genieten in Dordrecht</h5>
+            <h5 style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}>{overOnsContent.hero.tagline}</h5>
           </div>
         </hgroup>
       </div>
@@ -162,14 +168,14 @@ function ImportedArticleOntdek() {
               <div className={"island grid__item six-twelfths palm-one-whole"}>
                 <p style={{ textAlign: "center" }} />
                 <hgroup className={"pixcode  pixcode--heading article__headline"}>
-                  <h2 className={"headline__secondary"}><span className={"first-letter"}>O</span>ntdek</h2>
-                  <h1 className={"headline__primary"}>Ons verhaal</h1>
+                  <h2 className={"headline__secondary"}><FirstLetterText text={overOnsContent.story.secondary} /></h2>
+                  <h1 className={"headline__primary"}>{overOnsContent.story.primary}</h1>
                 </hgroup>
                 <p style={{ textAlign: "center" }} />
                 <div className={"pixcode  pixcode--separator  separator separator--flower separator_color--color"}>✻</div>
-                <p style={{ textAlign: "center" }}>De Klander Muelen bestaat al sinds 1976 en is gevestigd in een 17de-eeuws rijksmonument. Na 43 jaar heeft Han Elzerman besloten het stokje over te dragen aan Bianca, Linsey en Kenneth.</p>
+                <p style={{ textAlign: "center" }}>{overOnsContent.story.text}</p>
                 <p style={{ textAlign: "center" }}>
-                  <a className={"pixcode  pixcode--btn  btn  btn--text"}>Lees meer</a>
+                  <a className={"pixcode  pixcode--btn  btn  btn--text"}>{overOnsContent.story.linkLabel}</a>
                 </p>
               </div>
               <div className={"grid__item six-twelfths palm-one-whole"}>
@@ -233,13 +239,13 @@ function ImportedArticleOntdek2() {
               </div>
               <div className={"island grid__item six-twelfths palm-one-whole"}>
                 <hgroup className={"pixcode  pixcode--heading article__headline"}>
-                  <h2 className={"headline__secondary"}><span className={"first-letter"}>O</span>ntdek</h2>
-                  <h1 className={"headline__primary"}>Menu</h1>
+                  <h2 className={"headline__secondary"}><FirstLetterText text={overOnsContent.menu.secondary} /></h2>
+                  <h1 className={"headline__primary"}>{overOnsContent.menu.primary}</h1>
                 </hgroup>
                 <div className={"pixcode  pixcode--separator  separator separator--flower separator_color--dark"}>✻</div>
-                <p style={{ textAlign: "center" }}>Voor iedereen die net als wij enorm kunnen genieten van heerlijk eten en gezellig borrelen is De Klander Muelen als karakteristiek restaurant de place to be. Ervaar onze optimale smaakbeleving en ontdek onze gevarieerde en toegankelijke menukaart.</p>
+                <p style={{ textAlign: "center" }}>{overOnsContent.menu.text}</p>
                 <p style={{ textAlign: "center" }}>
-                  <a className={"pixcode  pixcode--btn  btn  btn--text"} href="/menu">Bekijk de volledige menukaart</a>
+                  <a className={"pixcode  pixcode--btn  btn  btn--text"} href="/menu">{overOnsContent.menu.linkLabel}</a>
                 </p>
               </div>
             </div>
@@ -259,11 +265,11 @@ function ImportedArticleUnieke() {
             <div className={"pixcode  pixcode--grid  \x67rid"}>
               <div className={"island grid__item six-twelfths palm-one-whole"}>
                 <hgroup className={"pixcode  pixcode--heading article__headline"}>
-                  <h2 className={"headline__secondary"}><span className={"first-letter"}>U</span>nieke</h2>
-                  <h1 className={"headline__primary"}>Locatie</h1>
+                  <h2 className={"headline__secondary"}><FirstLetterText text={overOnsContent.location.secondary} /></h2>
+                  <h1 className={"headline__primary"}>{overOnsContent.location.primary}</h1>
                 </hgroup>
                 <div className={"pixcode  pixcode--separator  separator separator--flower separator_color--dark"}>✻</div>
-                <p style={{ textAlign: "center" }}>Ons restaurant ligt centraal gelegen aan het Statenplein in een monumentaal pand. De ouderwetse en karakteristieke sferen van het pand zijn doorgevoerd in het restaurant. Naast de uitstraling en het eten zorgt de gastvrijheid van het personeel voor een bijzondere ervaring.</p>
+                <p style={{ textAlign: "center" }}>{overOnsContent.location.text}</p>
               </div>
               <div className={"grid__item six-twelfths palm-one-whole"}>
                 <p> </p>
@@ -306,34 +312,32 @@ function ImportedFooter() {
           <div className={"footer-widget-area  \x63ol-3  "}>
             <aside className={"sidebar"}>
               <div id="nav_menu-3" className={"widget widget--menu widget_nav_menu"}>
-                <h4 className={"widget__title widget--menu__title"}>Volg ons</h4>
+                <h4 className={"widget__title widget--menu__title"}>{siteContent.footer.followTitle}</h4>
                 <div className={"menu-social-links-container"}>
                   <ul id="menu-social-links-1" className={"menu"}>
                     <li className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-685"}>
-                      <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">facebook</a>
+                      <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">{siteContent.social.facebook}</a>
                     </li>
                     <li className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-686"}>
-                      <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">tripadvisor</a>
+                      <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">{siteContent.social.tripadvisor}</a>
                     </li>
                   </ul>
                 </div>
               </div>
               <div id="text-7" className={"widget widget--menu widget_text"}>
-                <h4 className={"widget__title widget--menu__title"}>Contact</h4>
+                <h4 className={"widget__title widget--menu__title"}>{siteContent.footer.contactTitle}</h4>
                 <div className={"textwidget"}>
-                  <p>Statenplein 149-150<br />
-    3311 NH Dordrecht<br />
-    078 635 6338</p>
+                  <p>{ADDRESS.street}<br />{ADDRESS.postalCity}<br />{PHONE_DISPLAY}</p>
                 </div>
               </div>
               <div id="text-8" className={"widget widget--menu widget_text"}>
-                <h4 className={"widget__title widget--menu__title"}>Links</h4>
+                <h4 className={"widget__title widget--menu__title"}>{siteContent.footer.linksTitle}</h4>
                 <div className={"textwidget"}>
                   <p>
-                    <a href="/over-ons">Over ons</a>
+                    <a href="/over-ons">{navigation.overOns.label}</a>
                   </p>
                   <p>
-                    <a href="http://www.restauranthetbevertje.nl/">Restaurant ’t Bevertje</a>
+                    <a href="http://www.restauranthetbevertje.nl/">{siteContent.footer.partnerLabel}</a>
                   </p>
                 </div>
               </div>
@@ -346,11 +350,11 @@ function ImportedFooter() {
           <path fill="#FFFFFF" d="M80.3,61.5c0,0,22.1-2.7,43.1-5.4s41-5.4,36.6-5.4c-21.7,0-34.1-12.7-44.9-25.4S95.3,0,80.3,0c-15,0-24.1,12.7-34.9,25.4S22.3,50.8,0.6,50.8c-4.3,0-6.5,0,3.5,1.3S36.2,56.1,80.3,61.5z" />
         </svg>
         <div className={"btn--top"}>
-          <a className={"btn--top_text"} href="#" aria-label="Naar boven" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--top"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--bottom"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t"}</a>
+          <a className={"btn--top_text"} href="#" aria-label={siteContent.footer.backToTop} onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--top"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t\t"}<span className={"btn__arrow btn__arrow--bottom"} style={{ opacity: "1", transform: "matrix(0.70711, 0.7071, -0.7071, 0.70711, -5, 15)" }} />{"\n\t\t\t\t"}</a>
         </div>
         <div className={"\x63ontainer"}>
           <div className={"footer-container"}>
-            <div className={"copyright-text"}>© Klandermuelen</div>
+            <div className={"copyright-text"}>{siteContent.footer.copyright}</div>
           </div>
         </div>
       </div>

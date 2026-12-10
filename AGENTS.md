@@ -36,3 +36,9 @@ use the editor.
 - Phone, WhatsApp and map links come from `src/lib/contact-links.ts`; one source keeps every contact action on the same number.
 - Open the booking popup only through `openBooking()` in `src/lib/booking.ts`; Guestplan loads with `open: false` so it never appears uninvited.
 - Scope historical design adoption to header/footer selectors in the global stylesheet; keep captured content styles and import tokens intact so untouched pages retain their appearance.
+
+## Content and translation
+- Every visitor-facing string (copy, button labels, alt, aria-label, head metadata, error and status messages) lives in `src/data/<section>.ts`; an English version is added later as a mirrored `<section>.en.ts`, so no markup changes are needed.
+- Shared texts come from `src/data/site.ts`, navigation labels from `src/data/navigation.ts`, opening hours from `src/data/opening-hours.ts`; one source avoids translating the same text per page.
+- Language-independent values (phone, e-mail, address, coordinates) stay in `src/lib/contact-links.ts`; dishes and prices stay in `src/lib/menu-data.ts`.
+- Route head tags are built with `pageMeta()` from the page's data file; `src/test/content-files.test.ts` fails when text is written directly in markup.

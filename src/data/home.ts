@@ -1,4 +1,9 @@
 export const homeContent = {
+  meta: {
+    title: "Home | Restaurant de Klandermuelen",
+    description:
+      "Welkom bij Restaurant de Klandermuelen, gevestigd in een monumentaal pand uit de zeventiende eeuw in Dordrecht.",
+  },
   eyebrow: "Sinds 1976 · Dordrecht",
   title: "Een monument vol leven",
   description:
