@@ -66,7 +66,17 @@ const a = (name: string) => `/site-assets/${name}.jpg`;
 const sizes = (entries: [string, number][]) => entries.map(([name, width]) => `${a(name)} ${width}w`).join(", ");
 
 // Photo files of the Over ons page. Language-independent: an English version reuses them.
-export const overOnsImages = {
+interface OverOnsImages {
+  hero: SiteImage;
+  story: SiteImage;
+  dishesBanner: SiteImage;
+  menu: SiteImage;
+  owners: SiteImage;
+  locationBanner: SiteImage;
+  gallery: SiteImage[];
+}
+
+export const overOnsImages: OverOnsImages = {
   hero: { src: a("79db2e2487524610"), width: 1899, height: 996 },
   story: {
     src: a("423188431bfd3517"),
@@ -104,4 +114,4 @@ export const overOnsImages = {
     },
     { src: a("f8ee9f43be1f9da9"), width: 2048, height: 1365 },
   ],
-} satisfies Record<string, SiteImage | SiteImage[]>;
+};

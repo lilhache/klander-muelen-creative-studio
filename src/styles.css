@@ -217,8 +217,84 @@
   --color-heritage-ink: var(--heritage-ink);
   --color-heritage-contrast: var(--heritage-contrast);
   --color-heritage-gold: var(--heritage-gold);
+  --color-heritage-gold-hover: var(--heritage-gold-hover);
   --color-heritage-gold-ink: var(--heritage-gold-ink);
   --color-heritage-muted-on-dark: var(--heritage-muted-on-dark);
+}
+
+/* Shared pieces of redesigned pages (src/components/site and the page sections). */
+@utility heritage-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+@utility heritage-btn-primary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 1px solid var(--heritage-button-primary);
+  border-radius: var(--heritage-button-radius);
+  background: var(--heritage-button-primary);
+  color: var(--heritage-button-primary-foreground);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+  &:hover {
+    background: var(--heritage-gold-hover);
+    transform: translateY(-2px);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--heritage-focus-on-light);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
+}
+@utility heritage-btn-secondary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border: 1px solid var(--heritage-rule);
+  border-radius: var(--heritage-button-radius);
+  background: var(--heritage-button-secondary);
+  color: var(--heritage-button-secondary-foreground);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+  &:hover {
+    background: var(--heritage-ink);
+    color: var(--heritage-paper);
+    transform: translateY(-2px);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--heritage-focus-on-light);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
 }
 
 /* Limit adoption to shared chrome: no article, hero, menu or reservation selectors. */

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { formatOpeningDay } from "@/data/opening-hours";
@@ -13,6 +13,9 @@ const files = [
   "src/routes/contact.tsx",
   "src/components/LocationMap.tsx",
   "src/components/FirstLetterText.tsx",
+  "src/components/ParallaxImage.tsx",
+  ...readdirSync("src/components/site").map((name) => `src/components/site/${name}`),
+  ...readdirSync("src/components/over-ons").map((name) => `src/components/over-ons/${name}`),
 ];
 
 const word = "[A-Za-zÀ-ÿ]{2,}";
