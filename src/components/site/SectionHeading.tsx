@@ -17,8 +17,9 @@ export function SectionHeading({ eyebrow, title, tone = "light", as: Title = "h2
       <p className={cn("heritage-eyebrow", tone === "dark" ? "text-heritage-gold" : "text-heritage-gold-ink")}>{eyebrow}</p>
       <Title
         className={cn(
-          "mt-3 font-display font-semibold leading-[1.05] text-balance",
+          "mt-3 font-display font-semibold text-balance",
           Title === "h1" ? "text-[clamp(2.75rem,7vw,5.5rem)]" : "text-[clamp(2.25rem,4.5vw,3.5rem)]",
+          "leading-[1.08]",
           tone === "dark" ? "text-heritage-paper" : "text-heritage-ink",
         )}
       >
