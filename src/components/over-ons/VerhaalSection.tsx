@@ -1,13 +1,15 @@
 import { SectionHeading } from "@/components/site/SectionHeading";
+import { useReveal } from "@/hooks/useReveal";
 import { overOnsContent, overOnsImages } from "@/data/over-ons";
 
 import { Photo } from "./Photo";
 
 export function VerhaalSection() {
   const { story } = overOnsContent;
+  const reveal = useReveal<HTMLDivElement>();
   return (
     <section id="verhaal" className="bg-heritage-paper px-5 py-20 md:px-8 md:py-28">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-12 md:grid-cols-2 md:gap-16">
+      <div ref={reveal} className="mx-auto grid max-w-[1240px] items-center gap-12 md:grid-cols-2 md:gap-16">
         <div className="mx-auto max-w-xl text-center">
           <SectionHeading eyebrow={story.secondary} title={story.primary} />
           <p className="mt-8 text-lg leading-8 text-heritage-ink">{story.text}</p>
