@@ -53,6 +53,12 @@ export const menuContent = {
   categoryNavLabel: "Categorieën",
   openAllLabel: "Alles openen",
   closeAllLabel: "Alles sluiten",
+  reader: {
+    title: "De originele menukaarten",
+    text: "Bekijk beide kaarten zoals ze bij ons op tafel liggen.",
+    label: "Bekijk beide menukaarten (pdf)",
+    newTabHint: "opent in een nieuw tabblad",
+  },
   regularTitle,
   sharingTitle,
   sharingServiceNote,
@@ -62,19 +68,26 @@ export const menuContent = {
   },
 } as const;
 
-// Official 2026 PDFs. To publish one: upload the file, then set its href here.
+// Official 2026 PDFs, stored in public/menukaarten. Replace the files there when the owner sends new cards.
 export const menuDocuments = {
   menukaart: {
     fileName: "Menukaart_Restaurant_Klander_Muelen_2026.pdf",
-    href: null,
+    href: "/menukaarten/Menukaart_Restaurant_Klander_Muelen_2026.pdf",
     label: "Download de menukaart (pdf)",
   },
   sharing: {
     fileName: "13_A3_Kaart_2026_Sharing_Is_Caring.pdf",
-    href: null,
+    href: "/menukaarten/13_A3_Kaart_2026_Sharing_Is_Caring.pdf",
     label: "Download de Sharing is caring-kaart (pdf)",
   },
 } satisfies Record<MenuCard["id"], MenuDocument>;
+
+// Both official cards in one PDF, one after the other; opens in the browser's PDF reader.
+// Rebuild this file whenever either card above is replaced.
+export const menuReader = {
+  fileName: "Klander_Muelen_Menukaarten_2026.pdf",
+  href: "/menukaarten/Klander_Muelen_Menukaarten_2026.pdf",
+} as const;
 
 export const menuCards: MenuCard[] = [
   {
