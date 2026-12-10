@@ -6,6 +6,22 @@ body:has(#welkom) {
   margin: 0;
 }
 
+#page {
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+}
+
+#page .site-header {
+  border-left-width: 0;
+  border-right-width: 0;
+  border-top-width: 0;
+}
+
+#page .site-footer {
+  border-bottom-width: 0;
+}
+
 #page .home-hero {
   position: relative;
   isolation: isolate;
