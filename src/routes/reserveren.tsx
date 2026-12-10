@@ -49,6 +49,9 @@ function Index() {
                     <li id="menu-item-727" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-727"}>
                       <a href="/">Home</a>
                     </li>
+                    <li id="menu-item-over-ons" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-over-ons"}>
+                      <a href="/over-ons">Over ons</a>
+                    </li>
                     <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
                       <a href="/menu">Menu</a>
                     </li>
@@ -168,6 +171,9 @@ function ImportedFooter() {
               <div id="text-8" className={"widget widget--menu widget_text"}>
                 <h4 className={"widget__title widget--menu__title"}>Links</h4>
                 <div className={"textwidget"}>
+                  <p>
+                    <a href="/over-ons">Over ons</a>
+                  </p>
                   <p>
                     <a href="http://www.restauranthetbevertje.nl/">Restaurant ’t Bevertje</a>
                   </p>

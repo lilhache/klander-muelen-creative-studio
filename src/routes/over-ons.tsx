@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/over-ons")({
   head: () => ({ meta: [{ title: "Restaurant de Klandermuelen | Welkom in Dordrecht" }, { name: "description", content: "Genieten in Dordrecht bij De Klander Muelen: ons verhaal, heerlijke gerechten en een unieke locatie." }, { property: "og:title", content: "Restaurant de Klandermuelen | Welkom in Dordrecht" }, { property: "og:description", content: "Genieten in Dordrecht bij De Klander Muelen: ons verhaal, heerlijke gerechten en een unieke locatie." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "home page header--sticky header--transparent", "data-color": "#C59D5F", "data-smoothscrolling": "" } } },
   component: Index,
@@ -44,8 +44,11 @@ function Index() {
                 <nav className={"navigation  navigation--main"} id="js-navigation--main">
                   <h2 className={"accessibility"}>Primary Navigation</h2>
                   <ul id="menu-main-menu-2" className={"nav  nav--main  nav--items-menu"}>
-                    <li id="menu-item-727" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-5 current_page_item menu-item-727"}>
-                      <a aria-current="page" href="/">Home</a>
+                    <li id="menu-item-727" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-727"}>
+                      <a href="/">Home</a>
+                    </li>
+                    <li id="menu-item-over-ons" className={"menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item current_page_item menu-item-over-ons"}>
+                      <a aria-current="page" href="/over-ons">Over ons</a>
                     </li>
                     <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
                       <a href="/menu">Menu</a>
@@ -326,6 +329,9 @@ function ImportedFooter() {
               <div id="text-8" className={"widget widget--menu widget_text"}>
                 <h4 className={"widget__title widget--menu__title"}>Links</h4>
                 <div className={"textwidget"}>
+                  <p>
+                    <a href="/over-ons">Over ons</a>
+                  </p>
                   <p>
                     <a href="http://www.restauranthetbevertje.nl/">Restaurant ’t Bevertje</a>
                   </p>
