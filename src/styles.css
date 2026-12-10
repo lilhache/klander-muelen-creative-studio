@@ -207,6 +207,7 @@
   --heritage-rule: var(--heritage-gold);
   --heritage-focus-on-light: var(--heritage-gold-ink);
   --heritage-focus-on-dark: var(--heritage-gold);
+  --heritage-hero-overlay: linear-gradient(90deg, oklch(0.205 0.006 60 / 82%) 0%, oklch(0.205 0.006 60 / 42%) 55%, oklch(0.205 0.006 60 / 28%) 100%), linear-gradient(0deg, oklch(0.205 0.006 60 / 68%) 0%, transparent 55%);
 }
 
 @theme inline {

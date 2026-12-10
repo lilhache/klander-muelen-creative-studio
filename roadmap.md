@@ -9,3 +9,4 @@
 - [x] Move the complete former home page to /over-ons, add Over ons to every header and footer, and leave minimal temporary content at /.
 - [ ] Reservation flow inside Guestplan beyond opening the popup remains unverified.
 - [x] Historical visual system: define tokens, load fonts, update headers/footers only, and verify contrast and unchanged Over ons content on desktop/mobile.
+- [x] Rebuild / as a full-viewport photographic welcome with Dutch content, menu CTA, subtle desktop parallax and accessible motion.

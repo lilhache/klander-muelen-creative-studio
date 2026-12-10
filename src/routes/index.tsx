@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { homeContent } from "../data/home";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
+import homeCSS from "../styles/pages/home.css?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Home | Restaurant de Klandermuelen" },
-      { name: "description", content: "Welkom bij Restaurant de Klandermuelen in Dordrecht." },
+      { name: "description", content: "Welkom bij Restaurant de Klandermuelen, gevestigd in een monumentaal pand uit de zeventiende eeuw in Dordrecht." },
       { property: "og:title", content: "Home | Restaurant de Klandermuelen" },
-      { property: "og:description", content: "Welkom bij Restaurant de Klandermuelen in Dordrecht." },
+      { property: "og:description", content: "Welkom bij Restaurant de Klandermuelen, gevestigd in een monumentaal pand uit de zeventiende eeuw in Dordrecht." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -26,6 +28,8 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTrigger = useRef<HTMLButtonElement>(null);
+  const hero = useRef<HTMLElement>(null);
+  const heroImage = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("navigation--is-visible", menuOpen);
@@ -43,11 +47,13 @@ function Index() {
   }, [menuOpen]);
 
   useImportedLayout();
+  useHeroParallax(hero, heroImage);
 
   return (
     <>
       <style>{capturedCSS}</style>
       <style>{repairCSS}</style>
+      <style>{homeCSS}</style>
       <div id="page" className="page">
         <div className="site-header header--inversed js-header">
           <div className="container">
@@ -113,16 +119,39 @@ function Index() {
           </div>
         </div>
 
-        <main className="article--page article--main border-simple page type-page hentry imported-menu">
-          <section className="article__content">
-            <div className="container">
-              <section className="page__content cf">
-                <hgroup className="pixcode pixcode--heading article__headline">
-                  <h1 className="headline__primary">Welkom bij De Klander Muelen</h1>
-                </hgroup>
-                <div className="pixcode pixcode--separator separator separator--flower separator_color--color">✻</div>
-                <p style={{ textAlign: "center" }}>Deze pagina wordt binnenkort vernieuwd.</p>
-              </section>
+        <main className="article--page article--main page type-page hentry">
+          <section ref={hero} id="welkom" className="home-hero min-h-[100svh]" aria-labelledby="home-hero-title">
+            <img
+              ref={heroImage}
+              className="home-hero__image"
+              src="/site-assets/e554652039a72f3f.jpg"
+              alt={homeContent.imageAlt}
+              loading="eager"
+              fetchPriority="high"
+            />
+            <div className="home-hero__overlay" aria-hidden="true" />
+            <div className="home-hero__content">
+              <p className="home-hero__eyebrow home-reveal home-reveal--one">{homeContent.eyebrow}</p>
+              <h2 id="home-hero-title" className="home-hero__title home-reveal home-reveal--two">{homeContent.title}</h2>
+              <hr className="home-hero__rule home-reveal home-reveal--three" />
+              <p className="home-hero__description home-reveal home-reveal--three">{homeContent.description}</p>
+              <div className="home-hero__action home-reveal home-reveal--four">
+                <Link className="home-hero__button" to="/menu">{homeContent.menuLabel}</Link>
+              </div>
+            </div>
+            <a className="home-scroll" href="#verhaal" aria-label={homeContent.scrollLabel}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 4v15M6 13l6 6 6-6" />
+              </svg>
+            </a>
+          </section>
+
+          <section id="verhaal" className="home-story" aria-labelledby="home-story-title">
+            <div className="home-story__inner">
+              <p className="home-story__eyebrow">{homeContent.storyEyebrow}</p>
+              <h2 id="home-story-title" className="home-story__title">{homeContent.storyTitle}</h2>
+              <p className="home-story__text">{homeContent.storyText}</p>
+              <Link className="home-story__link" to="/over-ons">{homeContent.storyLinkLabel}</Link>
             </div>
           </section>
         </main>
@@ -131,6 +160,42 @@ function Index() {
       </div>
     </>
   );
+}
+
+function useHeroParallax(
+  hero: React.RefObject<HTMLElement | null>,
+  image: React.RefObject<HTMLImageElement | null>,
+) {
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      if (!hero.current || !image.current || !media.matches) {
+        image.current?.style.removeProperty("transform");
+        return;
+      }
+      const distance = Math.min(56, Math.max(0, -hero.current.getBoundingClientRect().top * 0.1));
+      image.current.style.transform = `translate3d(0, ${distance}px, 0) scale(1.02)`;
+    };
+
+    const requestUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    media.addEventListener("change", requestUpdate);
+    return () => {
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+      media.removeEventListener("change", requestUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+      image.current?.style.removeProperty("transform");
+    };
+  }, [hero, image]);
 }
 
 function ImportedFooter() {
