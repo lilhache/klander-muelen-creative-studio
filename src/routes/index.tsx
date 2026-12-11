@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ReservationSection } from "@/components/home/ReservationSection";
 import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
 import { pageMeta } from "@/lib/page-meta";
@@ -134,12 +135,14 @@ function Index() {
                 <Link className="home-hero__button" to="/menu">{homeContent.menuLabel}</Link>
               </div>
             </div>
-            <a className="home-scroll" href="#verhaal" aria-label={homeContent.scrollLabel}>
+            <a className="home-scroll" href="#reserveren" aria-label={homeContent.scrollLabel}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 4v15M6 13l6 6 6-6" />
               </svg>
             </a>
           </section>
+
+          <ReservationSection />
 
           <section id="verhaal" className="home-story" aria-labelledby="home-story-title">
             <div className="home-story__inner">

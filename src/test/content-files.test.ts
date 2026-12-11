@@ -16,6 +16,7 @@ const files = [
   "src/components/ParallaxImage.tsx",
   ...readdirSync("src/components/site").map((name) => `src/components/site/${name}`),
   ...readdirSync("src/components/menu").map((name) => `src/components/menu/${name}`),
+  ...readdirSync("src/components/home").map((name) => `src/components/home/${name}`),
   ...readdirSync("src/components/over-ons").map((name) => `src/components/over-ons/${name}`),
 ];
 
