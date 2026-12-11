@@ -116,7 +116,7 @@ function Index() {
                 <div className={"pixcode  pixcode--separator  separator separator--flower"}>✻</div>
                 <h3 className={"reserve__location-title"}>{reserverenContent.location.title}</h3>
                 <p className={"reserve__address"}><strong>{siteContent.restaurantName}</strong><br />{ADDRESS.street}<br />{ADDRESS.postalCity}<br />
-                  <a href={MAPS_HREF} target="_blank" rel="noopener">{siteContent.map.openInMaps}</a></p>
+                  <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer">{siteContent.map.openInMaps}</a></p>
                 <LocationContact callLabel={reserverenContent.callLabel} whatsappLabel={reserverenContent.whatsappLabel} />
               </section>
             </div>
