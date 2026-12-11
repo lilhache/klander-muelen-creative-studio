@@ -6,13 +6,14 @@ type MapsApi = {
   Map: new (el: HTMLElement, options: Record<string, unknown>) => unknown;
   Marker: new (options: Record<string, unknown>) => unknown;
 };
-type MapsWindow = Window & { google?: { maps?: MapsApi }; __initLocationMap?: () => void };
+type MapsWindow = Window & { google?: { maps?: MapsApi }; __initLocationMap?: () => void; gm_authFailure?: () => void };
 
 let loader: Promise<MapsApi> | undefined;
 
 function loadMaps(): Promise<MapsApi> {
   loader ??= new Promise<MapsApi>((resolve, reject) => {
     const w = window as MapsWindow;
+    w.gm_authFailure = () => window.dispatchEvent(new Event("location-map-auth-failure"));
     const key = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY"] as string | undefined;
     const channel = import.meta.env["VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_TRACKING_ID"] as string | undefined;
     if (!key) return reject(new Error("Google Maps key missing"));
@@ -32,6 +33,8 @@ export function LocationMap() {
 
   useEffect(() => {
     let active = true;
+    const onAuthFailure = () => { if (active) setFailed(true); };
+    window.addEventListener("location-map-auth-failure", onAuthFailure);
     loadMaps()
       .then((maps) => {
         if (!active || !container.current) return;
@@ -45,12 +48,15 @@ export function LocationMap() {
         new maps.Marker({ map, position: RESTAURANT_POSITION, title: siteContent.map.markerTitle });
       })
       .catch(() => { if (active) setFailed(true); });
-    return () => { active = false; };
+    return () => {
+      active = false;
+      window.removeEventListener("location-map-auth-failure", onAuthFailure);
+    };
   }, []);
 
   return (
     <div className={"reserve__map"}>
-      <div ref={container} className={"reserve__map-canvas"} role="region" aria-label={siteContent.map.regionLabel} />
+      <div ref={container} className={"reserve__map-canvas"} role="region" aria-label={siteContent.map.regionLabel} aria-hidden={failed || undefined} style={failed ? { visibility: "hidden" } : undefined} />
       {failed ? (
         <p className={"reserve__map-fallback"}>
           {siteContent.map.loadError} <a href={MAPS_HREF} target="_blank" rel="noopener">{siteContent.map.openInMaps}</a>

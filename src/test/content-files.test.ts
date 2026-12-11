@@ -12,6 +12,7 @@ const files = [
   "src/routes/reserveren.tsx",
   "src/routes/contact.tsx",
   "src/components/LocationMap.tsx",
+  "src/components/LocationContact.tsx",
   "src/components/FirstLetterText.tsx",
   "src/components/ParallaxImage.tsx",
   ...readdirSync("src/components/site").map((name) => `src/components/site/${name}`),
