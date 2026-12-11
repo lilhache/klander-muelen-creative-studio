@@ -17,7 +17,7 @@ export const WHATSAPP_HREF = `https://wa.me/${digits}?text=${encodeURIComponent(
 
 // Position returned by Google's geocoder for Statenplein 149-150, Dordrecht.
 export const RESTAURANT_POSITION = { lat: 51.8148969, lng: 4.6693147 };
-export const MAPS_HREF = "https://www.google.com/maps/search/?api=1&query=De%20Klander%20Muelen%2C%20Statenplein%20149-150%2C%20Dordrecht";
+export const MAPS_HREF = "https://www.google.com/maps/dir/?api=1&destination=Statenplein+149-150,+3311+NH+Dordrecht";
 
 // Address and e-mail are the same in every language.
 export const ADDRESS = { street: "Statenplein 149-150", postalCity: "3311 NH Dordrecht" };
