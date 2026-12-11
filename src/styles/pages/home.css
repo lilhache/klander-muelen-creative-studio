@@ -256,6 +256,96 @@ body:has(#welkom) {
   text-align: center;
 }
 
+#page .home-location {
+  box-sizing: border-box;
+  padding: 88px 24px;
+  scroll-margin-top: 90px;
+  background: var(--heritage-paper);
+  color: var(--heritage-ink);
+  font-family: var(--font-body);
+}
+
+#page .home-location__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 56px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+#page .home-location__details,
+#page .home-location__map-contact { min-width: 0; }
+
+#page .home-location__rule {
+  display: block;
+  width: 80px;
+  height: 1px;
+  margin-bottom: 28px;
+  background: var(--heritage-gold);
+}
+
+#page .home-location__title {
+  margin: 0;
+  color: var(--heritage-ink);
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+#page .home-location__text,
+#page .home-location__address {
+  margin: 24px 0 0;
+  color: var(--heritage-ink);
+  font-size: 17px;
+  line-height: 1.75;
+  font-style: normal;
+}
+
+#page .home-location .reserve__map {
+  margin: 0 0 24px;
+  border: 1px solid var(--heritage-rule);
+  background: var(--heritage-paper);
+}
+
+#page .home-location .reserve__map-fallback { color: var(--heritage-ink); }
+#page .home-location .reserve__map-fallback a { color: var(--heritage-gold-ink); }
+#page .home-location .reserve__contact { gap: 12px; margin-bottom: 0; }
+#page .home-location .reserve__btn {
+  flex: 1 1 auto;
+  padding: 14px 18px;
+  border: 1px solid var(--heritage-gold-ink);
+  border-radius: var(--heritage-button-radius);
+  background: transparent;
+  color: var(--heritage-ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+#page .home-location .reserve__btn:hover {
+  background: var(--heritage-gold);
+  color: var(--heritage-ink);
+}
+#page .home-location a:focus-visible {
+  outline: 2px solid var(--heritage-focus-on-light);
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  #page .home-location { padding: 64px 24px 72px; }
+  #page .home-location__inner { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  #page .home-location .reserve__btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page .home-location .reserve__btn { transition: none; }
+}
+
 #page .home-story__inner {
   max-width: 720px;
   margin: 0 auto;

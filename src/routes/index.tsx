@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ReservationSection } from "@/components/home/ReservationSection";
+import { LocationSection } from "@/components/home/LocationSection";
 import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
 import { pageMeta } from "@/lib/page-meta";
@@ -143,6 +144,7 @@ function Index() {
           </section>
 
           <ReservationSection />
+          <LocationSection />
 
           <section id="verhaal" className="home-story" aria-labelledby="home-story-title">
             <div className="home-story__inner">

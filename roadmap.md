@@ -11,6 +11,7 @@
 - [x] Historical visual system: define tokens, load fonts, update headers/footers only, and verify contrast and unchanged Over ons content on desktop/mobile.
 - [x] Rebuild / as a full-viewport photographic welcome with Dutch content, menu CTA, subtle desktop parallax and accessible motion.
 - [x] Step 4: dark home reservation section at #reserveren with Dutch data, shared reveal hook and a link to /reserveren; preserve the booking page and popup helper.
+- [ ] Step 5: home #locatie with shared map/contact actions, heritage copy, responsive columns and reveal; verify unchanged reservations and map fallback.
 - [x] Translation readiness: all page, header, footer, metadata and status texts moved to src/data; guard test added.
 - [ ] English version: add mirrored *.en.ts data files and a language switch after the Dutch proofreading.
 - [ ] Contact page map is a frozen Google snapshot with English control labels; replace with the live map component.
