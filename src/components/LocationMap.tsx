@@ -59,7 +59,7 @@ export function LocationMap() {
       <div ref={container} className={"reserve__map-canvas"} role="region" aria-label={siteContent.map.regionLabel} aria-hidden={failed || undefined} style={failed ? { visibility: "hidden" } : undefined} />
       {failed ? (
         <p className={"reserve__map-fallback"}>
-          {siteContent.map.loadError} <a href={MAPS_HREF} target="_blank" rel="noopener">{siteContent.map.openInMaps}</a>
+          {siteContent.map.loadError} <a href={MAPS_HREF} target="_blank" rel="noopener noreferrer">{siteContent.map.openInMaps}</a>
         </p>
       ) : null}
     </div>
