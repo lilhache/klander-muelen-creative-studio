@@ -42,6 +42,7 @@ use the editor.
 - Buttons and small uppercase subtitles use the `heritage-btn-primary`, `heritage-btn-secondary` and `heritage-eyebrow` utilities from `src/styles.css`; one definition keeps hover and focus states identical.
 - Scroll-driven photos use `ParallaxImage` with the limits in `src/lib/parallax.ts`; it stays still on phones and with reduced motion.
 - Scroll-in fades use `useReveal` from `src/hooks/useReveal.ts` with the `[data-reveal]` styles in `src/styles.css`; content stays visible without script, on first screen and with reduced motion.
+- Home additions live in `src/components/home` and use scoped home styles while its imported layout remains; this avoids changing untouched imported pages.
 - Menu anchors (`/menu#<category id>`, group aliases such as `#hoofdgerechten`) resolve through `src/lib/menu-anchors.ts`; the accordion, the category row and deep links share one rule.
 - Photo file paths of a page live beside its texts in `src/data/<section>.ts` as a separate language-independent export; shared link targets and the logo live in `src/lib/site-links.ts`.
 - Put `leading-*` after an arbitrary `text-[...]` size inside `cn()`; tailwind-merge drops a line height that precedes a font size.
