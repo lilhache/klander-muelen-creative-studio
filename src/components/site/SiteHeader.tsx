@@ -8,7 +8,7 @@ import { siteContent } from "@/data/site";
 import { LOGO } from "@/lib/site-links";
 import { cn } from "@/lib/utils";
 
-const links = [navigation.menu, navigation.overOns, navigation.reserveren, navigation.contact] as const;
+const links = [navigation.menu, navigation.overOns, navigation.contact] as const;
 // "clear" is the see-through state over a page's opening photo; every other state is the solid paper bar.
 const linkClass =
   "inline-flex min-h-11 items-center px-3 font-body text-sm font-medium uppercase tracking-[0.04em] text-heritage-ink underline-offset-[6px] transition-colors hover:text-heritage-gold-ink hover:underline hover:decoration-heritage-gold aria-[current=page]:text-heritage-gold-ink aria-[current=page]:underline aria-[current=page]:decoration-heritage-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:text-heritage-paper group-data-[clear=true]/header:hover:text-heritage-gold group-data-[clear=true]/header:focus-visible:outline-heritage-gold motion-reduce:transition-none";
