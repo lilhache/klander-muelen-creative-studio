@@ -15,7 +15,7 @@ export function MenuTeaserSection() {
     <section id="menu" className="bg-heritage-paper px-5 py-20 md:px-8 md:py-28">
       <div ref={reveal} className="mx-auto grid max-w-[1240px] items-center gap-12 md:grid-cols-2 md:gap-16">
         <div className="border border-heritage-gold p-2 max-md:order-2">
-          <Photo image={overOnsImages.menu} alt={menu.imageAlt} sizes="(min-width: 768px) 50vw, 100vw" />
+          <Photo image={overOnsImages.menu} sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
         <div className="mx-auto max-w-xl text-center">
           <SectionHeading eyebrow={menu.secondary} title={menu.primary} />

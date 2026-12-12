@@ -9,4 +9,4 @@ export const SOCIAL_LINKS = {
 
 export const PARTNER_HREF = "http://www.restauranthetbevertje.nl/";
 
-export const LOGO = { src: "/site-assets/646dfdb65bb6c89b.png", width: 200, height: 109 } as const;
+export const LOGO = siteImages.logos.dark;

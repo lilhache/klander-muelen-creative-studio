@@ -72,8 +72,8 @@ function Index() {
                 <div className="site-header__branding">
                   <h1 className="site-title site-title--image">
                     <Link className="site-logo site-logo--image" to="/" rel="home" title={siteContent.name}>
-                      <img className="site-logo-img--light" src="/site-assets/d648204973de2c5d.png" alt={siteContent.name} />
-                      <img className="site-logo-img--dark" src="/site-assets/646dfdb65bb6c89b.png" alt={siteContent.name} />
+                      <img className="site-logo-img--light" src={siteImages.logos.light.src} alt={siteContent.name} />
+                      <img className="site-logo-img--dark" src={siteImages.logos.dark.src} alt={siteContent.name} />
                     </Link>
                   </h1>
                 </div>

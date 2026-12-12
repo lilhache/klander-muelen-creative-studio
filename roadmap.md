@@ -12,6 +12,7 @@
 - [x] Rebuild / as a full-viewport photographic welcome with Dutch content, menu CTA, subtle desktop parallax and accessible motion.
 - [x] Step 4: dark home reservation section at #reserveren with Dutch data, shared reveal hook and a link to /reserveren; preserve the booking page and popup helper.
 - [x] Step 5: home #locatie with shared map/contact actions, heritage copy, responsive columns and reveal; verified unchanged reservations and network/auth map fallback on desktop/mobile.
+- [x] Step 6: three AI placeholders stored in public/placeholders and all site photos centralized in src/data/images.ts; real home hero preserved and placeholders reserved for future sections.
 - [x] Translation readiness: all page, header, footer, metadata and status texts moved to src/data; guard test added.
 - [ ] English version: add mirrored *.en.ts data files and a language switch after the Dutch proofreading.
 - [ ] Contact page map is a frozen Google snapshot with English control labels; replace with the live map component.

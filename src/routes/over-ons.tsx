@@ -29,9 +29,9 @@ function OverOns() {
         <VerhaalSection />
         <EigenarenSection />
         <TimelineSection />
-        <ParallaxBanner id="gerechten" image={overOnsImages.dishesBanner} alt={dishesBanner.imageAlt} eyebrow={dishesBanner.secondary} title={dishesBanner.primary} />
+        <ParallaxBanner id="gerechten" image={overOnsImages.dishesBanner} eyebrow={dishesBanner.secondary} title={dishesBanner.primary} />
         <MenuTeaserSection />
-        <ParallaxBanner id="sfeer" image={overOnsImages.locationBanner} alt={locationBanner.imageAlt} eyebrow={locationBanner.secondary} title={locationBanner.primary} />
+        <ParallaxBanner id="sfeer" image={overOnsImages.locationBanner} eyebrow={locationBanner.secondary} title={locationBanner.primary} />
         <GallerySection />
         <QuoteSection />
       </main>
