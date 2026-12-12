@@ -208,6 +208,7 @@
   --heritage-focus-on-light: var(--heritage-gold-ink);
   --heritage-focus-on-dark: var(--heritage-gold);
   --heritage-hero-overlay: linear-gradient(90deg, oklch(0.205 0.006 60 / 82%) 0%, oklch(0.205 0.006 60 / 42%) 55%, oklch(0.205 0.006 60 / 28%) 100%), linear-gradient(0deg, oklch(0.205 0.006 60 / 68%) 0%, transparent 55%);
+  --heritage-hero-vignette: radial-gradient(ellipse 85% 80% at 50% 46%, transparent 36%, oklch(0.205 0.006 60 / 62%) 100%);
 }
 
 @theme inline {
@@ -301,10 +302,14 @@
 /* useReveal: one subtle fade-in per element, at most 0.6s. */
 [data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
 }
 [data-reveal="shown"] {
   transition: opacity 0.55s ease, transform 0.55s ease;
+}
+/* Photo frames inside a revealed block also grow from 98% to full size (their own transition times it). */
+[data-reveal="pending"] [data-photo-frame] {
+  scale: 0.98;
 }
 @keyframes heritage-rule-draw {
   from { transform: scaleX(0); opacity: 0; }

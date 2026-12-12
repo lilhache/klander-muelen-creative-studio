@@ -8,7 +8,7 @@ interface ParallaxImageProps {
   alt: string;
   srcSet?: string | undefined;
   sizes?: string;
-  /** Total travel as a percentage of the frame height; kept between 15 and 20. */
+  /** Total travel as a percentage of the frame height; kept between 15 and 28. */
   shift?: number;
   /** True for the first photo of a page: loads at once instead of lazily. */
   priority?: boolean;
@@ -18,10 +18,10 @@ interface ParallaxImageProps {
 }
 
 /**
- * A clipped frame whose photo is 120% tall and drifts with the scroll position.
+ * A clipped frame whose photo is 128% tall and drifts with the scroll position.
  * On phones and with reduced motion the photo fills the frame and stays still.
  */
-export function ParallaxImage({ src, alt, srcSet, sizes = "100vw", shift = 18, priority = false, className, imgClassName, children }: ParallaxImageProps) {
+export function ParallaxImage({ src, alt, srcSet, sizes = "100vw", shift = 27, priority = false, className, imgClassName, children }: ParallaxImageProps) {
   const frame = useRef<HTMLDivElement>(null);
   const image = useRef<HTMLImageElement>(null);
 
@@ -85,7 +85,7 @@ export function ParallaxImage({ src, alt, srcSet, sizes = "100vw", shift = 18, p
         decoding="async"
         className={cn(
           "absolute left-0 top-0 -z-10 h-full w-full max-w-none object-cover",
-          "md:motion-safe:top-[-10%] md:motion-safe:h-[120%] md:motion-safe:will-change-transform",
+          "md:motion-safe:top-[-14%] md:motion-safe:h-[128%] md:motion-safe:will-change-transform",
           imgClassName,
         )}
       />

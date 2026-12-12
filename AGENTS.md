@@ -40,7 +40,7 @@ use the editor.
 ## Redesigned pages
 - A redesigned page loads no captured CSS: its route only assembles `SiteHeader`/`SiteFooter` from `src/components/site` and section components from `src/components/<page>/`, styled with Tailwind and `--heritage-*` tokens; captured selectors would fight the new design.
 - Buttons and small uppercase subtitles use the `heritage-btn-primary`, `heritage-btn-secondary` and `heritage-eyebrow` utilities from `src/styles.css`; one definition keeps hover and focus states identical.
-- Scroll-driven photos use `ParallaxImage` with the limits in `src/lib/parallax.ts`; it stays still on phones and with reduced motion.
+- Scroll-driven photos use `ParallaxImage` with the limits in `src/lib/parallax.ts`; it stays still on phones and with reduced motion. Section photos get their frame, hover zoom and reveal scale from `Photo` (`data-photo-frame`); one frame keeps every photo effect identical.
 - Scroll-in fades use `useReveal` from `src/hooks/useReveal.ts` with the `[data-reveal]` styles in `src/styles.css`; content stays visible without script, on first screen and with reduced motion.
 - Home sections live in `src/components/home` and are styled by the scoped `src/styles/pages/home.css` (`#page .home-*`); Home loads no captured CSS, only `import-repairs.css` for the shared `LocationContact` markup.
 - Every page uses `SiteHeader`; pass `overlay` only where the page opens with a full-screen photo. Pages that still load captured CSS depend on the `#page > header[data-clear]` block in `import-repairs.css`, which restores what captured element rules override.

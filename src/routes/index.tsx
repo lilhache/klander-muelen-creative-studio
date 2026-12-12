@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { useReveal } from "@/hooks/useReveal";
 import { pageMeta } from "@/lib/page-meta";
+import { HERO_PARALLAX, PARALLAX_MEDIA_QUERY, heroParallaxOffset } from "@/lib/parallax";
 import { siteImages } from "@/data/images";
 import { homeContent } from "../data/home";
 import repairCSS from "../styles/import-repairs.css?raw";
@@ -85,7 +86,7 @@ function useHeroParallax(
   image: React.RefObject<HTMLImageElement | null>,
 ) {
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia(PARALLAX_MEDIA_QUERY);
     let frame = 0;
 
     const update = () => {
@@ -94,8 +95,8 @@ function useHeroParallax(
         image.current?.style.removeProperty("transform");
         return;
       }
-      const distance = Math.min(56, Math.max(0, -hero.current.getBoundingClientRect().top * 0.1));
-      image.current.style.transform = `translate3d(0, ${distance}px, 0) scale(1.02)`;
+      const distance = heroParallaxOffset(-hero.current.getBoundingClientRect().top);
+      image.current.style.transform = `translate3d(0, ${distance.toFixed(1)}px, 0) scale(${HERO_PARALLAX.scale})`;
     };
 
     const requestUpdate = () => {
