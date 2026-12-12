@@ -171,6 +171,96 @@ body:has(#welkom) {
   animation: home-scroll-cue 1.8s ease-in-out infinite;
 }
 
+#page .home-dots {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+}
+
+#page .home-dots__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#page .home-dots__link {
+  position: relative;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  place-items: center;
+  text-decoration: none;
+}
+
+#page .home-dots__dot {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--heritage-ink);
+  border-radius: 50%;
+  background: var(--heritage-paper);
+  transition: width 180ms ease, height 180ms ease, background-color 180ms ease;
+}
+
+#page .home-dots__link:hover .home-dots__dot {
+  background: var(--heritage-gold-hover);
+}
+
+#page .home-dots__link[aria-current] .home-dots__dot {
+  width: 18px;
+  height: 18px;
+  background: var(--heritage-gold);
+}
+
+#page .home-dots__label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 8px);
+  padding: 6px 12px;
+  border: 1px solid var(--heritage-gold);
+  border-radius: var(--heritage-button-radius);
+  background: var(--heritage-ink);
+  color: var(--heritage-paper);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 160ms ease;
+}
+
+#page .home-dots__link:hover .home-dots__label,
+#page .home-dots__link:focus-visible .home-dots__label {
+  opacity: 1;
+}
+
+#page .home-dots__link:focus-visible {
+  outline: 2px solid var(--heritage-paper);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--heritage-ink);
+}
+
+/* The dots sit in the page margin; below this width that margin holds content, so they are hidden. */
+@media (max-width: 1023px) {
+  #page .home-dots { display: none; }
+}
+
+@media (min-width: 1024px) {
+  #page .home-location,
+  #page .home-placeholders { padding-inline: 48px; }
+}
+
 #page .home-reveal {
   opacity: 0;
   animation: home-reveal 360ms ease-out forwards;
@@ -502,6 +592,8 @@ body:has(#welkom) {
     animation: none;
   }
 
+  #page .home-dots__dot,
+  #page .home-dots__label,
   #page .home-scroll svg,
   #page .home-hero__button,
   #page .home-story__link {

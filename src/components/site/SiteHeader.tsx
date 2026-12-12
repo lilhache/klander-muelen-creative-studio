@@ -2,18 +2,33 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
+import { siteImages } from "@/data/images";
 import { navigation } from "@/data/navigation";
 import { siteContent } from "@/data/site";
 import { LOGO } from "@/lib/site-links";
 import { cn } from "@/lib/utils";
 
-const plainLinks = [navigation.home, navigation.overOns, navigation.menu] as const;
+const links = [navigation.menu, navigation.overOns, navigation.reserveren, navigation.contact] as const;
+// "clear" is the see-through state over a page's opening photo; every other state is the solid paper bar.
 const linkClass =
-  "inline-flex min-h-11 items-center px-3 font-body text-sm font-medium uppercase tracking-[0.04em] text-heritage-ink underline-offset-[6px] transition-colors hover:text-heritage-gold-ink hover:underline hover:decoration-heritage-gold aria-[current=page]:text-heritage-gold-ink aria-[current=page]:underline aria-[current=page]:decoration-heritage-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink";
+  "inline-flex min-h-11 items-center px-3 font-body text-sm font-medium uppercase tracking-[0.04em] text-heritage-ink underline-offset-[6px] transition-colors hover:text-heritage-gold-ink hover:underline hover:decoration-heritage-gold aria-[current=page]:text-heritage-gold-ink aria-[current=page]:underline aria-[current=page]:decoration-heritage-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:text-heritage-paper group-data-[clear=true]/header:hover:text-heritage-gold group-data-[clear=true]/header:focus-visible:outline-heritage-gold motion-reduce:transition-none";
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  /** Lies over the page's opening photo: see-through at the top, solid once the visitor scrolls. */
+  overlay?: boolean;
+};
+
+export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -27,12 +42,30 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", close);
   }, [open]);
 
+  const clear = overlay && !scrolled && !open;
   const Icon = open ? X : Menu;
   return (
-    <header className="sticky top-0 z-40 border-b border-heritage-gold bg-heritage-paper font-body text-heritage-ink">
+    <header
+      data-clear={clear}
+      className={cn(
+        "group/header top-0 z-40 border-b font-body transition-[background-color,border-color,box-shadow] duration-200 motion-reduce:transition-none",
+        overlay ? "fixed inset-x-0" : "sticky",
+        clear
+          ? "border-transparent bg-linear-to-b from-heritage-contrast/75 to-transparent text-heritage-paper"
+          : "border-heritage-gold bg-heritage-paper text-heritage-ink",
+        scrolled && "shadow-heritage-header",
+      )}
+    >
       <div className="mx-auto flex min-h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 md:px-8">
-        <Link to="/" rel="home" title={siteContent.name} className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-heritage-gold-ink">
-          <img src={LOGO.src} width={LOGO.width} height={LOGO.height} alt={siteContent.name} className="h-14 w-auto" />
+        <Link to="/" rel="home" title={siteContent.name} className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:focus-visible:outline-heritage-gold">
+          <img src={LOGO.src} width={LOGO.width} height={LOGO.height} alt={clear ? "" : siteContent.name} className={cn("h-14 w-auto", clear && "hidden")} />
+          <img
+            src={siteImages.logos.light.src}
+            width={siteImages.logos.light.width}
+            height={siteImages.logos.light.height}
+            alt={clear ? siteContent.name : ""}
+            className={cn("h-14 w-auto", !clear && "hidden")}
+          />
         </Link>
         <button
           ref={trigger}
@@ -41,7 +74,7 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="site-navigation"
           onClick={() => setOpen(!open)}
-          className="inline-flex size-11 items-center justify-center rounded-[var(--heritage-button-radius)] text-heritage-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink min-[900px]:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-[var(--heritage-button-radius)] text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:focus-visible:outline-heritage-gold min-[900px]:hidden"
         >
           <Icon aria-hidden="true" className="size-6" />
         </button>
@@ -49,26 +82,21 @@ export function SiteHeader() {
           id="site-navigation"
           aria-label={siteContent.header.navigationTitle}
           className={cn(
-            "max-[899px]:absolute max-[899px]:inset-x-0 max-[899px]:top-full max-[899px]:border-b max-[899px]:border-heritage-gold max-[899px]:bg-heritage-paper max-[899px]:px-5 max-[899px]:py-4",
+            "max-[899px]:absolute max-[899px]:inset-x-0 max-[899px]:top-full max-[899px]:border-b max-[899px]:border-heritage-gold max-[899px]:bg-heritage-paper max-[899px]:px-5 max-[899px]:py-4 max-[899px]:shadow-heritage-header",
             open ? "max-[899px]:block" : "max-[899px]:hidden",
           )}
         >
           <ul className="flex flex-col gap-1 min-[900px]:flex-row min-[900px]:items-center min-[900px]:gap-2">
-            {plainLinks.map((item) => (
+            {links.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} activeOptions={{ exact: true }} onClick={() => setOpen(false)} className={linkClass}>
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li className="max-[899px]:mt-2">
+            <li className="max-[899px]:mt-2 min-[900px]:ml-2">
               <Link to={navigation.reserveren.to} onClick={() => setOpen(false)} className="heritage-btn-primary max-[899px]:w-full">
-                {navigation.reserveren.label}
-              </Link>
-            </li>
-            <li className="max-[899px]:mt-2">
-              <Link to={navigation.contact.to} onClick={() => setOpen(false)} className="heritage-btn-secondary max-[899px]:w-full">
-                {navigation.contact.label}
+                {siteContent.header.reserveLabel}
               </Link>
             </li>
           </ul>
