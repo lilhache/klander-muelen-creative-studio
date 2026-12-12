@@ -256,11 +256,6 @@ body:has(#welkom) {
   #page .home-dots { display: none; }
 }
 
-@media (min-width: 1024px) {
-  #page .home-location,
-  #page .home-placeholders { padding-inline: 48px; }
-}
-
 #page .home-reveal {
   opacity: 0;
   animation: home-reveal 360ms ease-out forwards;
@@ -611,3 +606,9 @@ body:has(#welkom) {
 }
 
 #page .home-story__title { letter-spacing: 0.1em; }
+
+/* Room for the side dots in the right margin. */
+@media (min-width: 1024px) {
+  #page .home-location,
+  #page .home-placeholders { padding-inline: 48px; }
+}
