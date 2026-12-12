@@ -44,8 +44,8 @@ export const siteImages = {
     hero: {
       src: asset("a1a3ca39883dd410"),
       alt: "Contact",
-      width: 1500,
-      height: 1060,
+      width: 1453,
+      height: 1027,
       isPlaceholder: false,
     },
   },
