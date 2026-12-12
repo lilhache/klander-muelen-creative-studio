@@ -2,20 +2,26 @@ import { useEffect, useState } from "react";
 
 import { homeContent } from "@/data/home";
 
-/** Fixed column of dots, one per home section; the section crossing the middle of the screen is the active one. */
+/** Fixed column of dots, one per home section, with the section in view marked as active. */
 export function SectionDots() {
   const { sectionNav } = homeContent;
   const [active, setActive] = useState<string>(sectionNav.items[0].id);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
+    // The band runs from just under the header to the middle of the screen; the topmost section in it is active,
+    // so a short section is still reached on a tall screen. Below the last section the last dot stays active.
+    const visible = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
         }
+        const first = sectionNav.items.find((item) => visible.has(item.id));
+        if (first) setActive(first.id);
       },
-      { rootMargin: "-50% 0px -50% 0px" },
+      { rootMargin: "-100px 0px -55% 0px" },
     );
     for (const item of sectionNav.items) {
       const section = document.getElementById(item.id);
