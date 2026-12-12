@@ -601,3 +601,13 @@ body:has(#welkom) {
     transition: none;
   }
 }
+
+/* Heading and button casing the home sections were designed with. */
+#page .home-reservation__title,
+#page .home-location__title,
+#page .home-story__title,
+#page .home-location .reserve__btn {
+  text-transform: uppercase;
+}
+
+#page .home-story__title { letter-spacing: 0.1em; }
