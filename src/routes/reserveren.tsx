@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, useRef } from "react";
+import { Fragment } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { createFileRoute } from "@tanstack/react-router";
 import { siteContent } from "@/data/site";
