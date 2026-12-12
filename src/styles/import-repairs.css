@@ -62,3 +62,29 @@
 @media (max-width: 599px) { #page .reserve__contact .reserve__btn { width: 100%; } }
 /* The app's own "container" helper forces full width; the source theme lets the container shrink inside its side margins. */
 #page .container { width: auto; }
+
+/* SiteHeader on pages that still load captured CSS: put back what the captured element rules override. */
+#page > header[data-clear] { line-height: 1.5; }
+#page > header[data-clear] img { width: auto; height: 56px; max-width: none; margin: 0; }
+#page > header[data-clear] ul { margin: 0; }
+#page > header[data-clear] li { min-height: 0; }
+#page > header[data-clear] button { padding: 0; border: 0; line-height: 1.5; }
+#page > header[data-clear] a { color: var(--heritage-ink); }
+#page > header[data-clear] nav a:hover,
+#page > header[data-clear] nav a[aria-current="page"] {
+  color: var(--heritage-gold-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--heritage-gold);
+  text-underline-offset: 6px;
+}
+#page > header[data-clear] nav a.heritage-btn-primary,
+#page > header[data-clear] nav a.heritage-btn-primary:hover {
+  border: 1px solid var(--heritage-button-primary);
+  color: var(--heritage-button-primary-foreground);
+  line-height: 1.5;
+  text-decoration: none;
+}
+@media (max-width: 899px) {
+  #page > header[data-clear] nav { top: 100%; }
+  #page > header[data-clear] button[aria-expanded="false"] + nav { display: none; }
+}
