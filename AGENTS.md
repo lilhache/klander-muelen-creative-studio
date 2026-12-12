@@ -46,6 +46,7 @@ use the editor.
 - Home and reservations share `LocationContact` for the map and contact actions; preserve its reservation markup and scope home styling to `.home-location` so reservations keep their appearance.
 - Menu anchors (`/menu#<category id>`, group aliases such as `#hoofdgerechten`) resolve through `src/lib/menu-anchors.ts`; the accordion, the category row and deep links share one rule.
 - All site photos and logos live in `src/data/images.ts`; each entry owns its path, Dutch alt text and placeholder status so replacing a photo is a one-line data edit. Shared link targets live in `src/lib/site-links.ts`.
+- Home's provisional gallery reads `placeholderImages` and its caption from home data; keep temporary image labeling separate from image alt text for translation.
 - Put `leading-*` after an arbitrary `text-[...]` size inside `cn()`; tailwind-merge drops a line height that precedes a font size.
 
 ## Content and translation

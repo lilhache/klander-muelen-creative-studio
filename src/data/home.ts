@@ -16,6 +16,10 @@ export const homeContent = {
     buttonLabel: "Reserveer een tafel",
   },
   storyEyebrow: "Ons verhaal",
+  placeholders: {
+    label: "Voorbeeldafbeelding",
+    galleryLabel: "Voorbeeldafbeeldingen van interieur, tafels en Nederlandse gerechten",
+  },
   location: {
     title: "In het historische hart van Dordrecht",
     description: "U vindt De Klander Muelen aan het Statenplein, in een monumentaal pand vol historie.",
