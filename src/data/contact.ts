@@ -10,11 +10,11 @@ export const contactContent = {
   details: {
     title: "CONTACTGEGEVENS",
     phoneLabel: "Tel",
-    emailLabel: "Email",
+    emailLabel: "E-mail",
     followTitle: "volg ons",
   },
   form: {
-    title: "Contact FORMULIER",
+    title: "CONTACTFORMULIER",
     // The intro sentence wraps a link to /reserveren: text before, link label, text after.
     introBeforeLink:
       "Heeft u een vraag? Wilt u een afspraak maken? Meer informatie over de menukaart? Of wilt u iets totaal anders weten? Laat het ons weten, we helpen u graag! Uw bericht komt direct bij ons terecht. Reserveren kan via ons ",
@@ -23,7 +23,7 @@ export const contactContent = {
     fields: {
       name: "Naam",
       phone: "Telefoonnummer",
-      email: "Email",
+      email: "E-mail",
       subject: "Onderwerp",
       message: "Bericht",
       website: "Website",

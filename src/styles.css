@@ -211,6 +211,7 @@
 }
 
 @theme inline {
+  --shadow-heritage-header: 0 10px 24px -16px oklch(0.205 0.006 60 / 60%);
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: Cabin, Arial, sans-serif;
   --color-heritage-paper: var(--heritage-paper);

@@ -4,13 +4,14 @@ export const siteContent = {
   restaurantName: "De Klander Muelen",
   description: "Restaurant De Klander Muelen in Dordrecht",
   header: {
-    navigationTitle: "Primary Navigation",
+    navigationTitle: "Hoofdnavigatie",
+    reserveLabel: "Reserveer",
     openNavigation: "Open navigatie",
     closeNavigation: "Sluit navigatie",
   },
   social: {
-    facebook: "facebook",
-    tripadvisor: "tripadvisor",
+    facebook: "Facebook",
+    tripadvisor: "Tripadvisor",
   },
   footer: {
     followTitle: "Volg ons",

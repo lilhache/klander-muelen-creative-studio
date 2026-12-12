@@ -18,7 +18,8 @@
 - [ ] English version: add mirrored *.en.ts data files and a language switch after the Dutch proofreading.
 - [ ] Contact page map is a frozen Google snapshot with English control labels; replace with the live map component.
 - [x] Block A1: /over-ons rebuilt from heritage components (shared header/footer, ParallaxImage, hero, story, owners, menu teaser, gallery) without captured CSS.
-- [ ] Move the remaining pages (/, /menu, /reserveren, /contact) to SiteHeader/SiteFooter so the header no longer differs slightly between pages.
+- [x] Step 7: one SiteHeader on every page (Menu, Over ons, Reserveren, Contact + Reserveer button; see-through over the home photo, solid with shadow on scroll), home side dots, reveal on the home story, Dutch proofreading.
+- [ ] /reserveren and /contact still use the imported footer and captured CSS; move them to SiteFooter and heritage sections.
 - [x] Block A2: /over-ons reveal hook, hero gold rule animation, timeline, parallax quote, gallery hover zoom, Dutch proofreading.
 - [ ] Owner must confirm the two timeline items flagged `confirmed: false` (late 17th century, 2024) and whether Bianca is still an owner; then remove the pending label and update the owners section.
 - [x] Block B1: menu dishes, prices and notes moved to src/data/menu.ts by category; src/lib/menu-data.ts re-exports the page columns.

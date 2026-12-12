@@ -1,4 +1,5 @@
-import { Fragment, useEffect, useState, useRef } from "react";
+import { Fragment } from "react";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { createFileRoute } from "@tanstack/react-router";
 import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
@@ -19,73 +20,12 @@ export const Route = createFileRoute("/reserveren")({
 });
 
 function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuTrigger = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    document.documentElement.classList.toggle("navigation--is-visible", menuOpen);
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setMenuOpen(false); menuTrigger.current?.focus(); } };
-    document.addEventListener("keydown", close);
-    return () => { document.documentElement.classList.remove("navigation--is-visible"); document.removeEventListener("keydown", close); };
-  }, [menuOpen]);
-  useImportedLayout();
   return (
     <>
       <style>{capturedCSS}</style>
       <style>{repairCSS}</style>
       <div id="page" className={"page"}>
-        <div className={"site-header header--inversed js-header"}>
-          <div className={"\x63ontainer"}>
-            <div className={"flexbox"}>
-              <div className={"flexbox__item"}>
-                <button ref={menuTrigger} aria-label={menuOpen ? siteContent.header.closeNavigation : siteContent.header.openNavigation} aria-expanded={menuOpen} aria-controls="js-navigation--main" onClick={() => setMenuOpen(!menuOpen)} className={"nav-trigger  js-nav-trigger"}>
-                  <span className={"nav-icon"} />
-                </button>
-              </div>
-              <div className={"flexbox__item  branding-container"}>
-                <div className={"site-header__branding"}>
-                  <h1 className={"site-title site-title--image"}>
-                    <a className={"site-logo  site-logo--image"} href="/" rel="home" title={siteContent.name}>{"\n\t\t\t\t"}<img className={"site-logo-img--light"} src={siteImages.logos.light.src} alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t\t\t"}<img className={"site-logo-img--dark"} src={siteImages.logos.dark.src} alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t"}</a>
-                  </h1>
-                </div>
-              </div>
-              <div className={"flexbox__item"}>
-                <nav className={"navigation  navigation--main"} id="js-navigation--main">
-                  <h2 className={"accessibility"}>{siteContent.header.navigationTitle}</h2>
-                  <ul id="menu-main-menu-2" className={"nav  nav--main  nav--items-menu"}>
-                    <li id="menu-item-727" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-727"}>
-                      <a href="/">{navigation.home.label}</a>
-                    </li>
-                    <li id="menu-item-over-ons" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-over-ons"}>
-                      <a href="/over-ons">{navigation.overOns.label}</a>
-                    </li>
-                    <li id="menu-item-963" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-963"}>
-                      <a href="/menu">{navigation.menu.label}</a>
-                    </li>
-                    <li id="menu-item-reserveren" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-reserveren"}>
-                      <a aria-current="page" href="/reserveren">{navigation.reserveren.label}</a>
-                    </li>
-                    <li id="menu-item-730" className={"menu-item menu-item-type-post_type menu-item-object-page menu-item-730"}>
-                      <a href="/contact">{navigation.contact.label}</a>
-                    </li>
-                  </ul>
-                  <ul id="menu-social-links" className={"nav--main  nav--items-social  nav"}>
-                    <li id="menu-item-685" className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-685"}>
-                      <a href="https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" rel="noopener" target="_blank">
-                        <span className={"screen-reader-text"}>{siteContent.social.facebook}</span>
-                      </a>
-                    </li>
-                    <li id="menu-item-686" className={"menu-item menu-item-type-custom menu-item-object-custom menu-item-686"}>
-                      <a href="https://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" rel="noopener" target="_blank">
-                        <span className={"screen-reader-text"}>{siteContent.social.tripadvisor}</span>
-                      </a>
-                    </li>
-                  </ul>
-                </nav>
-                <div className={"nav-overlay"} onClick={() => setMenuOpen(false)} />
-              </div>
-            </div>
-          </div>
-        </div>
+        <SiteHeader />
         <article className={"article--page article--main \x62order-simple page type-page hentry imported-menu"}>
           <section className={"article__content"}>
             <div className={"\x63ontainer"}>
@@ -185,14 +125,4 @@ function ImportedFooter() {
       </div>
     </footer>
   );
-}
-
-function useImportedLayout() {
-  useEffect(() => {
-    // Mirrors the source theme: wide screens keep the solid header, narrow screens keep the header as rendered.
-    const sync = () => document.querySelector(".site-header")?.classList.toggle("headroom--not-top", window.innerWidth >= 900);
-    sync();
-    window.addEventListener("resize", sync);
-    return () => window.removeEventListener("resize", sync);
-  }, []);
 }
