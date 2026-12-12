@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Fragment } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { ParallaxImage } from "@/components/ParallaxImage";
 import { createFileRoute } from "@tanstack/react-router";
 import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
@@ -28,9 +29,13 @@ function Index() {
       <div id="page" className={"page"}>
         <SiteHeader />
         <header id="post-116-title" className={"c-hero  article__header  article__header--page half-height"} style={{ minHeight: "432px" }} data-site-import-responsive="29">
-          <div className={"c-hero__background c-hero__layer rellax-element"} data-rellax="" data-rellax-container="" style={{ position: "fixed", top: "-60px", left: "12px", width: "1497px", height: "552px", transform: "translate3d(0px, 0px, 0px)" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":623}}"} data-site-import-responsive="30">
-            <img className={"c-hero__image"} data-rellax="" src={siteImages.contact.hero.src} alt={siteImages.contact.hero.alt} style={{ position: "absolute", top: "-253.045px", left: "0px", width: "1497px", height: "1058.09px", transform: "translate3d(0px, 108px, 0px) scale(1)" }} data-site-import-responsive="31" data-site-import-scroll-header={"{\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":623}}"} />
-          </div>
+          <ParallaxImage
+            src={siteImages.contact.hero.src}
+            alt={siteImages.contact.hero.alt}
+            priority
+            shift={27}
+            className="contact-hero__photo absolute inset-0 h-full w-full"
+          />
           <div className={"c-hero__wrapper"}>
             <hgroup className={"article__headline"}>
               <h2 className={"headline__secondary"} style={{ opacity: "1", transform: "matrix(1, 0, 0, 1, 0, 0)" }}><FirstLetterText text={contactContent.hero.secondary} /></h2>

@@ -27,3 +27,5 @@
 - [ ] No category photos assigned to the menu yet.
 - [x] Block B2: /menu rebuilt as a heritage accordion (multiple open, category row, open/close all, anchor links) without captured CSS.
 - [x] Stronger photo effects: amplified parallax on the home and Over ons headers (0.28 / 140px / 1.08, 27% travel on 128% photos), home vignette, framed section photos with hover zoom and reveal scale.
+- [x] Contact header photo uses shared ParallaxImage, retaining its original photo and copy; static on phones and with reduced motion.
+- [ ] Identify the repeated reservation section the owner sees; local Home shows only the dark section. Awaiting the affected page.
