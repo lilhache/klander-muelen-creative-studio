@@ -5,6 +5,7 @@ import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
 import { pageMeta } from "@/lib/page-meta";
 import { contactContent } from "@/data/contact";
+import { siteImages } from "@/data/images";
 import { formatOpeningDay, openingHours } from "@/data/opening-hours";
 import { FirstLetterText } from "@/components/FirstLetterText";
 import { ADDRESS, EMAIL, PHONE_DISPLAY, PHONE_INTERNATIONAL_DISPLAY } from "@/lib/contact-links";

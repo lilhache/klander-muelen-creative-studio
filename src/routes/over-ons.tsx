@@ -10,7 +10,8 @@ import { ParallaxBanner } from "@/components/over-ons/ParallaxBanner";
 import { VerhaalSection } from "@/components/over-ons/VerhaalSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { overOnsContent, overOnsImages } from "@/data/over-ons";
+import { overOnsImages } from "@/data/images";
+import { overOnsContent } from "@/data/over-ons";
 import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/over-ons")({

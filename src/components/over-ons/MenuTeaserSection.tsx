@@ -3,7 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { navigation } from "@/data/navigation";
 import { useReveal } from "@/hooks/useReveal";
-import { overOnsContent, overOnsImages } from "@/data/over-ons";
+import { overOnsImages } from "@/data/images";
+import { overOnsContent } from "@/data/over-ons";
 
 import { Photo } from "./Photo";
 

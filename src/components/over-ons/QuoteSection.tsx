@@ -1,5 +1,6 @@
 import { ParallaxImage } from "@/components/ParallaxImage";
-import { overOnsContent, overOnsImages } from "@/data/over-ons";
+import { overOnsImages } from "@/data/images";
+import { overOnsContent } from "@/data/over-ons";
 import { useReveal } from "@/hooks/useReveal";
 
 /** Full-width highlighted quote over a parallax photo. */

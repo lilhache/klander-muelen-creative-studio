@@ -6,6 +6,7 @@ import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
 import { pageMeta } from "@/lib/page-meta";
 import { ADDRESS, PHONE_DISPLAY } from "@/lib/contact-links";
+import { siteImages } from "@/data/images";
 import { homeContent } from "../data/home";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";

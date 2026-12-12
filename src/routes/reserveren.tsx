@@ -4,6 +4,7 @@ import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
 import { pageMeta } from "@/lib/page-meta";
 import { reserverenContent } from "@/data/reserveren";
+import { siteImages } from "@/data/images";
 import { formatOpeningDay, openingHours } from "@/data/opening-hours";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";

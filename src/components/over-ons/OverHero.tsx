@@ -1,6 +1,7 @@
 import { ParallaxImage } from "@/components/ParallaxImage";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { overOnsContent, overOnsImages } from "@/data/over-ons";
+import { overOnsImages } from "@/data/images";
+import { overOnsContent } from "@/data/over-ons";
 
 export function OverHero() {
   const { hero } = overOnsContent;

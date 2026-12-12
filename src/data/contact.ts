@@ -6,7 +6,6 @@ export const contactContent = {
   hero: {
     secondary: "Contacteer",
     primary: "ons",
-    imageAlt: "Contact",
   },
   details: {
     title: "CONTACTGEGEVENS",

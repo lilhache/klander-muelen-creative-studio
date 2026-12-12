@@ -9,8 +9,6 @@ export const homeContent = {
   description:
     "Welkom bij De Klander Muelen, gevestigd in een monumentaal pand uit de zeventiende eeuw. Ontdek onze gastvrijheid in het hart van Dordrecht.",
   menuLabel: "Bekijk de menukaart",
-  imageAlt:
-    "De sfeervolle bar van De Klander Muelen met warme verlichting, houten krukken en een klassieke zwart-witte tegelvloer.",
   scrollLabel: "Scroll naar de volgende sectie",
   reservation: {
     title: "Uw tafel in een tijdloos decor",

@@ -1,4 +1,6 @@
-// Language-independent links and logo files shared by the site header and footer.
+import { siteImages } from "@/data/images";
+
+// Language-independent links shared by the site header and footer.
 export const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/",
   tripadvisor:
