@@ -89,7 +89,7 @@ function Index() {
         </div>
         <header id="post-116-title" className={"c-hero  article__header  article__header--page half-height"} style={{ minHeight: "432px" }} data-site-import-responsive="29">
           <div className={"c-hero__background c-hero__layer rellax-element"} data-rellax="" data-rellax-container="" style={{ position: "fixed", top: "-60px", left: "12px", width: "1497px", height: "552px", transform: "translate3d(0px, 0px, 0px)" }} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":623}}"} data-site-import-responsive="30">
-            <img className={"c-hero__image"} data-rellax="" src="/site-assets/a1a3ca39883dd410.jpg" alt={contactContent.hero.imageAlt} style={{ position: "absolute", top: "-253.045px", left: "0px", width: "1497px", height: "1058.09px", transform: "translate3d(0px, 108px, 0px) scale(1)" }} data-site-import-responsive="31" data-site-import-scroll-header={"{\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":623}}"} />
+            <img className={"c-hero__image"} data-rellax="" src={siteImages.contact.hero.src} alt={siteImages.contact.hero.alt} style={{ position: "absolute", top: "-253.045px", left: "0px", width: "1497px", height: "1058.09px", transform: "translate3d(0px, 108px, 0px) scale(1)" }} data-site-import-responsive="31" data-site-import-scroll-header={"{\"mobile\":{\"added\":[\"rellax-hidden\"],\"removed\":[],\"threshold\":623}}"} />
           </div>
           <div className={"c-hero__wrapper"}>
             <hgroup className={"article__headline"}>
