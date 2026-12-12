@@ -45,11 +45,11 @@ use the editor.
 - Home additions live in `src/components/home` and use scoped home styles while its imported layout remains; this avoids changing untouched imported pages.
 - Home and reservations share `LocationContact` for the map and contact actions; preserve its reservation markup and scope home styling to `.home-location` so reservations keep their appearance.
 - Menu anchors (`/menu#<category id>`, group aliases such as `#hoofdgerechten`) resolve through `src/lib/menu-anchors.ts`; the accordion, the category row and deep links share one rule.
-- Photo file paths of a page live beside its texts in `src/data/<section>.ts` as a separate language-independent export; shared link targets and the logo live in `src/lib/site-links.ts`.
+- All site photos and logos live in `src/data/images.ts`; each entry owns its path, Dutch alt text and placeholder status so replacing a photo is a one-line data edit. Shared link targets live in `src/lib/site-links.ts`.
 - Put `leading-*` after an arbitrary `text-[...]` size inside `cn()`; tailwind-merge drops a line height that precedes a font size.
 
 ## Content and translation
-- Every visitor-facing string (copy, button labels, alt, aria-label, head metadata, error and status messages) lives in `src/data/<section>.ts`; an English version is added later as a mirrored `<section>.en.ts`, so no markup changes are needed.
+- Every visitor-facing string (copy, button labels, alt, aria-label, head metadata, error and status messages) lives in `src/data/<section>.ts`, with image alt texts in `src/data/images.ts`; an English version is added later as mirrored data, so no markup changes are needed.
 - Shared texts come from `src/data/site.ts`, navigation labels from `src/data/navigation.ts`, opening hours from `src/data/opening-hours.ts`; one source avoids translating the same text per page.
 - Language-independent values (phone, e-mail, address, coordinates) stay in `src/lib/contact-links.ts`; dishes, prices, category notes and the official PDF references live in `src/data/menu.ts` (`menuCards`, `menuDocuments`); the PDF files sit in `public/menukaarten` at the owner's request, and the combined reader PDF there is rebuilt when either card changes; `src/lib/menu-data.ts` is only a two-column compatibility export kept for its test.
 - Route head tags are built with `pageMeta()` from the page's data file; `src/test/content-files.test.ts` fails when text is written directly in markup.

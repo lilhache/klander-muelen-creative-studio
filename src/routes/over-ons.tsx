@@ -10,7 +10,8 @@ import { ParallaxBanner } from "@/components/over-ons/ParallaxBanner";
 import { VerhaalSection } from "@/components/over-ons/VerhaalSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { overOnsContent, overOnsImages } from "@/data/over-ons";
+import { overOnsImages } from "@/data/images";
+import { overOnsContent } from "@/data/over-ons";
 import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/over-ons")({
@@ -28,9 +29,9 @@ function OverOns() {
         <VerhaalSection />
         <EigenarenSection />
         <TimelineSection />
-        <ParallaxBanner id="gerechten" image={overOnsImages.dishesBanner} alt={dishesBanner.imageAlt} eyebrow={dishesBanner.secondary} title={dishesBanner.primary} />
+        <ParallaxBanner id="gerechten" image={overOnsImages.dishesBanner} eyebrow={dishesBanner.secondary} title={dishesBanner.primary} />
         <MenuTeaserSection />
-        <ParallaxBanner id="sfeer" image={overOnsImages.locationBanner} alt={locationBanner.imageAlt} eyebrow={locationBanner.secondary} title={locationBanner.primary} />
+        <ParallaxBanner id="sfeer" image={overOnsImages.locationBanner} eyebrow={locationBanner.secondary} title={locationBanner.primary} />
         <GallerySection />
         <QuoteSection />
       </main>

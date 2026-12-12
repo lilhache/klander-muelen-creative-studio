@@ -6,6 +6,7 @@ import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
 import { pageMeta } from "@/lib/page-meta";
 import { ADDRESS, PHONE_DISPLAY } from "@/lib/contact-links";
+import { siteImages } from "@/data/images";
 import { homeContent } from "../data/home";
 import repairCSS from "../styles/import-repairs.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
@@ -71,8 +72,8 @@ function Index() {
                 <div className="site-header__branding">
                   <h1 className="site-title site-title--image">
                     <Link className="site-logo site-logo--image" to="/" rel="home" title={siteContent.name}>
-                      <img className="site-logo-img--light" src="/site-assets/d648204973de2c5d.png" alt={siteContent.name} />
-                      <img className="site-logo-img--dark" src="/site-assets/646dfdb65bb6c89b.png" alt={siteContent.name} />
+                      <img className="site-logo-img--light" src={siteImages.logos.light.src} alt={siteContent.name} />
+                      <img className="site-logo-img--dark" src={siteImages.logos.dark.src} alt={siteContent.name} />
                     </Link>
                   </h1>
                 </div>
@@ -121,8 +122,8 @@ function Index() {
             <img
               ref={heroImage}
               className="home-hero__image"
-              src="/site-assets/e554652039a72f3f.jpg"
-              alt={homeContent.imageAlt}
+              src={siteImages.home.hero.src}
+              alt={siteImages.home.hero.alt}
               loading="eager"
               fetchPriority="high"
             />
