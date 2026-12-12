@@ -400,6 +400,46 @@ body:has(#welkom) {
   to { opacity: 1; transform: translateY(0); }
 }
 
+#page .home-placeholders {
+  padding: 0 24px 80px;
+  background: var(--heritage-paper);
+}
+
+#page .home-placeholders__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+#page .home-placeholders__figure {
+  min-width: 0;
+  margin: 0;
+}
+
+#page .home-placeholders__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+#page .home-placeholders__caption {
+  margin-top: 10px;
+  color: var(--heritage-ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+@media (max-width: 767px) {
+  #page .home-placeholders__grid { grid-template-columns: minmax(0, 1fr); }
+  #page .home-placeholders { padding-bottom: 64px; }
+}
+
 @keyframes home-scroll-cue {
   0%, 100% { transform: translateY(-3px); }
   50% { transform: translateY(4px); }
