@@ -44,7 +44,7 @@ function Index() {
               <div className={"flexbox__item  branding-container"}>
                 <div className={"site-header__branding"}>
                   <h1 className={"site-title site-title--image"}>
-                    <a className={"site-logo  site-logo--image"} href="/" rel="home" title={siteContent.name}>{"\n\t\t\t\t"}<img className={"site-logo-img--light"} src={siteImages.logos.light.src} alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t\t\t"}<img className={"site-logo-img--dark"} src="/site-assets/646dfdb65bb6c89b.png" alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t"}</a>
+                    <a className={"site-logo  site-logo--image"} href="/" rel="home" title={siteContent.name}>{"\n\t\t\t\t"}<img className={"site-logo-img--light"} src={siteImages.logos.light.src} alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t\t\t"}<img className={"site-logo-img--dark"} src={siteImages.logos.dark.src} alt={siteContent.name} {...({ rel: "logo" } as any)} />{"\n\t\t\t\t\t\t\t"}</a>
                   </h1>
                 </div>
               </div>

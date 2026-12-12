@@ -122,8 +122,8 @@ function Index() {
             <img
               ref={heroImage}
               className="home-hero__image"
-              src="/site-assets/e554652039a72f3f.jpg"
-              alt={homeContent.imageAlt}
+              src={siteImages.home.hero.src}
+              alt={siteImages.home.hero.alt}
               loading="eager"
               fetchPriority="high"
             />
