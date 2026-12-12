@@ -16,9 +16,7 @@ export function VerhaalSection() {
           <p className="mt-8 text-lg leading-8 text-heritage-ink">{story.text}</p>
           <a href="#eigenaren" className="heritage-btn-secondary mt-8">{story.linkLabel}</a>
         </div>
-        <div className="border border-heritage-gold p-2">
-          <Photo image={overOnsImages.story} sizes="(min-width: 768px) 50vw, 100vw" />
-        </div>
+        <Photo image={overOnsImages.story} sizes="(min-width: 768px) 50vw, 100vw" />
       </div>
     </section>
   );

@@ -10,14 +10,16 @@ export function PlaceholderGallery() {
       <div ref={ref} className="home-placeholders__grid">
         {placeholderImages.map((image) => (
           <figure key={image.src} className="home-placeholders__figure">
-            <img
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              loading="lazy"
-              className="home-placeholders__image"
-            />
+            <div className="home-placeholders__frame" data-photo-frame>
+              <img
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                className="home-placeholders__image"
+              />
+            </div>
             <figcaption className="home-placeholders__caption">
               {homeContent.placeholders.label}
             </figcaption>

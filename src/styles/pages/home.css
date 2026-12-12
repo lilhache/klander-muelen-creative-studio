@@ -42,7 +42,7 @@ body:has(#welkom) {
   max-width: none;
   object-fit: cover;
   object-position: 50% 52%;
-  transform: translate3d(0, 0, 0) scale(1.02);
+  transform: translate3d(0, 0, 0) scale(1.08);
   will-change: transform;
 }
 
@@ -50,7 +50,7 @@ body:has(#welkom) {
   position: absolute;
   z-index: -2;
   inset: 0;
-  background: var(--heritage-hero-overlay);
+  background: var(--heritage-hero-vignette), var(--heritage-hero-overlay);
   pointer-events: none;
 }
 
@@ -503,12 +503,31 @@ body:has(#welkom) {
   margin: 0;
 }
 
+#page .home-placeholders__frame {
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--heritage-gold) 40%, transparent);
+  border-radius: var(--heritage-button-radius);
+  transition: scale 0.4s ease-out, border-color 0.4s ease-out, box-shadow 0.4s ease-out;
+}
+
+#page .home-placeholders__frame:hover {
+  border-color: var(--heritage-gold);
+  box-shadow:
+    0 10px 15px -3px color-mix(in oklab, var(--heritage-contrast) 25%, transparent),
+    0 4px 6px -4px color-mix(in oklab, var(--heritage-contrast) 25%, transparent);
+}
+
 #page .home-placeholders__image {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  transition: scale 0.4s ease-out;
+}
+
+#page .home-placeholders__frame:hover .home-placeholders__image {
+  scale: 1.05;
 }
 
 #page .home-placeholders__caption {
@@ -585,6 +604,15 @@ body:has(#welkom) {
   #page .home-reveal {
     opacity: 1;
     animation: none;
+  }
+
+  #page .home-placeholders__frame,
+  #page .home-placeholders__image {
+    transition: none;
+  }
+
+  #page .home-placeholders__frame:hover .home-placeholders__image {
+    scale: 1;
   }
 
   #page .home-dots__dot,

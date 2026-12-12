@@ -26,3 +26,4 @@
 - [x] Official menu PDFs stored in public/menukaarten and linked from /menu, plus a combined reader PDF.
 - [ ] No category photos assigned to the menu yet.
 - [x] Block B2: /menu rebuilt as a heritage accordion (multiple open, category row, open/close all, anchor links) without captured CSS.
+- [x] Stronger photo effects: amplified parallax on the home and Over ons headers (0.28 / 140px / 1.08, 27% travel on 128% photos), home vignette, framed section photos with hover zoom and reveal scale.

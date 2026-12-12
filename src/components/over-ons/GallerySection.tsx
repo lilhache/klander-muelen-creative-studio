@@ -17,12 +17,8 @@ export function GallerySection() {
         </div>
         <ul ref={reveal} aria-label={location.galleryLabel} className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {overOnsImages.gallery.map((image) => (
-            <li key={image.src} className="group overflow-hidden rounded-[var(--heritage-button-radius)] border border-heritage-gold/50">
-              <Photo
-                image={image}
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                className="rounded-none transition-transform duration-500 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-              />
+            <li key={image.src}>
+              <Photo image={image} flush sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
             </li>
           ))}
         </ul>

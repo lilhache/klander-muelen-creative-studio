@@ -84,6 +84,10 @@
   line-height: 1.5;
   text-decoration: none;
 }
+/* Over the opening photo the bar is see-through: links stay light, gold on hover. */
+#page > header[data-clear="true"] nav a:not(.heritage-btn-primary) { color: var(--heritage-paper); }
+#page > header[data-clear="true"] nav a:not(.heritage-btn-primary):hover,
+#page > header[data-clear="true"] nav a:not(.heritage-btn-primary)[aria-current="page"] { color: var(--heritage-gold); }
 @media (max-width: 899px) {
   #page > header[data-clear] nav { top: 100%; }
   #page > header[data-clear] button[aria-expanded="false"] + nav { display: none; }
