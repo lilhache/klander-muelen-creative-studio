@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState, useRef } from "react";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { createFileRoute } from "@tanstack/react-router";
 import { siteContent } from "@/data/site";
 import { navigation } from "@/data/navigation";
@@ -19,15 +20,6 @@ export const Route = createFileRoute("/reserveren")({
 });
 
 function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuTrigger = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    document.documentElement.classList.toggle("navigation--is-visible", menuOpen);
-    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setMenuOpen(false); menuTrigger.current?.focus(); } };
-    document.addEventListener("keydown", close);
-    return () => { document.documentElement.classList.remove("navigation--is-visible"); document.removeEventListener("keydown", close); };
-  }, [menuOpen]);
-  useImportedLayout();
   return (
     <>
       <style>{capturedCSS}</style>
@@ -133,14 +125,4 @@ function ImportedFooter() {
       </div>
     </footer>
   );
-}
-
-function useImportedLayout() {
-  useEffect(() => {
-    // Mirrors the source theme: wide screens keep the solid header, narrow screens keep the header as rendered.
-    const sync = () => document.querySelector(".site-header")?.classList.toggle("headroom--not-top", window.innerWidth >= 900);
-    sync();
-    window.addEventListener("resize", sync);
-    return () => window.removeEventListener("resize", sync);
-  }, []);
 }
