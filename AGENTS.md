@@ -43,6 +43,7 @@ use the editor.
 - Buttons and small uppercase subtitles use the `heritage-btn-primary`, `heritage-btn-secondary` and `heritage-eyebrow` utilities from `src/styles.css`; one definition keeps hover and focus states identical.
 - Scroll-driven photos use `ParallaxImage` with the limits in `src/lib/parallax.ts`; it stays still on phones and with reduced motion. Section photos get their frame, hover zoom and reveal scale from `Photo` (`data-photo-frame`); one frame keeps every photo effect identical.
 - Scroll-in fades use `useReveal` from `src/hooks/useReveal.ts` with the `[data-reveal]` styles in `src/styles.css`; content stays visible without script, on first screen and with reduced motion.
+- Small photo frames call `useReveal(true)` for independent mobile entrances; mobile CSS bypasses parent fades and shadows so later gallery photos animate on their own, without changing desktop effects.
 - Home sections live in `src/components/home` and are styled by the scoped `src/styles/pages/home.css` (`#page .home-*`); Home loads no captured CSS, only `import-repairs.css` for the shared `LocationContact` markup.
 - Every page uses `SiteHeader`; pass `overlay` only where the page opens with a full-screen photo. Pages that still load captured CSS depend on the `#page > header[data-clear]` block in `import-repairs.css`, which restores what captured element rules override.
 - Home's side dots read their sections from `homeContent.sectionNav`; a new home section gets its dot by adding its id there.

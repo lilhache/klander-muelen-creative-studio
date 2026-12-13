@@ -1,4 +1,5 @@
 import type { SiteImage } from "@/data/images";
+import { useReveal } from "@/hooks/useReveal";
 import { cn } from "@/lib/utils";
 
 /**
@@ -7,8 +8,10 @@ import { cn } from "@/lib/utils";
  * `flush` drops the inner margin between frame and photo (used in the gallery grid).
  */
 export function Photo({ image, sizes, flush = false, className }: { image: SiteImage; sizes: string; flush?: boolean; className?: string }) {
+  const reveal = useReveal<HTMLDivElement>(true);
   return (
     <div
+      ref={reveal}
       data-photo-frame
       className={cn(
         "group/photo border border-heritage-gold/40 transition-[scale,border-color,box-shadow] duration-[400ms] ease-out",

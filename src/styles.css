@@ -311,6 +311,45 @@
 [data-reveal="pending"] [data-photo-frame] {
   scale: 0.98;
 }
+/* Each mobile photo enters independently: upward reveal, zoom and fade, no shadow. */
+@media (max-width: 767px) {
+  [data-reveal]:has([data-photo-frame]) {
+    opacity: 1;
+    transform: none;
+  }
+  [data-photo-frame],
+  #page .home-placeholders__frame:hover {
+    box-shadow: none !important;
+  }
+  [data-photo-frame][data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(32px);
+    scale: 0.92;
+    clip-path: inset(0 0 24% 0);
+  }
+  [data-photo-frame][data-reveal="shown"],
+  #page .home-placeholders__frame[data-reveal="shown"] {
+    opacity: 1;
+    transform: translateY(0);
+    scale: 1;
+    clip-path: inset(0);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out, scale 0.6s ease-out, clip-path 0.6s ease-out;
+  }
+  [data-photo-frame]:hover img,
+  #page .home-placeholders__frame:hover .home-placeholders__image {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-photo-frame][data-reveal],
+  #page .home-placeholders__frame[data-reveal] {
+    opacity: 1;
+    transform: none;
+    scale: 1;
+    clip-path: none;
+    transition: none;
+  }
+}
 @keyframes heritage-rule-draw {
   from { transform: scaleX(0); opacity: 0; }
   to { transform: scaleX(1); opacity: 1; }
