@@ -341,7 +341,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-photo-frame][data-reveal] {
+  [data-photo-frame][data-reveal],
+  #page .home-placeholders__frame[data-reveal] {
     opacity: 1;
     transform: none;
     scale: 1;
