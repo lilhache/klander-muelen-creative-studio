@@ -30,3 +30,4 @@
 - [x] Contact header photo uses shared ParallaxImage, retaining its original photo and copy; static on phones and with reduced motion.
 - [x] Remove the duplicate Reserveren text link from the shared header; retain only the gold Reserveer button linking to /reserveren on desktop and mobile. Preserve the dark home reservation section.
 - [x] Give each small mobile photo an independent upward reveal with visible zoom and fade, without shadows; preserve desktop and header effects.
+- [x] Replace mobile photo hover zoom with scroll-triggered inner zoom settling and reveal; delay entrances until visibly inside the viewport, preserving desktop hover.
