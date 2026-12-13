@@ -510,11 +510,13 @@ body:has(#welkom) {
   transition: scale 0.4s ease-out, border-color 0.4s ease-out, box-shadow 0.4s ease-out;
 }
 
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
 #page .home-placeholders__frame:hover {
   border-color: var(--heritage-gold);
   box-shadow:
     0 10px 15px -3px color-mix(in oklab, var(--heritage-contrast) 25%, transparent),
     0 4px 6px -4px color-mix(in oklab, var(--heritage-contrast) 25%, transparent);
+}
 }
 
 #page .home-placeholders__image {
@@ -526,8 +528,10 @@ body:has(#welkom) {
   transition: scale 0.4s ease-out;
 }
 
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
 #page .home-placeholders__frame:hover .home-placeholders__image {
   scale: 1.05;
+}
 }
 
 #page .home-placeholders__caption {
