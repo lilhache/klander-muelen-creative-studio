@@ -1,5 +1,5 @@
 import { homeContent } from "@/data/home";
-import { placeholderImages } from "@/data/images";
+import { placeholderImages, type SiteImage } from "@/data/images";
 import { useReveal } from "@/hooks/useReveal";
 
 export function PlaceholderGallery() {
@@ -9,8 +9,18 @@ export function PlaceholderGallery() {
     <section className="home-placeholders" aria-label={homeContent.placeholders.galleryLabel}>
       <div ref={ref} className="home-placeholders__grid">
         {placeholderImages.map((image) => (
-          <figure key={image.src} className="home-placeholders__figure">
-            <div className="home-placeholders__frame" data-photo-frame>
+          <PlaceholderPhoto key={image.src} image={image} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PlaceholderPhoto({ image }: { image: SiteImage }) {
+  const ref = useReveal<HTMLDivElement>(true);
+  return (
+          <figure className="home-placeholders__figure">
+            <div ref={ref} className="home-placeholders__frame" data-photo-frame>
               <img
                 src={image.src}
                 alt={image.alt}
@@ -24,8 +34,5 @@ export function PlaceholderGallery() {
               {homeContent.placeholders.label}
             </figcaption>
           </figure>
-        ))}
-      </div>
-    </section>
   );
 }
