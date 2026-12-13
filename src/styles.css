@@ -339,10 +339,10 @@
   #page .home-placeholders__frame:hover .home-placeholders__image {
     scale: 1;
   }
-  #page [data-photo-frame][data-reveal="pending"] img {
+  :root [data-photo-frame][data-reveal="pending"] img {
     scale: 1.16;
   }
-  #page [data-photo-frame][data-reveal="shown"] img {
+  :root [data-photo-frame][data-reveal="shown"] img {
     scale: 1;
     transition: scale 0.6s ease-out;
   }
@@ -356,7 +356,7 @@
     clip-path: none;
     transition: none;
   }
-  #page [data-photo-frame][data-reveal] img {
+  :root [data-photo-frame][data-reveal] img {
     scale: 1;
     transition: none;
   }
