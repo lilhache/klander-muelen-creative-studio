@@ -10,7 +10,7 @@ import capturedCSS from "../../styles/pages/contact.css?raw";
 import { useContent } from "@/hooks/useContent";
 
 // Document attributes captured with the imported page; both language routes pass them on.
-export const importedDocument = { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "page header--sticky header--transparent", "data-color": "#C59D5F", "data-smoothscrolling": "" } } };
+export const staticData = { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "page header--sticky header--transparent", "data-color": "#C59D5F", "data-smoothscrolling": "" } } };
 
 export function ContactPage() {
   const { contactContent, siteImages } = useContent();

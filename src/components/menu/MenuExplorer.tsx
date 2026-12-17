@@ -23,7 +23,7 @@ function scrollToElement(id: string, focusTrigger: boolean) {
 /** The interactive menu: category row, master button and one accordion over both cards. */
 export function MenuExplorer() {
   const { menuContent, menuCards } = useContent();
-  const allIds = useMemo(() => menuCards.flatMap((card) => card.categories.map((category) => category.id)), []);
+  const allIds = useMemo(() => menuCards.flatMap((card) => card.categories.map((category) => category.id)), [menuCards]);
   const [open, setOpen] = useState<string[]>(() => allIds.slice(0, 1));
 
   const goTo = useCallback((hash: string, focusTrigger: boolean) => {
@@ -31,7 +31,7 @@ export function MenuExplorer() {
     if (!anchor) return;
     setOpen((current) => openCategories(current, anchor.open));
     scrollToElement(anchor.target, focusTrigger);
-  }, []);
+  }, [menuCards]);
 
   // Anchor links: /menu#salades on arrival and in-page links afterwards.
   useEffect(() => {

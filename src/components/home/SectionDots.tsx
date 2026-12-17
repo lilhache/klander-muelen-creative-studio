@@ -6,7 +6,7 @@ import { useContent } from "@/hooks/useContent";
 export function SectionDots() {
   const { homeContent } = useContent();
   const { sectionNav } = homeContent;
-  const [active, setActive] = useState<string>(sectionNav.items[0].id);
+  const [active, setActive] = useState<string>(sectionNav.items[0]?.id ?? "");
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;

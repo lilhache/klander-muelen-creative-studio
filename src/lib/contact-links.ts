@@ -13,7 +13,9 @@ export const PHONE_INTERNATIONAL_DISPLAY = `+31(0)${PHONE_DISPLAY.replace(/^0/, 
 
 const digits = toInternationalDigits(PHONE_DISPLAY);
 export const PHONE_HREF = `tel:+${digits}`;
-export const WHATSAPP_HREF = `https://wa.me/${digits}?text=${encodeURIComponent(siteContent.whatsappMessage)}`;
+/** WhatsApp link to the restaurant with the opening message already typed, in the visitor's language. */
+export const whatsappHref = (message: string) => `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+export const WHATSAPP_HREF = whatsappHref(siteContent.whatsappMessage);
 
 // Position returned by Google's geocoder for Statenplein 149-150, Dordrecht.
 export const RESTAURANT_POSITION = { lat: 51.8148969, lng: 4.6693147 };

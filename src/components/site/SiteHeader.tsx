@@ -6,7 +6,8 @@ import { LOGO } from "@/lib/site-links";
 import { cn } from "@/lib/utils";
 import { useContent } from "@/hooks/useContent";
 
-const links = [navigation.menu, navigation.overOns, navigation.contact] as const;
+import { LanguageSwitch } from "./LanguageSwitch";
+
 // "clear" is the see-through state over a page's opening photo; every other state is the solid paper bar.
 const linkClass =
   "inline-flex min-h-11 items-center px-3 font-body text-sm font-medium uppercase tracking-[0.04em] text-heritage-ink underline-offset-[6px] transition-colors hover:text-heritage-gold-ink hover:underline hover:decoration-heritage-gold aria-[current=page]:text-heritage-gold-ink aria-[current=page]:underline aria-[current=page]:decoration-heritage-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:text-heritage-paper group-data-[clear=true]/header:hover:text-heritage-gold group-data-[clear=true]/header:focus-visible:outline-heritage-gold motion-reduce:transition-none";
@@ -18,6 +19,7 @@ type SiteHeaderProps = {
 
 export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const { siteContent, navigation, siteImages } = useContent();
+  const links = [navigation.menu, navigation.overOns, navigation.contact] as const;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -66,6 +68,8 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
             className={cn("h-14 w-auto", !clear && "hidden")}
           />
         </Link>
+        <div className="flex items-center gap-1 min-[900px]:hidden">
+          <LanguageSwitch />
         <button
           ref={trigger}
           type="button"
@@ -73,10 +77,11 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           aria-expanded={open}
           aria-controls="site-navigation"
           onClick={() => setOpen(!open)}
-          className="inline-flex size-11 items-center justify-center rounded-[var(--heritage-button-radius)] text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:focus-visible:outline-heritage-gold min-[900px]:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-[var(--heritage-button-radius)] text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:focus-visible:outline-heritage-gold"
         >
           <Icon aria-hidden="true" className="size-6" />
         </button>
+        </div>
         <nav
           id="site-navigation"
           aria-label={siteContent.header.navigationTitle}
@@ -93,6 +98,9 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
                 </Link>
               </li>
             ))}
+            <li className="max-[899px]:hidden min-[900px]:ml-1">
+              <LanguageSwitch />
+            </li>
             <li className="max-[899px]:mt-2 min-[900px]:ml-2">
               <Link to={navigation.reserveren.to} onClick={() => setOpen(false)} className="heritage-btn-primary max-[899px]:w-full">
                 {siteContent.header.reserveLabel}
