@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { ReservationSection } from "@/components/home/ReservationSection";
 import { LocationSection } from "@/components/home/LocationSection";
 import { PlaceholderGallery } from "@/components/home/PlaceholderGallery";
@@ -7,19 +7,14 @@ import { SectionDots } from "@/components/home/SectionDots";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { useReveal } from "@/hooks/useReveal";
-import { pageMeta } from "@/lib/page-meta";
 import { HERO_PARALLAX, PARALLAX_MEDIA_QUERY, heroParallaxOffset } from "@/lib/parallax";
-import { siteImages } from "@/data/images";
-import { homeContent } from "../data/home";
-import repairCSS from "../styles/import-repairs.css?raw";
-import homeCSS from "../styles/pages/home.css?raw";
+import repairCSS from "../../styles/import-repairs.css?raw";
+import homeCSS from "../../styles/pages/home.css?raw";
+import { useContent } from "@/hooks/useContent";
 
-export const Route = createFileRoute("/")({
-  head: () => ({ meta: pageMeta(homeContent.meta, "summary_large_image") }),
-  component: Index,
-});
 
-function Index() {
+export function HomePage() {
+  const { navigation, homeContent, siteImages } = useContent();
   const hero = useRef<HTMLElement>(null);
   const heroImage = useRef<HTMLImageElement>(null);
   const story = useReveal<HTMLDivElement>();
@@ -51,7 +46,7 @@ function Index() {
               <hr className="home-hero__rule home-reveal home-reveal--three" />
               <p className="home-hero__description home-reveal home-reveal--three">{homeContent.description}</p>
               <div className="home-hero__action home-reveal home-reveal--four">
-                <Link className="home-hero__button" to="/menu">{homeContent.menuLabel}</Link>
+                <Link className="home-hero__button" to={navigation.menu.to}>{homeContent.menuLabel}</Link>
               </div>
             </div>
             <a className="home-scroll" href="#reserveren" aria-label={homeContent.scrollLabel}>
@@ -69,7 +64,7 @@ function Index() {
               <p className="home-story__eyebrow">{homeContent.storyEyebrow}</p>
               <h2 id="home-story-title" className="home-story__title">{homeContent.storyTitle}</h2>
               <p className="home-story__text">{homeContent.storyText}</p>
-              <Link className="home-story__link" to="/over-ons">{homeContent.storyLinkLabel}</Link>
+              <Link className="home-story__link" to={navigation.overOns.to}>{homeContent.storyLinkLabel}</Link>
             </div>
           </section>
           <PlaceholderGallery />

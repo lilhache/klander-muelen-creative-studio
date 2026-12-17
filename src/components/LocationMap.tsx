@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { siteContent } from "@/data/site";
 import { MAPS_HREF, RESTAURANT_POSITION } from "@/lib/contact-links";
+import { useContent } from "@/hooks/useContent";
 
 type MapsApi = {
   Map: new (el: HTMLElement, options: Record<string, unknown>) => unknown;
@@ -28,6 +28,7 @@ function loadMaps(): Promise<MapsApi> {
 }
 
 export function LocationMap() {
+  const { siteContent } = useContent();
   const container = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
 

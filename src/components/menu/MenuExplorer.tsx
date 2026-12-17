@@ -2,11 +2,12 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { menuCards, menuContent, menuReader } from "@/data/menu";
+import { menuReader } from "@/data/menu";
 import { openCategories, resolveMenuAnchor, toggleAllCategories } from "@/lib/menu-anchors";
 
 import { MenuCardSection } from "./MenuCardSection";
 import { MenuCategoryNav } from "./MenuCategoryNav";
+import { useContent } from "@/hooks/useContent";
 
 /** Scrolls to an element once the accordion has laid out, smoothly unless the visitor prefers reduced motion. */
 function scrollToElement(id: string, focusTrigger: boolean) {
@@ -21,6 +22,7 @@ function scrollToElement(id: string, focusTrigger: boolean) {
 
 /** The interactive menu: category row, master button and one accordion over both cards. */
 export function MenuExplorer() {
+  const { menuContent, menuCards } = useContent();
   const allIds = useMemo(() => menuCards.flatMap((card) => card.categories.map((category) => category.id)), []);
   const [open, setOpen] = useState<string[]>(() => allIds.slice(0, 1));
 

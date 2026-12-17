@@ -2,25 +2,18 @@ import type { CSSProperties } from "react";
 import { Fragment } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ParallaxImage } from "@/components/ParallaxImage";
-import { createFileRoute } from "@tanstack/react-router";
-import { siteContent } from "@/data/site";
-import { navigation } from "@/data/navigation";
-import { pageMeta } from "@/lib/page-meta";
-import { contactContent } from "@/data/contact";
-import { siteImages } from "@/data/images";
-import { formatOpeningDay, openingHours } from "@/data/opening-hours";
+import { formatOpeningDay } from "@/data/opening-hours";
 import { FirstLetterText } from "@/components/FirstLetterText";
 import { ADDRESS, EMAIL, PHONE_DISPLAY, PHONE_INTERNATIONAL_DISPLAY } from "@/lib/contact-links";
-import repairCSS from "../styles/import-repairs.css?raw";
-import capturedCSS from "../styles/pages/contact.css?raw";
+import repairCSS from "../../styles/import-repairs.css?raw";
+import capturedCSS from "../../styles/pages/contact.css?raw";
+import { useContent } from "@/hooks/useContent";
 
-export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: pageMeta(contactContent.meta, "summary_large_image") }),
-  staticData: { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "page header--sticky header--transparent", "data-color": "#C59D5F", "data-smoothscrolling": "" } } },
-  component: Index,
-});
+// Document attributes captured with the imported page; both language routes pass them on.
+export const importedDocument = { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "page header--sticky header--transparent", "data-color": "#C59D5F", "data-smoothscrolling": "" } } };
 
-function Index() {
+export function ContactPage() {
+  const { contactContent, siteImages } = useContent();
   return (
     <>
       <style>{capturedCSS}</style>
@@ -71,6 +64,7 @@ function Index() {
 }
 
 function ImportedArticle() {
+  const { siteContent, navigation, contactContent, openingHours } = useContent();
   return (
     <article id="post-116" className={"article--page article--main \x62order-simple post-116 page type-page status-publish has-post-thumbnail hentry"}>
       <section className={"article__content"}>
@@ -82,14 +76,14 @@ function ImportedArticle() {
                 <p><strong>{siteContent.restaurantName}</strong><br />{ADDRESS.street}<br />{ADDRESS.postalCity}<br />{contactContent.details.phoneLabel}: {PHONE_INTERNATIONAL_DISPLAY}<br />{contactContent.details.emailLabel}: {EMAIL}</p>
                 <h3 className={"flush--top"}>{openingHours.title}</h3>
                 <p>{openingHours.days.map((entry, index) => (
-                      <Fragment key={entry.day}>{index > 0 ? <br /> : null}{formatOpeningDay(entry)}</Fragment>
+                      <Fragment key={entry.day}>{index > 0 ? <br /> : null}{formatOpeningDay(entry, openingHours)}</Fragment>
                     ))}</p>
                 <h3>{contactContent.details.followTitle}</h3>
                 <p className={"mb2"}><a className={"pixcode-icon-link"} href="http://www.facebook.com/pages/category/Bar/De-Klander-Muelen-2407513679293358/" target="_blank" {...({ "\"": "" } as any)}><i className={"pixcode  pixcode--icon  icon-e-facebook  circle  medium  "} /></a> <a className={"pixcode-icon-link"} href="http://www.tripadvisor.nl/Restaurant_Review-g188627-d8500590-Reviews-In_de_Klander_Muelen-Dordrecht_South_Holland_Province.html" target="_blank" {...({ "\"": "" } as any)}><i className={"pixcode  pixcode--icon  icon-e-tripadvisor  circle  medium  "} /></a></p>
               </div>
               <div className={"grid__item six-twelfths palm-one-whole"}>
                 <h3 className={"flush--top"}>{contactContent.form.title}</h3>
-                <p>{contactContent.form.introBeforeLink}<a href="/reserveren">{contactContent.form.introLinkLabel}</a>{contactContent.form.introAfterLink}</p>
+                <p>{contactContent.form.introBeforeLink}<a href={navigation.reserveren.to}>{contactContent.form.introLinkLabel}</a>{contactContent.form.introAfterLink}</p>
                 <div className={"wpforms-container wpforms-container-full"} id="wpforms-819">
                   <form id="wpforms-form-819" className={"wpforms-validate wpforms-form"} method="post" encType="multipart/form-data" onSubmit={(event) => { event.preventDefault(); window.alert(contactContent.form.notConnected.replace("{email}", EMAIL).replace("{phone}", PHONE_DISPLAY)); }}>
                     <div className={"wpforms-field-container"}>
@@ -675,6 +669,7 @@ function ImportedHeader() {
 }
 
 function ImportedFooter() {
+  const { siteContent, navigation } = useContent();
   return (
     <footer className={"site-footer "}>
       <aside className={"sidebar  sidebar--footer sidebar--footer__accent"}>
@@ -704,7 +699,7 @@ function ImportedFooter() {
                 <h4 className={"widget__title widget--menu__title"}>{siteContent.footer.linksTitle}</h4>
                 <div className={"textwidget"}>
                   <p>
-                    <a href="/over-ons">{navigation.overOns.label}</a>
+                    <a href={navigation.overOns.to}>{navigation.overOns.label}</a>
                   </p>
                   <p>
                     <a href="http://www.restauranthetbevertje.nl/">{siteContent.footer.partnerLabel}</a>

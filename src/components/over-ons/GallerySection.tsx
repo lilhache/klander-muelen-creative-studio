@@ -1,11 +1,11 @@
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { useReveal } from "@/hooks/useReveal";
-import { overOnsImages } from "@/data/images";
-import { overOnsContent } from "@/data/over-ons";
 
 import { Photo } from "./Photo";
+import { useContent } from "@/hooks/useContent";
 
 export function GallerySection() {
+  const { overOnsContent, overOnsImages } = useContent();
   const { location } = overOnsContent;
   const reveal = useReveal<HTMLUListElement>();
   return (

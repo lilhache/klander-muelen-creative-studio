@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 
 import { EigenarenSection } from "@/components/over-ons/EigenarenSection";
 import { GallerySection } from "@/components/over-ons/GallerySection";
@@ -10,16 +9,11 @@ import { ParallaxBanner } from "@/components/over-ons/ParallaxBanner";
 import { VerhaalSection } from "@/components/over-ons/VerhaalSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { overOnsImages } from "@/data/images";
-import { overOnsContent } from "@/data/over-ons";
-import { pageMeta } from "@/lib/page-meta";
+import { useContent } from "@/hooks/useContent";
 
-export const Route = createFileRoute("/over-ons")({
-  head: () => ({ meta: pageMeta(overOnsContent.meta, "summary_large_image") }),
-  component: OverOns,
-});
 
-function OverOns() {
+export function OverOnsPage() {
+  const { overOnsContent, overOnsImages } = useContent();
   const { dishesBanner, locationBanner } = overOnsContent;
   return (
     <div id="top" className="min-h-screen bg-heritage-paper font-body text-heritage-ink">

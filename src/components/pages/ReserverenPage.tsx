@@ -1,25 +1,18 @@
 import { Fragment } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { createFileRoute } from "@tanstack/react-router";
-import { siteContent } from "@/data/site";
-import { navigation } from "@/data/navigation";
-import { pageMeta } from "@/lib/page-meta";
-import { reserverenContent } from "@/data/reserveren";
-import { siteImages } from "@/data/images";
-import { formatOpeningDay, openingHours } from "@/data/opening-hours";
-import repairCSS from "../styles/import-repairs.css?raw";
-import capturedCSS from "../styles/pages/index.css?raw";
+import { formatOpeningDay } from "@/data/opening-hours";
+import repairCSS from "../../styles/import-repairs.css?raw";
+import capturedCSS from "../../styles/pages/index.css?raw";
 import { LocationContact } from "@/components/LocationContact";
 import { openBooking } from "@/lib/booking";
 import { ADDRESS, PHONE_DISPLAY, MAPS_HREF } from "@/lib/contact-links";
+import { useContent } from "@/hooks/useContent";
 
-export const Route = createFileRoute("/reserveren")({
-  head: () => ({ meta: pageMeta(reserverenContent.meta, "summary") }),
-  staticData: { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "page header--sticky", "data-color": "#C59D5F", "data-smoothscrolling": "" } } },
-  component: Index,
-});
+// Document attributes captured with the imported page; both language routes pass them on.
+export const importedDocument = { importedDocument: { html: { "className": "video supports flexbox is--loaded", "lang": "nl" }, body: { "className": "page header--sticky", "data-color": "#C59D5F", "data-smoothscrolling": "" } } };
 
-function Index() {
+export function ReserverenPage() {
+  const { siteContent, reserverenContent, openingHours } = useContent();
   return (
     <>
       <style>{capturedCSS}</style>
@@ -48,7 +41,7 @@ function Index() {
                   <div className={"reserve__panel"}>
                     <h3 className={"flush--top"}>{openingHours.title}</h3>
                     <p>{openingHours.days.map((entry, index) => (
-                      <Fragment key={entry.day}>{index > 0 ? <br /> : null}{formatOpeningDay(entry)}</Fragment>
+                      <Fragment key={entry.day}>{index > 0 ? <br /> : null}{formatOpeningDay(entry, openingHours)}</Fragment>
                     ))}</p>
                     <h3>{reserverenContent.personal.title}</h3>
                     <p>{reserverenContent.personal.text}</p>
@@ -70,6 +63,7 @@ function Index() {
 }
 
 function ImportedFooter() {
+  const { siteContent, navigation } = useContent();
   return (
     <footer className={"site-footer "}>
       <aside className={"sidebar  sidebar--footer sidebar--footer__accent"}>
@@ -99,7 +93,7 @@ function ImportedFooter() {
                 <h4 className={"widget__title widget--menu__title"}>{siteContent.footer.linksTitle}</h4>
                 <div className={"textwidget"}>
                   <p>
-                    <a href="/over-ons">{navigation.overOns.label}</a>
+                    <a href={navigation.overOns.to}>{navigation.overOns.label}</a>
                   </p>
                   <p>
                     <a href="http://www.restauranthetbevertje.nl/">{siteContent.footer.partnerLabel}</a>

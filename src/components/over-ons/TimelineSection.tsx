@@ -1,7 +1,7 @@
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { overOnsContent } from "@/data/over-ons";
 import { useReveal } from "@/hooks/useReveal";
 import { cn } from "@/lib/utils";
+import { useContent } from "@/hooks/useContent";
 
 type Milestone = (typeof overOnsContent.timeline.items)[number];
 
@@ -24,6 +24,7 @@ function TimelineItem({ item, index, pendingLabel }: { item: Milestone; index: n
 }
 
 export function TimelineSection() {
+  const { overOnsContent } = useContent();
   const { timeline } = overOnsContent;
   return (
     <section id="geschiedenis" className="bg-heritage-paper px-5 py-20 md:px-8 md:py-28">

@@ -2,11 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
-import { siteImages } from "@/data/images";
-import { navigation } from "@/data/navigation";
-import { siteContent } from "@/data/site";
 import { LOGO } from "@/lib/site-links";
 import { cn } from "@/lib/utils";
+import { useContent } from "@/hooks/useContent";
 
 const links = [navigation.menu, navigation.overOns, navigation.contact] as const;
 // "clear" is the see-through state over a page's opening photo; every other state is the solid paper bar.
@@ -19,6 +17,7 @@ type SiteHeaderProps = {
 };
 
 export function SiteHeader({ overlay = false }: SiteHeaderProps) {
+  const { siteContent, navigation, siteImages } = useContent();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -57,7 +56,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
       )}
     >
       <div className="mx-auto flex min-h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 md:px-8">
-        <Link to="/" rel="home" title={siteContent.name} className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:focus-visible:outline-heritage-gold">
+        <Link to={navigation.home.to} rel="home" title={siteContent.name} className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:focus-visible:outline-heritage-gold">
           <img src={LOGO.src} width={LOGO.width} height={LOGO.height} alt={clear ? "" : siteContent.name} className={cn("h-14 w-auto", clear && "hidden")} />
           <img
             src={siteImages.logos.light.src}
