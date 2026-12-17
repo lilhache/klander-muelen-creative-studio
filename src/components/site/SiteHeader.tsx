@@ -68,8 +68,10 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
             className={cn("h-14 w-auto", !clear && "hidden")}
           />
         </Link>
-        <div className="flex items-center gap-1 min-[900px]:hidden">
+        {/* Phones: the language choice sits just left of the menu button, which must stay directly before the nav. */}
+        <div className="-mr-3 ml-auto min-[900px]:hidden">
           <LanguageSwitch />
+        </div>
         <button
           ref={trigger}
           type="button"
@@ -77,11 +79,10 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           aria-expanded={open}
           aria-controls="site-navigation"
           onClick={() => setOpen(!open)}
-          className="inline-flex size-11 items-center justify-center rounded-[var(--heritage-button-radius)] text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:focus-visible:outline-heritage-gold"
+          className="inline-flex size-11 items-center justify-center rounded-[var(--heritage-button-radius)] text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold-ink group-data-[clear=true]/header:focus-visible:outline-heritage-gold min-[900px]:hidden"
         >
           <Icon aria-hidden="true" className="size-6" />
         </button>
-        </div>
         <nav
           id="site-navigation"
           aria-label={siteContent.header.navigationTitle}

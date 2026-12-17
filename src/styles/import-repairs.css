@@ -88,6 +88,15 @@
 #page > header[data-clear="true"] nav a:not(.heritage-btn-primary) { color: var(--heritage-paper); }
 #page > header[data-clear="true"] nav a:not(.heritage-btn-primary):hover,
 #page > header[data-clear="true"] nav a:not(.heritage-btn-primary)[aria-current="page"] { color: var(--heritage-gold); }
+/* The phone language choice sits outside the nav, so it gets the same link colours here. */
+#page > header[data-clear] [data-language-switch] a:hover {
+  color: var(--heritage-gold-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--heritage-gold);
+  text-underline-offset: 6px;
+}
+#page > header[data-clear="true"] [data-language-switch] a { color: var(--heritage-paper); }
+#page > header[data-clear="true"] [data-language-switch] a:hover { color: var(--heritage-gold); }
 @media (max-width: 899px) {
   #page > header[data-clear] nav { top: 100%; }
   #page > header[data-clear] button[aria-expanded="false"] + nav { display: none; }
