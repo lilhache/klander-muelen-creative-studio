@@ -12,10 +12,13 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { siteContent } from "../data/site";
+import { useContent, useLocale } from "../hooks/useContent";
+import { localeFromPath } from "../lib/locale";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  const { siteContent, navigation } = useContent();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -24,7 +27,7 @@ function NotFoundComponent() {
         <p className="mt-2 text-sm text-muted-foreground">{siteContent.notFound.text}</p>
         <div className="mt-6">
           <Link
-            to="/"
+            to={navigation.home.to}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >{siteContent.notFound.homeLabel}</Link>
         </div>
@@ -35,6 +38,7 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
+  const { siteContent, navigation } = useContent();
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
@@ -54,7 +58,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >{siteContent.error.retryLabel}</button>
           <a
-            href="/"
+            href={navigation.home.to}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >{siteContent.error.homeLabel}</a>
         </div>
@@ -111,8 +115,9 @@ declare module "@tanstack/react-router" {
 
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
+  const locale = useLocale();
   return (
-    <html lang="nl" {...importedDocument?.html}>
+    <html {...importedDocument?.html} lang={locale}>
       <head>
         <style href="site-import-inline" precedence="imported-inline">{"@layer imported-inline;"}</style>
         <HeadContent />
@@ -129,7 +134,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
     const bookingWindow = window as Window & { _gstpln?: { accessKey: string; open: boolean; locale: string } };
-    bookingWindow._gstpln = { accessKey: "4e13f7d856113328273841af7e53e78fd531848d", open: false, locale: "nl" };
+    bookingWindow._gstpln = { accessKey: "4e13f7d856113328273841af7e53e78fd531848d", open: false, locale: localeFromPath(window.location.pathname) };
     const script = document.createElement("script");
     script.src = "https://cdn.guestplan.com/widget.js";
     script.async = true;

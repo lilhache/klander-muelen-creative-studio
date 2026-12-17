@@ -1,10 +1,10 @@
 import { ParallaxImage } from "@/components/ParallaxImage";
-import { overOnsImages } from "@/data/images";
-import { overOnsContent } from "@/data/over-ons";
 import { useReveal } from "@/hooks/useReveal";
+import { useContent } from "@/hooks/useContent";
 
 /** Full-width highlighted quote over a parallax photo. */
 export function QuoteSection() {
+  const { overOnsContent, overOnsImages } = useContent();
   const { quote } = overOnsContent;
   const reveal = useReveal<HTMLElement>();
   return (

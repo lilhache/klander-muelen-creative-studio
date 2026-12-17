@@ -1,9 +1,10 @@
 import { LocationContact } from "@/components/LocationContact";
-import { homeContent } from "@/data/home";
 import { useReveal } from "@/hooks/useReveal";
 import { ADDRESS } from "@/lib/contact-links";
+import { useContent } from "@/hooks/useContent";
 
 export function LocationSection() {
+  const { homeContent } = useContent();
   const ref = useReveal<HTMLDivElement>();
   const { location } = homeContent;
 

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { useContent } from "@/hooks/useContent";
 
-import { homeContent } from "@/data/home";
 
 /** Fixed column of dots, one per home section, with the section in view marked as active. */
 export function SectionDots() {
+  const { homeContent } = useContent();
   const { sectionNav } = homeContent;
-  const [active, setActive] = useState<string>(sectionNav.items[0].id);
+  const [active, setActive] = useState<string>(sectionNav.items[0]?.id ?? "");
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;

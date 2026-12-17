@@ -1,9 +1,9 @@
 import { ParallaxImage } from "@/components/ParallaxImage";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { overOnsImages } from "@/data/images";
-import { overOnsContent } from "@/data/over-ons";
+import { useContent } from "@/hooks/useContent";
 
 export function OverHero() {
+  const { overOnsContent, overOnsImages } = useContent();
   const { hero } = overOnsContent;
   return (
     <ParallaxImage src={overOnsImages.hero.src} alt={overOnsImages.hero.alt} priority className="min-h-[calc(100svh-73px)]">

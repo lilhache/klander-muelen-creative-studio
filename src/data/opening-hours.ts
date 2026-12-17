@@ -21,7 +21,7 @@ export const openingHours = {
 };
 
 /** "Maandag: 11:00 tot 18:00", or "Maandag: Gesloten" for a day without times. */
-export function formatOpeningDay(entry: OpeningDay): string {
-  const hours = entry.opens && entry.closes ? `${entry.opens} ${openingHours.until} ${entry.closes}` : openingHours.closed;
+export function formatOpeningDay(entry: OpeningDay, words: { until: string; closed: string } = openingHours): string {
+  const hours = entry.opens && entry.closes ? `${entry.opens} ${words.until} ${entry.closes}` : words.closed;
   return `${entry.day}: ${hours}`;
 }

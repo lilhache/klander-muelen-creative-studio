@@ -2,10 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { ChevronsUp } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { navigation } from "@/data/navigation";
-import { siteContent } from "@/data/site";
 import { ADDRESS, PHONE_DISPLAY, PHONE_HREF } from "@/lib/contact-links";
 import { PARTNER_HREF, SOCIAL_LINKS } from "@/lib/site-links";
+import { useContent } from "@/hooks/useContent";
 
 const linkClass =
   "inline-flex min-h-11 items-center text-heritage-paper underline decoration-heritage-gold/60 underline-offset-4 transition-colors hover:text-heritage-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-heritage-gold";
@@ -20,6 +19,7 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function SiteFooter() {
+  const { siteContent, navigation } = useContent();
   return (
     <footer className="border-t border-heritage-gold bg-heritage-ink font-body text-heritage-paper">
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-16 md:grid-cols-3 md:px-8">

@@ -14,6 +14,11 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as ReserverenRouteImport } from './routes/reserveren'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnContactRouteImport } from './routes/en/contact'
+import { Route as EnMenuRouteImport } from './routes/en/menu'
+import { Route as EnOverOnsRouteImport } from './routes/en/over-ons'
+import { Route as EnReserverenRouteImport } from './routes/en/reserveren'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +45,31 @@ const ReserverenRoute = ReserverenRouteImport.update({
   path: '/reserveren',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnContactRoute = EnContactRouteImport.update({
+  id: '/en/contact',
+  path: '/en/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnMenuRoute = EnMenuRouteImport.update({
+  id: '/en/menu',
+  path: '/en/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnOverOnsRoute = EnOverOnsRouteImport.update({
+  id: '/en/over-ons',
+  path: '/en/over-ons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnReserverenRoute = EnReserverenRouteImport.update({
+  id: '/en/reserveren',
+  path: '/en/reserveren',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +77,11 @@ export interface FileRoutesByFullPath {
   '/menu': typeof MenuRoute
   '/over-ons': typeof OverOnsRoute
   '/reserveren': typeof ReserverenRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/menu': typeof EnMenuRoute
+  '/en/over-ons': typeof EnOverOnsRoute
+  '/en/reserveren': typeof EnReserverenRoute
+  '/en/': typeof EnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +89,11 @@ export interface FileRoutesByTo {
   '/menu': typeof MenuRoute
   '/over-ons': typeof OverOnsRoute
   '/reserveren': typeof ReserverenRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/menu': typeof EnMenuRoute
+  '/en/over-ons': typeof EnOverOnsRoute
+  '/en/reserveren': typeof EnReserverenRoute
+  '/en': typeof EnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +102,49 @@ export interface FileRoutesById {
   '/menu': typeof MenuRoute
   '/over-ons': typeof OverOnsRoute
   '/reserveren': typeof ReserverenRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/menu': typeof EnMenuRoute
+  '/en/over-ons': typeof EnOverOnsRoute
+  '/en/reserveren': typeof EnReserverenRoute
+  '/en/': typeof EnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/menu' | '/over-ons' | '/reserveren'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/menu'
+    | '/over-ons'
+    | '/reserveren'
+    | '/en/contact'
+    | '/en/menu'
+    | '/en/over-ons'
+    | '/en/reserveren'
+    | '/en/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/menu' | '/over-ons' | '/reserveren'
-  id: '__root__' | '/' | '/contact' | '/menu' | '/over-ons' | '/reserveren'
+  to:
+    | '/'
+    | '/contact'
+    | '/menu'
+    | '/over-ons'
+    | '/reserveren'
+    | '/en/contact'
+    | '/en/menu'
+    | '/en/over-ons'
+    | '/en/reserveren'
+    | '/en'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/menu'
+    | '/over-ons'
+    | '/reserveren'
+    | '/en/contact'
+    | '/en/menu'
+    | '/en/over-ons'
+    | '/en/reserveren'
+    | '/en/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +153,11 @@ export interface RootRouteChildren {
   MenuRoute: typeof MenuRoute
   OverOnsRoute: typeof OverOnsRoute
   ReserverenRoute: typeof ReserverenRoute
+  EnContactRoute: typeof EnContactRoute
+  EnMenuRoute: typeof EnMenuRoute
+  EnOverOnsRoute: typeof EnOverOnsRoute
+  EnReserverenRoute: typeof EnReserverenRoute
+  EnIndexRoute: typeof EnIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +197,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReserverenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/contact': {
+      id: '/en/contact'
+      path: '/en/contact'
+      fullPath: '/en/contact'
+      preLoaderRoute: typeof EnContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/menu': {
+      id: '/en/menu'
+      path: '/en/menu'
+      fullPath: '/en/menu'
+      preLoaderRoute: typeof EnMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/over-ons': {
+      id: '/en/over-ons'
+      path: '/en/over-ons'
+      fullPath: '/en/over-ons'
+      preLoaderRoute: typeof EnOverOnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/reserveren': {
+      id: '/en/reserveren'
+      path: '/en/reserveren'
+      fullPath: '/en/reserveren'
+      preLoaderRoute: typeof EnReserverenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +241,11 @@ const rootRouteChildren: RootRouteChildren = {
   MenuRoute: MenuRoute,
   OverOnsRoute: OverOnsRoute,
   ReserverenRoute: ReserverenRoute,
+  EnContactRoute: EnContactRoute,
+  EnMenuRoute: EnMenuRoute,
+  EnOverOnsRoute: EnOverOnsRoute,
+  EnReserverenRoute: EnReserverenRoute,
+  EnIndexRoute: EnIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

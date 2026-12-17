@@ -1,8 +1,9 @@
-import { homeContent } from "@/data/home";
-import { placeholderImages, type SiteImage } from "@/data/images";
+import { type SiteImage } from "@/data/images";
 import { useReveal } from "@/hooks/useReveal";
+import { useContent } from "@/hooks/useContent";
 
 export function PlaceholderGallery() {
+  const { homeContent, placeholderImages } = useContent();
   const ref = useReveal<HTMLDivElement>();
 
   return (
@@ -17,6 +18,7 @@ export function PlaceholderGallery() {
 }
 
 function PlaceholderPhoto({ image }: { image: SiteImage }) {
+  const { homeContent } = useContent();
   const ref = useReveal<HTMLDivElement>(true);
   return (
           <figure className="home-placeholders__figure">
