@@ -26,6 +26,6 @@ export function pageKeyFromPath(pathname: string): PageKey {
 }
 
 /** The same page in the other language, for the language switch. */
-export function alternatePath<L extends Locale>(pathname: string, locale: L): (typeof PAGE_PATHS)[L][PageKey] {
+export function alternatePath(pathname: string, locale: Locale): (typeof PAGE_PATHS)[Locale][PageKey] {
   return PAGE_PATHS[locale][pageKeyFromPath(pathname)];
 }

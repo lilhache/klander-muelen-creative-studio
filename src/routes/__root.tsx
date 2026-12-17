@@ -1,4 +1,4 @@
-import { useMatches as useImportedMatches, useLocation } from "@tanstack/react-router";
+import { useMatches as useImportedMatches } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
