@@ -54,10 +54,10 @@ use the editor.
 - Put `leading-*` after an arbitrary `text-[...]` size inside `cn()`; tailwind-merge drops a line height that precedes a font size.
 
 ## Content and translation
-- Every visitor-facing string (copy, button labels, alt, aria-label, head metadata, error and status messages) lives in `src/data/<section>.ts` with an English mirror `<section>.en.ts`; `src/data/content.ts` types the mirror against the Dutch file so a missing key fails the typecheck.
-- Components read texts, navigation links and images only through `useContent()` (`src/hooks/useContent.ts`), never by importing a data file; the language comes from the address, so server and browser render the same text.
-- English pages live under `/en` with the same page names (`src/lib/locale.ts` holds every address); each route file only sets head tags and renders a page component from `src/components/pages`, so both languages share one page body.
-- Menu dishes and image alt texts are translated through Dutch-to-English tables (`menu.en.ts`, `images.en.ts`); prices, order and paths exist once, and `src/test/translations.test.ts` fails on an untranslated entry.
+- Every visitor-facing string (copy, labels, alt, aria-label, head metadata, messages) lives in `src/data/<section>.ts` with an English mirror `<section>.en.ts`; `src/data/content.ts` types the mirror so a missing key fails the typecheck.
+- Components read texts, links and images only through `useContent()`; the language comes from the address (`/en/...`, addresses in `src/lib/locale.ts`), so server and browser render the same text.
+- Route files only set head tags and render a page from `src/components/pages`; both languages share one page body.
+- Menu dishes and image alts are translated through Dutch-to-English tables (`menu.en.ts`, `images.en.ts`); prices and paths exist once, and `translations.test.ts` fails on an untranslated entry.
 - Shared texts come from `src/data/site.ts`, navigation labels from `src/data/navigation.ts`, opening hours from `src/data/opening-hours.ts`; one source avoids translating the same text per page.
 - Language-independent values (phone, e-mail, address, coordinates) stay in `src/lib/contact-links.ts`; dishes, prices, category notes and the official PDF references live in `src/data/menu.ts` (`menuCards`, `menuDocuments`); the PDF files sit in `public/menukaarten` at the owner's request, and the combined reader PDF there is rebuilt when either card changes; `src/lib/menu-data.ts` is only a two-column compatibility export kept for its test.
 - Route head tags are built with `pageMeta()` from the page's data file; `src/test/content-files.test.ts` fails when text is written directly in markup.
