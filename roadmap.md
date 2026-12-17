@@ -15,7 +15,9 @@
 - [x] Step 6: three AI placeholders stored in public/placeholders and all site photos centralized in src/data/images.ts; real home hero preserved and placeholders reserved for future sections.
 - [x] Show the three provisional images on Home with a right-aligned Dutch caption below each; preserve the real welcome photo.
 - [x] Translation readiness: all page, header, footer, metadata and status texts moved to src/data; guard test added.
-- [ ] English version: add mirrored *.en.ts data files and a language switch after the Dutch proofreading.
+- [x] English version under /en: mirrored *.en.ts data, NL/EN switch in the header (desktop between Contact and the button; phones left of the menu button).
+- [ ] Owner proofreading of the English texts (Files: Klander_Muelen_English_texts.md); apply corrections to the *.en.ts files.
+- [ ] Official menu PDFs exist only in Dutch; English PDFs would need to come from the owner.
 - [ ] Contact page map is a frozen Google snapshot with English control labels; replace with the live map component.
 - [x] Block A1: /over-ons rebuilt from heritage components (shared header/footer, ParallaxImage, hero, story, owners, menu teaser, gallery) without captured CSS.
 - [x] Step 7: one SiteHeader on every page (Menu, Over ons, Contact + Reserveer button; see-through over the home photo, solid with shadow on scroll), home side dots, reveal on the home story, Dutch proofreading.
