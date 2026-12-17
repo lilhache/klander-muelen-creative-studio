@@ -8,6 +8,7 @@ export const siteContent = {
     reserveLabel: "Reserveer",
     openNavigation: "Open navigatie",
     closeNavigation: "Sluit navigatie",
+    languageLabel: "Taal",
   },
   social: {
     facebook: "Facebook",
