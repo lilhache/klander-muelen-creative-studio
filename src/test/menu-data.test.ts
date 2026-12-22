@@ -31,7 +31,7 @@ describe("2026 menu content", () => {
   });
 
   it("includes all current dinner, side dish and dessert sections", () => {
-    expect(findItem(regularMenuColumns, "Hoofdgerecht Vlees", "Dubble smash burger (200 gram)")?.price).toBe("€25.50");
+    expect(findItem(regularMenuColumns, "Hoofdgerecht Vlees", "Double smash burger (200 gram)")?.price).toBe("€25.50");
     expect(findItem(regularMenuColumns, "Sauzen", "Chimichurri")?.price).toBe("€3.95");
     expect(findItem(regularMenuColumns, "Bijgerechten", "Bakje groenten")?.price).toBe("€5.50");
     expect(findItem(regularMenuColumns, "Nagerechten", "Pornstar martini dessert")?.price).toBe("€10.95");
