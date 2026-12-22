@@ -17,7 +17,7 @@
 - [x] Translation readiness: all page, header, footer, metadata and status texts moved to src/data; guard test added.
 - [x] English version under /en: mirrored *.en.ts data, NL/EN switch in the header (desktop between Contact and the button; phones left of the menu button).
 - [x] Owner proofreading of the English texts applied to the *.en.ts files (proposals from De_Klander_Muelen_revision_y_prompt_maestro.docx, British English).
-- [ ] Dutch suggestions from section 5 of that document (menu typos, "Contacteer ons", "Wilt u een afspraak maken?") not applied; the Dutch menu PDFs carry the same spellings.
+- [x] Dutch suggestions from section 5 applied to website copy and menu; English lookup keys kept in sync, official PDFs unchanged. “Landbrood schrimp” corrected to “Landbrood gamba's”, matching its listed ingredients.
 - [ ] Global formats from section 1 of that document (times as 11:30 am–5:00 pm, uniform "and" instead of "&" in ingredient lists) not applied across the English menu.
 - [ ] Official menu PDFs exist only in Dutch; English PDFs would need to come from the owner.
 - [ ] Contact page map is a frozen Google snapshot with English control labels; replace with the live map component.

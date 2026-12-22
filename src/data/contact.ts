@@ -4,8 +4,8 @@ export const contactContent = {
     description: "Contactgegevens, openingstijden en locatie van restaurant De Klander Muelen in Dordrecht.",
   },
   hero: {
-    secondary: "Contacteer",
-    primary: "ons",
+    secondary: "Neem contact",
+    primary: "met ons op",
   },
   details: {
     title: "CONTACTGEGEVENS",
@@ -17,7 +17,7 @@ export const contactContent = {
     title: "CONTACTFORMULIER",
     // The intro sentence wraps a link to /reserveren: text before, link label, text after.
     introBeforeLink:
-      "Heeft u een vraag? Wilt u een afspraak maken? Meer informatie over de menukaart? Of wilt u iets totaal anders weten? Laat het ons weten, we helpen u graag! Uw bericht komt direct bij ons terecht. Reserveren kan via ons ",
+      "Heeft u een vraag? Wilt u reserveren? Meer informatie over de menukaart? Of wilt u iets totaal anders weten? Laat het ons weten, we helpen u graag! Uw bericht komt direct bij ons terecht. Reserveren kan via ons ",
     introLinkLabel: "online reserveringssysteem",
     introAfterLink: ". Velden met een * zijn verplicht.",
     fields: {

@@ -63,7 +63,7 @@ export const menuTranslationsEn: Record<string, string> = {
   "Alle voorgerechten zijn van 11.30 uur tot 21.30 uur te bestellen": "All starters can be ordered from 11.30 am to 9.30 pm",
   "Alle salades zijn van 11.30 uur tot 21.30 uur te bestellen en worden geserveerd met brood of friet":
     "All salads can be ordered from 11.30 am to 9.30 pm and are served with bread or fries",
-  "Alle hoofdgerechten zijn van 11.30 uur tot 21.30 uur te bestellen en worden geserveerd met friet en mayonaise (m.u.v flamkuchen rijst & pastagerechten)":
+  "Alle hoofdgerechten zijn van 11.30 uur tot 21.30 uur te bestellen en worden geserveerd met friet en mayonaise (m.u.v Flammkuchen rijst & pastagerechten)":
     "All main courses can be ordered from 11.30 am to 9.30 pm and are served with fries and mayonnaise (except Flammkuchen, rice and pasta dishes)",
   "Alle kindergerechten zijn t/m 12 jaar en inclusief kinderijsje + verrassing":
     "All children’s dishes are for children up to the age of 12 and include ice cream for children and a surprise",
@@ -109,14 +109,14 @@ export const menuTranslationsEn: Record<string, string> = {
   "Landbrood brie": "Rustic bread with brie",
   "Brie, walnoten & honing": "Brie, walnuts & honey",
   "Landbrood geitenkaas": "Rustic bread with goat’s cheese",
-  "Geitenkaas, bietenhummes, walnoten & geroosterde groente": "Goat’s cheese, beetroot hummus, walnuts & roasted vegetables",
+  "Geitenkaas, bietenhummus, walnoten & geroosterde groente": "Goat’s cheese, beetroot hummus, walnuts & roasted vegetables",
   "Landbrood clubsandwich": "Rustic bread club sandwich",
   "Gegrilde kip, avocado spread, spek, tomaat, zoetzure groente & srirachamayonaise":
     "Grilled chicken, avocado spread, bacon, tomato, pickled vegetables & sriracha mayonnaise",
   "Landbrood steak sandwich": "Rustic bread steak sandwich",
   "Getrancheerde bavette, truffelmayonaise, rucola, tomaat & parmezaanse kaas":
     "Sliced bavette, truffle mayonnaise, rocket, tomato & Parmesan",
-  "Landbrood schrimp": "Rustic bread with prawns",
+  "Landbrood gamba's": "Rustic bread with prawns",
   "Gemarineerde gepeelde gamba's, avocado-spread, geroosterde paprika & bruschetta":
     "Marinated peeled prawns, avocado spread, roasted bell pepper & bruschetta",
 
@@ -169,7 +169,7 @@ export const menuTranslationsEn: Record<string, string> = {
   Spareribs: "Spare ribs",
   "Keuze uit: zoet of pittig": "Choice of: sweet or spicy",
   "Geserveerd met een kleine salade": "Served with a small salad",
-  "Dubble smash burger (200 gram)": "Double smash burger (200 g)",
+  "Double smash burger (200 gram)": "Double smash burger (200 g)",
   "Rundvlees, sla, tomaat, ui, augurk, cheddar, bacon, smokey hot cocktailsaus":
     "Beef, lettuce, tomato, onion, gherkin, cheddar, bacon, smoky hot cocktail sauce",
   "Extra optie: extra burger +€4.00": "Optional extra: extra burger +€4.00",
@@ -210,9 +210,9 @@ export const menuTranslationsEn: Record<string, string> = {
   "Bakje salade": "Side salad",
   "Bakje groenten": "Vegetables",
   Klanderfriet: "Klander fries",
-  "Zoete aardappelfriet, sriracha mayonaise, parmezaanse kaas & spekjes": "Sweet potato fries, sriracha mayonnaise, Parmesan & bacon bits",
+  "Zoete aardappelfriet, srirachamayonaise, parmezaanse kaas & spekjes": "Sweet potato fries, sriracha mayonnaise, Parmesan & bacon bits",
   Truffelfriet: "Truffle fries",
-  "Friet, truffel mayonaise & parmezaanse kaas": "Fries, truffle mayonnaise & Parmesan",
+  "Friet, truffelmayonaise & parmezaanse kaas": "Fries, truffle mayonnaise & Parmesan",
 
   // Children's dishes
   "Frietjes met snack": "Fries with a snack",
@@ -232,13 +232,11 @@ export const menuTranslationsEn: Record<string, string> = {
   "Klander dame blanche": "Klander Dame Blanche",
   "Vanille ijs, caramel- & chocoladesaus": "Vanilla ice cream with caramel and chocolate sauce",
   "Pornstar martini dessert": "Pornstar Martini dessert",
-  "Passievrucht pannacotta, pornstar martini ijs & meringue": "Passion fruit panna cotta, Pornstar Martini ice cream and meringue",
+  "Passievrucht panna cotta, pornstar martini ijs & meringue": "Passion fruit panna cotta, Pornstar Martini ice cream and meringue",
 
   // Sharing is caring
   Olijven: "Olives",
   "Klander broodplankje": "Klander bread platter",
-  Bruchetta: "Bruschetta",
-  "Canape, tomaat, ui, basilicum & knoflook": "Bruschetta with tomato, onion, basil and garlic",
   "Taco's met pulled chicken (2 stuks)": "Pulled chicken tacos (2)",
   "Sla, kaas, tomatensalsa, guacamole & sriracha-mayonaise": "Lettuce, cheese, tomato salsa, guacamole & sriracha mayonnaise",
   "Loempia's (2 stuks)": "Spring rolls (2)",
@@ -255,14 +253,14 @@ export const menuTranslationsEn: Record<string, string> = {
   "Crispy chicken pops": "Crispy chicken pops",
   "Pittige zoet-zure saus, bosui, sesam & Spaanse peper": "Spicy sweet-and-sour sauce, spring onion, sesame & chilli pepper",
   Gyoza: "Gyoza",
-  "Sla, sriracha mayonaise, furikake & tomasu": "Lettuce, sriracha mayonnaise, furikake & tomasu soya sauce",
+  "Sla, srirachamayonaise, furikake & tomasu": "Lettuce, sriracha mayonnaise, furikake & tomasu soya sauce",
   "Kip spiesjes (8 stuks)": "Chicken skewers (8)",
   "Teriyakisaus, bosui & gebakken ui": "Teriyaki sauce, spring onion & fried onion",
   "Quesadilla's": "Quesadillas",
   "Gevouwen en gegrilde tortilla gevuld met pulled chicken, cheddar, crème fraîche":
     "Folded and grilled tortilla filled with pulled chicken, cheddar and crème fraîche",
-  "Boa bun sticky chicken": "Sticky chicken bao bun",
-  "Zoetzure groenten & siracha mayonaise": "Pickled vegetables & sriracha mayonnaise",
+  "Bao bun sticky chicken": "Sticky chicken bao bun",
+  "Zoetzure groenten & srirachamayonaise": "Pickled vegetables & sriracha mayonnaise",
 
   // Sushi rolls
   "Beef truffle": "Beef and truffle roll",
@@ -272,7 +270,7 @@ export const menuTranslationsEn: Record<string, string> = {
   "Sushirijst, nori, licht geflambeerde zalm, komkommer, avocado, furikake, sriracha, teriyaki & tomasu":
     "Sushi rice, nori, lightly flame-seared salmon, cucumber, avocado, furikake, sriracha, teriyaki & tomasu soya sauce",
   "Crispy chicken": "Crispy chicken",
-  "Sushirijst, nori, crispy chicken, komkommer, avocado, furikake, kerrie mayonaise, teriyaki & tomasu":
+  "Sushirijst, nori, crispy chicken, komkommer, avocado, furikake, kerriemayonaise, teriyaki & tomasu":
     "Sushi rice, nori, crispy chicken, cucumber, avocado, furikake, curry mayonnaise, teriyaki & tomasu soya sauce",
   "Dragon rol": "Dragon roll",
   "Sushirijst, nori, komkommer, ebi tempura, avocado, furikake, srirachamayonaise, teriyaki, tobiko & tomasu":
@@ -308,9 +306,9 @@ export const menuTranslationsEn: Record<string, string> = {
   "Vanaf 2 personen": "Serves two or more",
 
   // Loaded fries
-  "Zoete aardappelfriet, sriracha mayonaise, spekjes en parmezaanse kaas": "Sweet potato fries, sriracha mayonnaise, bacon bits and Parmesan",
+  "Zoete aardappelfriet, srirachamayonaise, spekjes en parmezaanse kaas": "Sweet potato fries, sriracha mayonnaise, bacon bits and Parmesan",
   "Pulled chicken": "Pulled chicken",
-  "Friet, pulled chicken, kaas, chili flakes & sriracha mayonaise": "Fries, pulled chicken, cheese, chilli flakes & sriracha mayonnaise",
+  "Friet, pulled chicken, kaas, chili flakes & srirachamayonaise": "Fries, pulled chicken, cheese, chilli flakes & sriracha mayonnaise",
   "Philly cheese fries": "Philly cheese fries",
   "Friet, ui, paprika, kaassaus & diamanthaas": "Fries, onion, bell pepper, cheese sauce & beef shoulder tender (diamanthaas)",
 

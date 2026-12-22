@@ -227,7 +227,7 @@ export const menuCards: MenuCard[] = [
             name: "Landbrood geitenkaas",
             price: "€15.25",
             description: [
-              "Geitenkaas, bietenhummes, walnoten & geroosterde groente",
+              "Geitenkaas, bietenhummus, walnoten & geroosterde groente",
             ],
           },
           {
@@ -245,7 +245,7 @@ export const menuCards: MenuCard[] = [
             ],
           },
           {
-            name: "Landbrood schrimp",
+            name: "Landbrood gamba's",
             price: "€19.75",
             description: [
               "Gemarineerde gepeelde gamba's, avocado-spread, geroosterde paprika & bruschetta",
@@ -362,7 +362,7 @@ export const menuCards: MenuCard[] = [
       {
         id: "hoofdgerecht-vlees",
         title: "Hoofdgerecht Vlees",
-        description: "Alle hoofdgerechten zijn van 11.30 uur tot 21.30 uur te bestellen en worden geserveerd met friet en mayonaise (m.u.v flamkuchen rijst & pastagerechten)",
+        description: "Alle hoofdgerechten zijn van 11.30 uur tot 21.30 uur te bestellen en worden geserveerd met friet en mayonaise (m.u.v Flammkuchen rijst & pastagerechten)",
         items: [
           {
             name: "Chicken poké bowl",
@@ -401,7 +401,7 @@ export const menuCards: MenuCard[] = [
             ],
           },
           {
-            name: "Dubble smash burger (200 gram)",
+            name: "Double smash burger (200 gram)",
             price: "€25.50",
             description: [
               "Rundvlees, sla, tomaat, ui, augurk, cheddar, bacon, smokey hot cocktailsaus",
@@ -514,14 +514,14 @@ export const menuCards: MenuCard[] = [
             name: "Klanderfriet",
             price: "€11.50",
             description: [
-              "Zoete aardappelfriet, sriracha mayonaise, parmezaanse kaas & spekjes",
+              "Zoete aardappelfriet, srirachamayonaise, parmezaanse kaas & spekjes",
             ],
           },
           {
             name: "Truffelfriet",
             price: "€9.95",
             description: [
-              "Friet, truffel mayonaise & parmezaanse kaas",
+              "Friet, truffelmayonaise & parmezaanse kaas",
             ],
           },
         ],
@@ -584,7 +584,7 @@ export const menuCards: MenuCard[] = [
             name: "Pornstar martini dessert",
             price: "€10.95",
             description: [
-              "Passievrucht pannacotta, pornstar martini ijs & meringue",
+              "Passievrucht panna cotta, pornstar martini ijs & meringue",
             ],
           },
         ],
@@ -610,10 +610,10 @@ export const menuCards: MenuCard[] = [
             ],
           },
           {
-            name: "Bruchetta",
+            name: "Bruschetta",
             price: "€11.75",
             description: [
-              "Canape, tomaat, ui, basilicum & knoflook",
+              "Canapé, tomaat, ui, basilicum & knoflook",
             ],
           },
           {
@@ -675,7 +675,7 @@ export const menuCards: MenuCard[] = [
             name: "Gyoza",
             price: "€14.50",
             description: [
-              "Sla, sriracha mayonaise, furikake & tomasu",
+              "Sla, srirachamayonaise, furikake & tomasu",
             ],
           },
           {
@@ -693,10 +693,10 @@ export const menuCards: MenuCard[] = [
             ],
           },
           {
-            name: "Boa bun sticky chicken",
+            name: "Bao bun sticky chicken",
             price: "€14.75",
             description: [
-              "Zoetzure groenten & siracha mayonaise",
+              "Zoetzure groenten & srirachamayonaise",
             ],
           },
         ],
@@ -723,7 +723,7 @@ export const menuCards: MenuCard[] = [
             name: "Crispy chicken",
             price: "€20.50",
             description: [
-              "Sushirijst, nori, crispy chicken, komkommer, avocado, furikake, kerrie mayonaise, teriyaki & tomasu",
+              "Sushirijst, nori, crispy chicken, komkommer, avocado, furikake, kerriemayonaise, teriyaki & tomasu",
             ],
           },
           {
@@ -845,21 +845,21 @@ export const menuCards: MenuCard[] = [
             name: "Truffelfriet",
             price: "€9.95",
             description: [
-              "Friet, truffel mayonaise & parmezaanse kaas",
+              "Friet, truffelmayonaise & parmezaanse kaas",
             ],
           },
           {
             name: "Klanderfriet",
             price: "€11.50",
             description: [
-              "Zoete aardappelfriet, sriracha mayonaise, spekjes en parmezaanse kaas",
+              "Zoete aardappelfriet, srirachamayonaise, spekjes en parmezaanse kaas",
             ],
           },
           {
             name: "Pulled chicken",
             price: "€14.50",
             description: [
-              "Friet, pulled chicken, kaas, chili flakes & sriracha mayonaise",
+              "Friet, pulled chicken, kaas, chili flakes & srirachamayonaise",
             ],
           },
           {
