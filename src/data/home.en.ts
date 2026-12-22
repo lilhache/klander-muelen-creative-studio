@@ -3,12 +3,12 @@ export const homeContentEn = {
   meta: {
     title: "Home | Restaurant de Klandermuelen",
     description:
-      "Welcome to Restaurant de Klandermuelen, housed in a listed seventeenth-century building in Dordrecht.",
+      "Welcome to Restaurant de Klandermuelen, housed in a seventeenth-century listed building in Dordrecht.",
   },
   eyebrow: "Since 1976 · Dordrecht",
-  title: "A monument full of life",
+  title: "A historic building full of character",
   description:
-    "Welcome to De Klander Muelen, housed in a listed seventeenth-century building. Discover our hospitality in the heart of Dordrecht.",
+    "Welcome to De Klander Muelen, housed in a seventeenth-century listed building. Experience our warm hospitality in the heart of Dordrecht.",
   menuLabel: "View the menu",
   scrollLabel: "Scroll to the next section",
   sectionNav: {
@@ -21,7 +21,7 @@ export const homeContentEn = {
   },
   reservation: {
     title: "Your table in a timeless setting",
-    description: "Book a table and enjoy our hospitality in a listed building steeped in history.",
+    description: "Book a table and enjoy our hospitality in a historic listed building.",
     buttonLabel: "Book a table",
   },
   storyEyebrow: "Our story",
@@ -36,7 +36,7 @@ export const homeContentEn = {
     whatsappLabel: "WhatsApp",
     directionsLabel: "Directions",
   },
-  storyTitle: "History you can see and feel everywhere",
+  storyTitle: "History you can see and feel",
   storyText:
     "Behind the façade of our listed building on Statenplein lies a story we would love to share with you.",
   storyLinkLabel: "Discover our story",

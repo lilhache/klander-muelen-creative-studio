@@ -16,7 +16,9 @@
 - [x] Show the three provisional images on Home with a right-aligned Dutch caption below each; preserve the real welcome photo.
 - [x] Translation readiness: all page, header, footer, metadata and status texts moved to src/data; guard test added.
 - [x] English version under /en: mirrored *.en.ts data, NL/EN switch in the header (desktop between Contact and the button; phones left of the menu button).
-- [ ] Owner proofreading of the English texts (Files: Klander_Muelen_English_texts.md); apply corrections to the *.en.ts files.
+- [x] Owner proofreading of the English texts applied to the *.en.ts files (proposals from De_Klander_Muelen_revision_y_prompt_maestro.docx, British English).
+- [ ] Dutch suggestions from section 5 of that document (menu typos, "Contacteer ons", "Wilt u een afspraak maken?") not applied; the Dutch menu PDFs carry the same spellings.
+- [ ] Global formats from section 1 of that document (times as 11:30 am–5:00 pm, uniform "and" instead of "&" in ingredient lists) not applied across the English menu.
 - [ ] Official menu PDFs exist only in Dutch; English PDFs would need to come from the owner.
 - [ ] Contact page map is a frozen Google snapshot with English control labels; replace with the live map component.
 - [x] Block A1: /over-ons rebuilt from heritage components (shared header/footer, ParallaxImage, hero, story, owners, menu teaser, gallery) without captured CSS.
@@ -33,3 +35,15 @@
 - [x] Remove the duplicate Reserveren text link from the shared header; retain only the gold Reserveer button linking to /reserveren on desktop and mobile. Preserve the dark home reservation section.
 - [x] Give each small mobile photo an independent upward reveal with visible zoom and fade, without shadows; preserve desktop and header effects.
 - [x] Replace mobile photo hover zoom with scroll-triggered inner zoom settling and reveal; delay entrances until visibly inside the viewport, preserving desktop hover.
+
+# Pending confirmation by the restaurant (list ALL of these together when the user asks for the pending items)
+- [ ] Official brand name: "De Klander Muelen" or "De Klandermuelen" (site currently mixes both in titles/metadata).
+- [ ] "Diamanthaas" = "beef shoulder tender"? (wording already applied in English; revert if the cut differs).
+- [ ] Is the fricandeau in "broodje warm vlees" roast pork? ("Warm roast pork sandwich" applied).
+- [ ] Is the Klander half chicken roasted? ("Klander half roast chicken" applied).
+- [ ] Is "landbrood" rustic/country bread? ("Rustic bread" applied to open sandwiches; toasties still say "farmhouse bread").
+- [ ] "Curry" in the sauces: curry sauce or curry ketchup? (English still says "curry ketchup").
+- [ ] Dessert sorbet: "sorbet ice cream" or "sorbet"? ("Cake with sorbet ice cream" applied).
+- [ ] Sushi salmon: flamed directly or torched? ("Flame-seared salmon" applied).
+- [ ] Is "canapé" in the bruschetta description really a canapé, or should the Dutch be corrected? (English now reads "Bruschetta with tomato, onion, basil and garlic").
+- [ ] Timeline items still marked [POR CONFIRMAR] (late 17th century, 2024) and whether Bianca is still an owner (listed above).

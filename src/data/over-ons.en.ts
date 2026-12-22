@@ -2,12 +2,12 @@
 export const overOnsContentEn = {
   meta: {
     title: "About us",
-    description: "Enjoy Dordrecht at De Klander Muelen: our story, delicious dishes and a unique location.",
+    description: "Discover De Klander Muelen in Dordrecht: our story, delicious dishes and a unique location.",
   },
   hero: {
     secondary: "We are open",
     primary: "De Klander Muelen",
-    tagline: "a taste of Dordrecht",
+    tagline: "The taste of Dordrecht",
   },
   story: {
     secondary: "Discover",
@@ -22,7 +22,7 @@ export const overOnsContentEn = {
   menu: {
     secondary: "Discover",
     primary: "Menu",
-    text: "For everyone who, like us, loves good food and relaxed drinks in good company, De Klander Muelen is the place to be: a restaurant full of character. Experience flavour at its best and discover our varied, accessible menu.",
+    text: "If you enjoy delicious food and relaxing over drinks in good company, De Klander Muelen is the perfect place to visit. This characterful restaurant offers a welcoming atmosphere, excellent flavours and a varied menu to suit different tastes.",
     linkLabel: "View the full menu",
   },
   owners: {
@@ -57,7 +57,7 @@ export const overOnsContentEn = {
       {
         year: "1976",
         title: "The tavern opens",
-        text: "Han Elzerman opens the tavern In de Klander Muelen. For more than forty years he is the face of the house.",
+        text: "Han Elzerman opens the tavern In de Klander Muelen. For more than forty years, he was the familiar face of the restaurant.",
         confirmed: true,
       },
       {
@@ -75,7 +75,7 @@ export const overOnsContentEn = {
     ],
   },
   quote: {
-    text: "A building with a rich past, a table for today.",
+    text: "A rich history, a warm welcome and a table waiting for you.",
     caption: "De Klander Muelen · Statenplein, Dordrecht",
   },
   locationBanner: {
@@ -85,7 +85,7 @@ export const overOnsContentEn = {
   location: {
     secondary: "Unique",
     primary: "Location",
-    text: "Our restaurant is centrally located on Statenplein, in a listed building. The building’s traditional, characterful atmosphere carries through into the restaurant. Alongside the setting and the food, the hospitality of our staff makes for a special experience.",
+    text: "Our restaurant is centrally located on Statenplein, in a listed building. The building’s traditional atmosphere and distinctive character carry through into the restaurant. Alongside the setting and the food, the hospitality of our staff makes for a memorable dining experience.",
     galleryLabel: "Photos of De Klander Muelen",
   },
 } as const;
